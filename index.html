@@ -11,33 +11,7 @@
     header .logo { font-size: 28px; font-weight: 800; }
     header .logo span { color: #e67e22; }
     nav a { margin-left: 24px; text-decoration: none; color: #1a1a1a; font-weight: 500; }
-
-    /* HERO - BLUE BACKDROP - NO IMAGE FILE NEEDED */
-    .hero {
-      text-align: center;
-      padding: 90px 20px 70px;
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #0b0b2a 0%, #1a1a5e 35%, #4a1d8f 65%, #1e3a8a 100%);
-    }
-    /* Sound wave glow effect */
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -50%; left: -20%; right: -20%; bottom: -50%;
-      background:
-        radial-gradient(ellipse 60% 40% at 30% 70%, rgba(139, 92, 246, 0.5) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 35% at 70% 30%, rgba(59, 130, 246, 0.45) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 30% at 50% 80%, rgba(236, 72, 153, 0.25) 0%, transparent 60%);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: 0; height: 120px;
-      background: linear-gradient(to top, rgba(0,0,0,0.25), transparent);
-    }
-    .hero > * { position: relative; z-index: 1; }
+    .hero { text-align: center; padding: 90px 20px 70px; color: #fff; background: linear-gradient(135deg, #0b0b2a 0%, #1a1a5e 35%, #4a1d8f 65%, #1e3a8a 100%); }
     .hero h1 { font-size: 44px; line-height: 1.1; font-weight: 800; }
     .hero h1 em { font-style: italic; font-weight: 400; }
     .hero p { margin-top: 16px; color: #e8e8ff; font-size: 18px; }
@@ -45,7 +19,6 @@
     .btn { padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 16px; display: inline-block; }
     .btn-dark { background: #fff; color: #1a1a1a; }
     .btn-light { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.6); }
-
     .cards { display: flex; gap: 20px; justify-content: center; padding: 30px 20px 10px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; }
     .card { background: #fff; border: 1px solid #eee; border-radius: 16px; padding: 28px; width: 320px; text-align: left; }
     .card .icon { font-size: 28px; margin-bottom: 12px; }
@@ -61,17 +34,10 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="logo">Kala<span>Vox</span></div>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#">Stories</a>
-      <a href="#">Songs</a>
-      <a href="#">About</a>
-    </nav>
+    <nav><a href="#">Home</a><a href="#">Stories</a><a href="#">Songs</a><a href="#">About</a></nav>
   </header>
-
   <section class="hero">
     <h1>Where stories<br><em>become songs.</em></h1>
     <p>An AI platform that turns timeless folktales into immersive music and video experiences.</p>
@@ -80,34 +46,18 @@
       <a class="btn btn-light" href="#music">▶ Listen to a Demo</a>
     </div>
   </section>
-
   <section class="cards" id="music">
-    <div class="card">
-      <div class="icon">🎵</div>
-      <h3>AI Music</h3>
-      <p>Generate culturally authentic songs in any language, with real traditional instruments and scales.</p>
-      <a href="#contact">Create a Song →</a>
-    </div>
-    <div class="card">
-      <div class="icon">▶</div>
-      <h3>AI Video</h3>
-      <p>Turn your story into a cinematic music video with animated characters and scenes.</p>
-      <a href="#contact">Create a Video →</a>
-    </div>
+    <div class="card"><div class="icon">🎵</div><h3>AI Music</h3><p>Generate culturally authentic songs in any language, with real traditional instruments and scales.</p><a href="#contact">Create a Song →</a></div>
+    <div class="card"><div class="icon">▶</div><h3>AI Video</h3><p>Turn your story into a cinematic music video with animated characters and scenes.</p><a href="#contact">Create a Video →</a></div>
   </section>
-
   <section class="contact" id="contact">
     <h2>Contact Me</h2>
     <form action="https://formspree.io/f/xaejnapv" method="POST">
-      <label>Name</label>
-      <input type="text" name="name" required />
-      <label>Email</label>
-      <input type="email" name="email" required />
-      <label>Message</label>
-      <textarea name="message" rows="4" required></textarea>
+      <label>Name</label><input type="text" name="name" required />
+      <label>Email</label><input type="email" name="email" required />
+      <label>Message</label><textarea name="message" rows="4" required></textarea>
       <button type="submit">Send</button>
     </form>
   </section>
-
 </body>
 </html>
