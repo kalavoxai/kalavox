@@ -1,90 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KalaVox — Where stories become songs</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #fdf6ec; color: #1a1a1a; line-height: 1.6; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 32px; background: #fdf6ec; }
-    header .logo { font-size: 28px; font-weight: 800; }
-    header .logo span { color: #e67e22; }
-    nav a { margin-left: 24px; text-decoration: none; color: #1a1a1a; font-weight: 500; }
-
-    /* HERO - BRIGHT WAVE */
-    .hero { position: relative; overflow: hidden; text-align: center; padding: 80px 20px 100px; color: #fff; background: linear-gradient(135deg, #0b0b2a 0%, #2d1b6e 50%, #6d28d9 100%); }
-    /* Sound wave lines across whole hero */
-    .hero::before { content: ""; position: absolute; inset: 0; background:
-      radial-gradient(circle at 15% 30%, rgba(236,72,153,0.35) 0%, transparent 30%),
-      radial-gradient(circle at 85% 20%, rgba(59,130,246,0.4) 0%, transparent 35%),
-      radial-gradient(circle at 50% 80%, rgba(168,85,247,0.35) 0%, transparent 40%);
-    }
-    .hero .waves { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 180px; }
-    .hero .waves svg { display: block; width: 100%; height: 100%; }
-    .hero .content { position: relative; z-index: 2; }
-    .hero h1 { font-size: 44px; line-height: 1.1; font-weight: 800; text-shadow: 0 2px 20px rgba(0,0,0,0.5); }
-    .hero h1 em { font-style: italic; font-weight: 400; }
-    .hero p { margin-top: 16px; color: #e8e8ff; font-size: 18px; }
-    .buttons { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn { padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 16px; display: inline-block; }
-    .btn-dark { background: #fff; color: #1a1a1a; }
-    .btn-light { background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.6); }
-
-    .cards { display: flex; gap: 20px; justify-content: center; padding: 30px 20px 10px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; }
-    .card { background: #fff; border: 1px solid #eee; border-radius: 16px; padding: 28px; width: 320px; text-align: left; }
-    .card .icon { font-size: 28px; margin-bottom: 12px; }
-    .card h3 { font-size: 20px; margin-bottom: 8px; }
-    .card p { color: #555; font-size: 15px; margin-bottom: 18px; }
-    .card a { color: #1a1a1a; font-weight: 700; text-decoration: none; }
-    .contact { max-width: 600px; margin: 50px auto; padding: 0 20px 40px; }
-    .contact h2 { text-align: center; margin-bottom: 20px; }
-    .contact form { background: #fff; padding: 28px; border-radius: 16px; border: 1px solid #eee; }
-    .contact label { display: block; font-weight: 600; margin-bottom: 6px; }
-    .contact input, .contact textarea { width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
-    .contact button { width: 100%; padding: 14px; background: #1a1a1a; color: #fff; border: none; border-radius: 999px; font-weight: 700; font-size: 16px; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KalaVox — Create Music & Video With Just Your Voice</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff;min-height:100vh;background:#07070f;
+    background:
+      radial-gradient(900px 700px at 0% 30%, rgba(124,58,237,0.95), transparent 60%),
+      radial-gradient(900px 800px at 100% 90%, rgba(236,72,153,0.9), transparent 60%),
+      radial-gradient(700px 500px at 85% 10%, rgba(59,130,246,0.35), transparent 60%),
+      radial-gradient(800px 600px at 50% 50%, rgba(88,28,135,0.7), transparent 70%),
+      linear-gradient(135deg, #2e1065 0%, #0a0a1e 45%, #4a0a3a 100%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px 30px}
+  header{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:26px;font-weight:900;letter-spacing:-.5px}
+  .logo span{color:#f472b6}
+  .badge{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#e5e7eb}
+  .hero{text-align:center;padding:70px 10px 36px}
+  .hero h1{font-size:52px;line-height:1.05;font-weight:900;letter-spacing:-1px}
+  .hero h1 .grad{background:linear-gradient(90deg,#e9d5ff,#f9a8d4,#fde68a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero p{margin:18px auto 0;max-width:520px;color:#cbd5e1;font-size:17px;line-height:1.6}
+  .email-box{margin:28px auto 10px;max-width:540px;display:flex;gap:8px;padding:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px}
+  .email-box input{flex:1;background:transparent;border:0;outline:none;color:#fff;padding:12px 16px;font-size:15px}
+  .email-box input::placeholder{color:#94a3b8}
+  .email-box button{border:0;background:#fff;color:#111;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .small{font-size:13px;color:#94a3b8;margin-top:10px}
+  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:52px}
+  @media(max-width:700px){.cards{grid-template-columns:1fr}.hero h1{font-size:38px}.email-box{flex-direction:column;border-radius:20px}.email-box button{width:100%}}
+  .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:24px;text-align:left;backdrop-filter:blur(8px)}
+  .card .ic{font-size:28px;margin-bottom:14px}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{font-size:14.5px;line-height:1.6;color:#cbd5e1;margin:0}
+  footer{text-align:center;margin-top:60px;color:#64748b;font-size:13px}
+</style>
 </head>
 <body>
+<div class="wrap">
   <header>
     <div class="logo">Kala<span>Vox</span></div>
-    <nav><a href="#">Home</a><a href="#">Stories</a><a href="#">Songs</a><a href="#">About</a></nav>
+    <div class="badge">✦ Coming Soon</div>
   </header>
-
   <section class="hero">
-    <div class="content">
-      <h1>Where stories<br><em>become songs.</em></h1>
-      <p>An AI platform that turns timeless folktales into immersive music and video experiences.</p>
-      <div class="buttons">
-        <a class="btn btn-dark" href="#contact">Start Creating →</a>
-        <a class="btn btn-light" href="#music">▶ Listen to a Demo</a>
-      </div>
-    </div>
-
-    <!-- BRIGHT WAVE - HIGH CONTRAST -->
-    <div class="waves">
-      <svg viewBox="0 0 1440 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,60 C240,130 480,10 720,60 C960,110 1200,20 1440,70 L1440,180 L0,180 Z" fill="#ec4899" opacity="0.55"></path>
-        <path d="M0,90 C240,30 480,140 720,90 C960,40 1200,130 1440,80 L1440,180 L0,180 Z" fill="#3b82f6" opacity="0.65"></path>
-        <path d="M0,120 C240,80 480,150 720,115 C960,80 1200,140 1440,105 L1440,180 L0,180 Z" fill="#a78bfa" opacity="0.9"></path>
-        <path d="M0,150 C360,120 1080,160 1440,140 L1440,180 L0,180 Z" fill="#f472b6" opacity="0.85"></path>
-      </svg>
-    </div>
-  </section>
-
-  <section class="cards" id="music">
-    <div class="card"><div class="icon">🎵</div><h3>AI Music</h3><p>Generate culturally authentic songs in any language, with real traditional instruments and scales.</p><a href="#contact">Create a Song →</a></div>
-    <div class="card"><div class="icon">▶</div><h3>AI Video</h3><p>Turn your story into a cinematic music video with animated characters and scenes.</p><a href="#contact">Create a Video →</a></div>
-  </section>
-
-  <section class="contact" id="contact">
-    <h2>Contact Me</h2>
-    <form action="https://formspree.io/f/xaejnapv" method="POST">
-      <label>Name</label><input type="text" name="name" required />
-      <label>Email</label><input type="email" name="email" required />
-      <label>Message</label><textarea name="message" rows="4" required></textarea>
-      <button type="submit">Send</button>
+    <h1>Create Music &amp; Video<br><span class="grad">With Just Your Voice.</span></h1>
+    <p>KalaVox turns your ideas into songs, beats and videos in seconds. No studio. No skills. Just you.</p>
+    <form class="email-box" action="https://formspree.io/f/xaejnapv" method="POST">
+      <input type="email" name="email" placeholder="Enter your email for early access" required />
+      <button type="submit">Get Early Access →</button>
     </form>
+    <div class="small">Join 1,000+ creators waiting • Free to join • No spam</div>
   </section>
+  <section class="cards">
+    <div class="card"><div class="ic">🎵</div><h3>AI Music</h3><p>Type a mood or lyric. Get a full song, beat and vocals in seconds.</p></div>
+    <div class="card"><div class="ic">🎬</div><h3>AI Video</h3><p>Turn your song into a music video, reel or lyric video automatically.</p></div>
+    <div class="card"><div class="ic">🌏</div><h3>Made in Sarawak</h3><p>Built for creators in Malaysia and the world. Malay, English &amp; more.</p></div>
+  </section>
+  <footer>© 2026 KalaVox • kalavox.app • Made with ♥ in Kuching</footer>
+</div>
 </body>
 </html>
