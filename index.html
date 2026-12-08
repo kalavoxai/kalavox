@@ -1,2 +1,56 @@
-<h1>KalaVox is Live!</h1>
-<p>AI Music & Video - Coming Soon</p> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KalaVox — AI Music & Video</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#0a0a1a;color:white;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#7c3aed 0%,transparent 40%),radial-gradient(circle at 80% 80%,#ec4899 0%,transparent 40%),#0a0a1a;z-index:-1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;max-width:1100px;margin:auto}
+.logo{font-size:26px;font-weight:900;letter-spacing:-1px}
+.logo span{background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge{border:1px solid #ffffff33;padding:6px 12px;border-radius:999px;font-size:12px;background:#ffffff10}
+.hero{text-align:center;padding:70px 20px 40px;max-width:800px;margin:auto}
+.hero h1{font-size:52px;line-height:1.05;letter-spacing:-2px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#c4b5fd,#f9a8d4,#fde68a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{margin:22px auto;color:#cbd5e1;font-size:18px;line-height:1.6;max-width:600px}
+.form{display:flex;gap:10px;max-width:480px;margin:28px auto;background:#ffffff12;border:1px solid #ffffff22;padding:6px;border-radius:999px;backdrop-filter:blur(10px)}
+.form input{flex:1;background:transparent;border:0;outline:none;color:white;padding:12px 16px;font-size:15px}
+.form input::placeholder{color:#94a3b8}
+.form button{background:white;color:black;border:0;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap}
+#msg{margin-top:12px;color:#86efac;font-weight:600;display:none}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:1000px;margin:40px auto;padding:0 20px}
+.card{background:#ffffff0d;border:1px solid #ffffff14;padding:24px;border-radius:20px;text-align:left}
+.card b{font-size:32px}
+.card h3{margin:12px 0 8px;font-size:18px}
+.card p{color:#94a3b8;font-size:14px;line-height:1.5}
+footer{text-align:center;padding:30px;color:#64748b;font-size:13px}
+@media(max-width:700px){.hero h1{font-size:38px}.cards{grid-template-columns:1fr}.form{flex-direction:column;background:transparent;border:0;padding:0}.form input{background:#ffffff12;border:1px solid #ffffff22;border-radius:999px}.form button{width:100%}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<nav><div class="logo">Kala<span>Vox</span></div><div class="badge">✦ Coming Soon</div></nav>
+<div class="hero">
+<h1>Create Music & Video<br><em>With Just Your Voice.</em></h1>
+<p>KalaVox turns your ideas into songs, beats and videos in seconds. No studio. No skills. Just you.</p>
+<form class="form" onsubmit="join(event)">
+<input id="email" type="email" placeholder="Enter your email for early access" required>
+<button type="submit">Get Early Access →</button>
+</form>
+<p id="msg">✅ You're on the list! We'll email you when KalaVox launches.</p>
+<p style="font-size:13px;color:#64748b">Join 1,000+ creators waiting • Free to join • No spam</p>
+</div>
+<div class="cards">
+<div class="card"><b>🎵</b><h3>AI Music</h3><p>Type a mood or lyric. Get a full song, beat and vocals in seconds.</p></div>
+<div class="card"><b>🎬</b><h3>AI Video</h3><p>Turn your song into a music video, reel or lyric video automatically.</p></div>
+<div class="card"><b>🌍</b><h3>Made in Sarawak</h3><p>Built for creators in Malaysia and the world. Malay, English & more.</p></div>
+</div>
+<footer>© 2026 KalaVox • kalavox.app • Made with ♥ in Kuching</footer>
+<script>
+function join(e){e.preventDefault();document.getElementById('msg').style.display='block';document.getElementById('email').value='';}
+</script>
+</body>
+</html>
