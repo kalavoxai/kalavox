@@ -1,73 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KalaVox — AI Music & Video</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{background:#0a0a1a;color:white;min-height:100vh;overflow-x:hidden}
-.bg{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#7c3aed 0%,transparent 40%),radial-gradient(circle at 80% 80%,#ec4899 0%,transparent 40%),#0a0a1a;z-index:-1}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;max-width:1100px;margin:auto}
-.logo{font-size:26px;font-weight:900;letter-spacing:-1px}
-.logo span{background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.badge{border:1px solid #ffffff33;padding:6px 12px;border-radius:999px;font-size:12px;background:#ffffff10}
-.hero{text-align:center;padding:70px 20px 40px;max-width:800px;margin:auto}
-.hero h1{font-size:52px;line-height:1.05;letter-spacing:-2px}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#c4b5fd,#f9a8d4,#fde68a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{margin:22px auto;color:#cbd5e1;font-size:18px;line-height:1.6;max-width:600px}
-.form{display:flex;gap:10px;max-width:480px;margin:28px auto;background:#ffffff12;border:1px solid #ffffff22;padding:6px;border-radius:999px;backdrop-filter:blur(10px)}
-.form input{flex:1;background:transparent;border:0;outline:none;color:white;padding:12px 16px;font-size:15px}
-.form input::placeholder{color:#94a3b8}
-.form button{background:white;color:black;border:0;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap}
-#msg{margin-top:12px;color:#86efac;font-weight:600;display:none}
-.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:1000px;margin:40px auto;padding:0 20px}
-.card{background:#ffffff0d;border:1px solid #ffffff14;padding:24px;border-radius:20px;text-align:left}
-.card b{font-size:32px}
-.card h3{margin:12px 0 8px;font-size:18px}
-.card p{color:#94a3b8;font-size:14px;line-height:1.5}
-footer{text-align:center;padding:30px;color:#64748b;font-size:13px}
-@media(max-width:700px){.hero h1{font-size:38px}.cards{grid-template-columns:1fr}.form{flex-direction:column;background:transparent;border:0;padding:0}.form input{background:#ffffff12;border:1px solid #ffffff22;border-radius:999px}.form button{width:100%}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KalaVox — Where stories become songs</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #fdf6ec; color: #1a1a1a; line-height: 1.6; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 32px; background: #fdf6ec; }
+    header .logo { font-size: 28px; font-weight: 800; }
+    header .logo span { color: #e67e22; }
+    nav a { margin-left: 24px; text-decoration: none; color: #1a1a1a; font-weight: 500; }
+    .hero { text-align: center; padding: 70px 20px 40px; }
+    .hero h1 { font-size: 44px; line-height: 1.1; font-weight: 800; }
+    .hero h1 em { font-style: italic; font-weight: 400; }
+    .hero p { margin-top: 16px; color: #555; font-size: 18px; }
+    .buttons { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 16px; display: inline-block; }
+    .btn-dark { background: #1a1a1a; color: #fff; }
+    .btn-light { background: #fff; color: #1a1a1a; border: 1px solid #ddd; }
+    .cards { display: flex; gap: 20px; justify-content: center; padding: 30px 20px 10px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #eee; border-radius: 16px; padding: 28px; width: 320px; text-align: left; }
+    .card .icon { font-size: 28px; margin-bottom: 12px; }
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card p { color: #555; font-size: 15px; margin-bottom: 18px; }
+    .card a { color: #1a1a1a; font-weight: 700; text-decoration: none; }
+    .contact { max-width: 600px; margin: 50px auto; padding: 0 20px 20px; }
+    .contact h2 { text-align: center; margin-bottom: 20px; }
+    .contact form { background: #fff; padding: 28px; border-radius: 16px; border: 1px solid #eee; }
+    .contact label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .contact input, .contact textarea { width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+    .contact button { width: 100%; padding: 14px; background: #1a1a1a; color: #fff; border: none; border-radius: 999px; font-weight: 700; font-size: 16px; }
+    footer { text-align: center; padding: 30px 20px 40px; color: #888; font-size: 14px; }
+  </style>
 </head>
 <body>
-<div class="bg"></div>
-<nav><div class="logo">Kala<span>Vox</span></div><div class="badge">✦ Coming Soon</div></nav>
-<div class="hero">
-<h1>Create Music & Video<br><em>With Just Your Voice.</em></h1>
-<p>KalaVox turns your ideas into songs, beats and videos in seconds. No studio. No skills. Just you.</p>
-<form class="form" id="waitlistForm">
-<input id="email" name="email" type="email" placeholder="Enter your email for early access" required>
-<button type="submit" id="submitBtn">Get Early Access →</button>
-</form>
-<p id="msg">✅ You're on the list! We'll email you when KalaVox launches.</p>
-<p style="font-size:13px;color:#64748b">Join 1,000+ creators waiting • Free to join • No spam</p>
-</div>
-<div class="cards">
-<div class="card"><b>🎵</b><h3>AI Music</h3><p>Type a mood or lyric. Get a full song, beat and vocals in seconds.</p></div>
-<div class="card"><b>🎬</b><h3>AI Video</h3><p>Turn your song into a music video, reel or lyric video automatically.</p></div>
-<div class="card"><b>🌍</b><h3>Made in Sarawak</h3><p>Built for creators in Malaysia and the world. Malay, English & more.</p></div>
-</div>
-<footer>© 2026 KalaVox • kalavox.app • Made with ♥ in Kuching</footer>
-<script>
-document.getElementById('waitlistForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  var btn = document.getElementById('submitBtn');
-  btn.textContent = 'Joining...';
-  var email = document.getElementById('email').value;
-  try {
-    var res = await fetch('https://formspree.io/f/xdezkygj', {
-      method: 'POST',
-      headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
-      body: JSON.stringify({email: email, _subject: 'New KalaVox Waitlist Signup'})
-    });
-    if(res.ok){
-      document.getElementById('msg').style.display='block';
-      document.getElementById('email').value='';
-      btn.textContent = 'You are in! ✅';
-    } else { btn.textContent = 'Try again'; }
-  } catch(err){ btn.textContent = 'Try again'; }
-});
-</script>
+
+  <header>
+    <div class="logo">Kala<span>Vox</span></div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Stories</a>
+      <a href="#">Songs</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Where stories<br><em>become songs.</em></h1>
+    <p>An AI platform that turns timeless folktales into immersive music and video experiences.</p>
+    <div class="buttons">
+      <a class="btn btn-dark" href="#contact">Start Creating →</a>
+      <a class="btn btn-light" href="#music">▶ Listen to a Demo</a>
+    </div>
+  </section>
+
+  <section class="cards" id="music">
+    <div class="card">
+      <div class="icon">🎵</div>
+      <h3>AI Music</h3>
+      <p>Generate culturally authentic songs in any language, with real traditional instruments and scales.</p>
+      <a href="#contact">Create a Song →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">▶</div>
+      <h3>AI Video</h3>
+      <p>Turn your story into a cinematic music video with animated characters and scenes.</p>
+      <a href="#contact">Create a Video →</a>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form action="https://formspree.io/f/xaejnapv" method="POST">
+      <label>Name</label>
+      <input type="text" name="name" required />
+      <label>Email</label>
+      <input type="email" name="email" required />
+      <label>Message</label>
+      <textarea name="message" rows="4" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    Made with ♥ in Kuching, Sarawak
+  </footer>
+
 </body>
 </html>
