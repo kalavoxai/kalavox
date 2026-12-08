@@ -36,9 +36,9 @@ footer{text-align:center;padding:30px;color:#64748b;font-size:13px}
 <div class="hero">
 <h1>Create Music & Video<br><em>With Just Your Voice.</em></h1>
 <p>KalaVox turns your ideas into songs, beats and videos in seconds. No studio. No skills. Just you.</p>
-<form class="form" onsubmit="join(event)">
-<input id="email" type="email" placeholder="Enter your email for early access" required>
-<button type="submit">Get Early Access →</button>
+<form class="form" id="waitlistForm">
+<input id="email" name="email" type="email" placeholder="Enter your email for early access" required>
+<button type="submit" id="submitBtn">Get Early Access →</button>
 </form>
 <p id="msg">✅ You're on the list! We'll email you when KalaVox launches.</p>
 <p style="font-size:13px;color:#64748b">Join 1,000+ creators waiting • Free to join • No spam</p>
@@ -50,7 +50,24 @@ footer{text-align:center;padding:30px;color:#64748b;font-size:13px}
 </div>
 <footer>© 2026 KalaVox • kalavox.app • Made with ♥ in Kuching</footer>
 <script>
-function join(e){e.preventDefault();document.getElementById('msg').style.display='block';document.getElementById('email').value='';}
+document.getElementById('waitlistForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var btn = document.getElementById('submitBtn');
+  btn.textContent = 'Joining...';
+  var email = document.getElementById('email').value;
+  try {
+    var res = await fetch('https://formspree.io/f/xdezkygj', {
+      method: 'POST',
+      headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
+      body: JSON.stringify({email: email, _subject: 'New KalaVox Waitlist Signup'})
+    });
+    if(res.ok){
+      document.getElementById('msg').style.display='block';
+      document.getElementById('email').value='';
+      btn.textContent = 'You are in! ✅';
+    } else { btn.textContent = 'Try again'; }
+  } catch(err){ btn.textContent = 'Try again'; }
+});
 </script>
 </body>
 </html>
