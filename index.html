@@ -12,18 +12,24 @@
     header .logo span { color: #e67e22; }
     nav a { margin-left: 24px; text-decoration: none; color: #1a1a1a; font-weight: 500; }
 
-    /* HERO - WAVE INSIDE CODE - NO IMAGE FILE */
-    .hero { position: relative; overflow: hidden; text-align: center; padding: 90px 20px 110px; color: #fff; background: linear-gradient(135deg, #0b0b2a 0%, #1a1a5e 40%, #4a1d8f 70%, #1e3a8a 100%); }
-    .hero .waves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 160px; }
+    /* HERO - BRIGHT WAVE */
+    .hero { position: relative; overflow: hidden; text-align: center; padding: 80px 20px 100px; color: #fff; background: linear-gradient(135deg, #0b0b2a 0%, #2d1b6e 50%, #6d28d9 100%); }
+    /* Sound wave lines across whole hero */
+    .hero::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(circle at 15% 30%, rgba(236,72,153,0.35) 0%, transparent 30%),
+      radial-gradient(circle at 85% 20%, rgba(59,130,246,0.4) 0%, transparent 35%),
+      radial-gradient(circle at 50% 80%, rgba(168,85,247,0.35) 0%, transparent 40%);
+    }
+    .hero .waves { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 180px; }
     .hero .waves svg { display: block; width: 100%; height: 100%; }
     .hero .content { position: relative; z-index: 2; }
-    .hero h1 { font-size: 44px; line-height: 1.1; font-weight: 800; text-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+    .hero h1 { font-size: 44px; line-height: 1.1; font-weight: 800; text-shadow: 0 2px 20px rgba(0,0,0,0.5); }
     .hero h1 em { font-style: italic; font-weight: 400; }
     .hero p { margin-top: 16px; color: #e8e8ff; font-size: 18px; }
     .buttons { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn { padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 16px; display: inline-block; }
     .btn-dark { background: #fff; color: #1a1a1a; }
-    .btn-light { background: rgba(0,0,0,0.25); color: #fff; border: 1px solid rgba(255,255,255,0.6); }
+    .btn-light { background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.6); }
 
     .cards { display: flex; gap: 20px; justify-content: center; padding: 30px 20px 10px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; }
     .card { background: #fff; border: 1px solid #eee; border-radius: 16px; padding: 28px; width: 320px; text-align: left; }
@@ -55,17 +61,13 @@
       </div>
     </div>
 
-    <!-- WAVE - INSIDE CODE, NO FILE NEEDED -->
+    <!-- BRIGHT WAVE - HIGH CONTRAST -->
     <div class="waves">
-      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Back wave - purple -->
-        <path d="M0,80 C240,140 480,20 720,70 C960,120 1200,30 1440,80 L1440,160 L0,160 Z" fill="#8b5cf6" opacity="0.35"></path>
-        <!-- Middle wave - blue -->
-        <path d="M0,100 C240,40 480,130 720,85 C960,40 1200,120 1440,70 L1440,160 L0,160 Z" fill="#3b82f6" opacity="0.45"></path>
-        <!-- Front wave - light -->
-        <path d="M0,120 C240,90 480,140 720,110 C960,80 1200,130 1440,100 L1440,160 L0,160 Z" fill="#a78bfa" opacity="0.55"></path>
-        <!-- Bottom glow -->
-        <path d="M0,140 C360,110 1080,150 1440,130 L1440,160 L0,160 Z" fill="#ec4899" opacity="0.25"></path>
+      <svg viewBox="0 0 1440 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,60 C240,130 480,10 720,60 C960,110 1200,20 1440,70 L1440,180 L0,180 Z" fill="#ec4899" opacity="0.55"></path>
+        <path d="M0,90 C240,30 480,140 720,90 C960,40 1200,130 1440,80 L1440,180 L0,180 Z" fill="#3b82f6" opacity="0.65"></path>
+        <path d="M0,120 C240,80 480,150 720,115 C960,80 1200,140 1440,105 L1440,180 L0,180 Z" fill="#a78bfa" opacity="0.9"></path>
+        <path d="M0,150 C360,120 1080,160 1440,140 L1440,180 L0,180 Z" fill="#f472b6" opacity="0.85"></path>
       </svg>
     </div>
   </section>
