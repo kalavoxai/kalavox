@@ -12,29 +12,14 @@
     header .logo span { color: #e67e22; }
     nav a { margin-left: 24px; text-decoration: none; color: #1a1a1a; font-weight: 500; }
 
-    /* HERO - BEAUTIFUL IMAGE + BLUE FALLBACK */
-    .hero {
-      text-align: center;
-      padding: 90px 20px 70px;
-      color: #fff;
-      position: relative;
-      background-color: #0b0b2a;
-      background-image: url('background.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-    /* Light dark veil so text is readable, but image still shows */
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(5, 5, 30, 0.35);
-    }
-    .hero > * { position: relative; z-index: 1; }
-    .hero h1 { font-size: 44px; line-height: 1.1; font-weight: 800; text-shadow: 0 2px 20px rgba(0,0,0,0.5); }
+    /* HERO - WAVE INSIDE CODE - NO IMAGE FILE */
+    .hero { position: relative; overflow: hidden; text-align: center; padding: 90px 20px 110px; color: #fff; background: linear-gradient(135deg, #0b0b2a 0%, #1a1a5e 40%, #4a1d8f 70%, #1e3a8a 100%); }
+    .hero .waves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 160px; }
+    .hero .waves svg { display: block; width: 100%; height: 100%; }
+    .hero .content { position: relative; z-index: 2; }
+    .hero h1 { font-size: 44px; line-height: 1.1; font-weight: 800; text-shadow: 0 2px 20px rgba(0,0,0,0.4); }
     .hero h1 em { font-style: italic; font-weight: 400; }
-    .hero p { margin-top: 16px; color: #e8e8ff; font-size: 18px; text-shadow: 0 1px 10px rgba(0,0,0,0.5); }
+    .hero p { margin-top: 16px; color: #e8e8ff; font-size: 18px; }
     .buttons { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn { padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 16px; display: inline-block; }
     .btn-dark { background: #fff; color: #1a1a1a; }
@@ -59,18 +44,37 @@
     <div class="logo">Kala<span>Vox</span></div>
     <nav><a href="#">Home</a><a href="#">Stories</a><a href="#">Songs</a><a href="#">About</a></nav>
   </header>
+
   <section class="hero">
-    <h1>Where stories<br><em>become songs.</em></h1>
-    <p>An AI platform that turns timeless folktales into immersive music and video experiences.</p>
-    <div class="buttons">
-      <a class="btn btn-dark" href="#contact">Start Creating →</a>
-      <a class="btn btn-light" href="#music">▶ Listen to a Demo</a>
+    <div class="content">
+      <h1>Where stories<br><em>become songs.</em></h1>
+      <p>An AI platform that turns timeless folktales into immersive music and video experiences.</p>
+      <div class="buttons">
+        <a class="btn btn-dark" href="#contact">Start Creating →</a>
+        <a class="btn btn-light" href="#music">▶ Listen to a Demo</a>
+      </div>
+    </div>
+
+    <!-- WAVE - INSIDE CODE, NO FILE NEEDED -->
+    <div class="waves">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Back wave - purple -->
+        <path d="M0,80 C240,140 480,20 720,70 C960,120 1200,30 1440,80 L1440,160 L0,160 Z" fill="#8b5cf6" opacity="0.35"></path>
+        <!-- Middle wave - blue -->
+        <path d="M0,100 C240,40 480,130 720,85 C960,40 1200,120 1440,70 L1440,160 L0,160 Z" fill="#3b82f6" opacity="0.45"></path>
+        <!-- Front wave - light -->
+        <path d="M0,120 C240,90 480,140 720,110 C960,80 1200,130 1440,100 L1440,160 L0,160 Z" fill="#a78bfa" opacity="0.55"></path>
+        <!-- Bottom glow -->
+        <path d="M0,140 C360,110 1080,150 1440,130 L1440,160 L0,160 Z" fill="#ec4899" opacity="0.25"></path>
+      </svg>
     </div>
   </section>
+
   <section class="cards" id="music">
     <div class="card"><div class="icon">🎵</div><h3>AI Music</h3><p>Generate culturally authentic songs in any language, with real traditional instruments and scales.</p><a href="#contact">Create a Song →</a></div>
     <div class="card"><div class="icon">▶</div><h3>AI Video</h3><p>Turn your story into a cinematic music video with animated characters and scenes.</p><a href="#contact">Create a Video →</a></div>
   </section>
+
   <section class="contact" id="contact">
     <h2>Contact Me</h2>
     <form action="https://formspree.io/f/xaejnapv" method="POST">
