@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KalaVox Vocal Remover - Make Karaoke Track</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0a0a12;color:#fff;min-height:100vh;padding:20px}
+.container{max-width:640px;margin:0 auto;text-align:center}
+.logo{font-size:28px;font-weight:900;margin:18px 0 4px}
+.logo span{color:#a855f7}
+.sub{opacity:.7;margin-bottom:24px}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:22px;margin-bottom:14px}
+.upload{border:2px dashed #a855f7;border-radius:16px;padding:30px;cursor:pointer}
+.upload:hover{background:#262640}
+input[type=file]{display:none}
+.btn{width:100%;background:#fff;color:#000;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.btn:disabled{opacity:.5}
+.btn-purple{background:#a855f7;color:#fff}
+.status{margin:14px 0;min-height:22px;font-size:14px}
+audio{width:100%;margin-top:12px}
+.badge{display:inline-block;background:#22c55e;padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px;color:#000;font-weight:700}
+.note{font-size:12px;opacity:.6;margin-top:10px}
+.back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
+.slider-row{display:flex;align-items:center;gap:12px;margin-top:16px;text-align:left}
+.slider-row label{flex:1;font-size:14px}
+.slider-row input{flex:2}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">Kala<span>Vox</span> 🎤</div>
+<p class="sub">Vocal Remover - Upload a song, get a Karaoke track</p>
+<div class="card">
+<span class="badge">100% FREE • Works in your browser • No upload to server</span>
+<h3 style="margin:12px 0">1. Upload Song</h3>
+<label class="upload" for="fileInput">
+<div style="font-size:40px">🎵</div>
+<div style="margin-top:8px;font-weight:700" id="fileName">Click to choose MP3 / WAV</div>
+<div style="opacity:.6;font-size:13px;margin-top:4px">Your file stays on your phone / PC. Never uploaded.</div>
+</label>
+<input type="file" id="fileInput" accept="audio/*">
+<div class="slider-row">
+<label>Vocal Removal Strength</label>
+<input type="range" id="strength" min="0" max="100" value="80">
+<span id="strengthVal">80%</span>
+</div>
+<button class="btn btn-purple" id="processBtn" disabled>🎤 Remove Vocals</button>
+<div class="status" id="status"></div>
+</div>
+<div class="card" id="resultCard" style="display:none">
+<h3>✅ Karaoke Track Ready!</h3>
+<p style="opacity:.7;font-size:14px">Original vocals reduced. Play it and sing along!</p>
+<audio id="originalAudio" controls></audio>
+<p style="font-size:12px;opacity:.6;margin-top:10px">Original - for comparison</p>
+<audio id="karaokeAudio" controls></audio>
+<p style="font-size:12px;opacity:.6;margin-top:4px">Karaoke - Vocals Removed</p>
+<a id="downloadBtn" class="btn btn-purple" style="display:block;text-decoration:none;text-align:center;margin-top:14px" download="kalavox-karaoke.wav">⬇️ Download Karaoke Track (WAV)</a>
+<p class="note">Tip: If vocals are still loud, try 100% strength. If music sounds hollow, try 60%. This uses center-channel removal - works best on studio songs where vocal is centered.</p>
+<button class="btn" onclick="location.reload()">🔄 Try Another Song</button>
+</div>
+<a class="back" href="/ai-music/">← Back to AI Music</a>
+<a class="back" href="/">← Back to KalaVox Home</a>
+</div>
+<script>
+let audioBuffer=null, fileURL=null;
+const fileInput=document.getElementById('fileInput');
+const processBtn=document.getElementById('processBtn');
+document.getElementById('strength').oninput=e=>{document.getElementById('strengthVal').textContent=e.target.value+'%';};
+fileInput.onchange=async()=>{
+  const file=fileInput.files[0]; if(!file) return;
+  document.getElementById('fileName').textContent='🎵 '+file.name;
+  document.getElementById('status').textContent='Loading...';
+  fileURL=URL.createObjectURL(file);
+  document.getElementById('originalAudio').src=fileURL;
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const arr=await file.arrayBuffer();
+  audioBuffer=await ctx.decodeAudioData(arr);
+  document.getElementById('status').textContent='✅ Loaded: '+file.name+' • '+(audioBuffer.duration.toFixed(1))+' sec • '+(audioBuffer.numberOfChannels)+' channels';
+  processBtn.disabled=false;
+};
+processBtn.onclick=async()=>{
+  if(!audioBuffer) return;
+  processBtn.disabled=true; processBtn.textContent='Processing...';
+  document.getElementById('status').textContent='Removing vocals... This runs on your device, may take 10-30 sec for long songs.';
+  await new Promise(r=>setTimeout(r,100));
+  try{
+    const strength=document.getElementById('strength').value/100;
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const len=audioBuffer.length;
+    const out=ctx.createBuffer(2, len, audioBuffer.sampleRate);
+    const left=audioBuffer.getChannelData(0);
+    const right=audioBuffer.numberOfChannels>1?audioBuffer.getChannelData(1):left;
+    const outL=out.getChannelData(0), outR=out.getChannelData(1);
+    // Center-channel removal: vocal is usually centered (L==R), music is stereo (L!=R)
+    // karaoke = L - R, scaled
+    for(let i=0;i<len;i++){
+      const center=(left[i]+right[i])/2;
+      const diff=(left[i]-right[i])/2;
+      // Mix: keep diff (music) + a little original to avoid hollow sound
+      const kL = diff + (1-strength)*left[i]*0.3;
+      const kR = -diff + (1-strength)*right[i]*0.3;
+      outL[i]=Math.max(-1,Math.min(1,kL*1.8));
+      outR[i]=Math.max(-1,Math.min(1,kR*1.8));
+    }
+    // Render to WAV blob
+    const wav=bufferToWav(out);
+    const blob=new Blob([wav],{type:'audio/wav'});
+    const url=URL.createObjectURL(blob);
+    document.getElementById('karaokeAudio').src=url;
+    document.getElementById('downloadBtn').href=url;
+    document.getElementById('resultCard').style.display='block';
+    document.getElementById('status').textContent='✅ Done! Scroll down to play your karaoke track.';
+    document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    document.getElementById('status').textContent='❌ Error: '+e.message+' - Try a different MP3 / WAV file.';
+  }
+  processBtn.disabled=false; processBtn.textContent='🎤 Remove Vocals';
+};
+function bufferToWav(buffer){
+  const numCh=buffer.numberOfChannels, len=buffer.length*numCh*2+44;
+  const view=new DataView(new ArrayBuffer(len));
+  const write=(off,s)=>{for(let i=0;i<s.length;i++) view.setUint8(off+i,s.charCodeAt(i));};
+  write(0,'RIFF'); view.setUint32(4,len-8,true); write(8,'WAVE'); write(12,'fmt ');
+  view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,numCh,true);
+  view.setUint32(24,buffer.sampleRate,true); view.setUint32(28,buffer.sampleRate*numCh*2,true);
+  view.setUint16(32,numCh*2,true); view.setUint16(34,16,true); write(36,'data'); view.setUint32(40,len-44,true);
+  let offset=44;
+  for(let i=0;i<buffer.length;i++){
+    for(let ch=0;ch<numCh;ch++){
+      let s=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i]));
+      view.setInt16(offset, s<0?s*0x8000:s*0x7FFF, true); offset+=2;
+    }
+  }
+  return view.buffer;
+}
+</script>
+</body>
+</html>
