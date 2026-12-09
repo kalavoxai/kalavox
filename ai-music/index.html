@@ -43,13 +43,16 @@ textarea{min-height:110px;resize:vertical}
 .progress{height:8px;background:#262640;border-radius:999px;overflow:hidden;display:none}
 .progress div{height:100%;background:#a855f7;width:0%;transition:width .5s}
 .player{background:#1a1a2e;border:1px solid #a855f7;border-radius:20px;padding:20px;display:none;text-align:center}
-audio{width:100%;margin-top:12px}
 .badge{display:inline-block;background:#a855f7;padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
 .demo-note{font-size:12px;opacity:.6;margin-top:10px}
 .credits{text-align:center;font-size:13px;opacity:.7;margin-top:10px}
 .credits b{color:#a855f7}
 .back{display:block;text-align:center;margin:20px 0;color:#a855f7;text-decoration:none}
 .small-btn{background:#262640;border:1px solid #333;color:#fff;padding:7px 12px;border-radius:999px;cursor:pointer;font-size:12px;margin-top:8px}
+.preview-box{background:#0a0a12;border:1px solid #333;border-radius:12px;padding:14px;text-align:left;white-space:pre-wrap;font-size:14px;line-height:1.6;margin-top:12px}
+.preview-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.meta-tag{background:#262640;border:1px solid #333;padding:6px 12px;border-radius:999px;font-size:12px}
+.wait-box{background:#f59e0b;color:#000;padding:12px;border-radius:12px;font-size:14px;font-weight:700;margin-top:14px}
 </style>
 </head>
 <body>
@@ -63,7 +66,7 @@ audio{width:100%;margin-top:12px}
 </div>
 <div id="lyricsBox">
 <label>Your Lyrics</label>
-<textarea id="lyrics" placeholder="[Verse]&#10;Walking in Sarikei, morning light on the river&#10;&#10;[Chorus]&#10;Sarikei, my home, you shine so bright">[Verse]
+<textarea id="lyrics">[Verse]
 Walking in Sarikei, morning light on the river
 
 [Chorus]
@@ -73,11 +76,11 @@ Sarikei, my home, you shine so bright</textarea>
 </div>
 <div id="textBox" style="display:none">
 <label>Describe Your Song</label>
-<textarea id="prompt" placeholder="e.g. A happy Malay pop song about Sarikei, acoustic guitar, female voice...">A happy pop song about Sarikei, with acoustic guitar</textarea>
+<textarea id="prompt">A happy pop song about Sarikei, with acoustic guitar</textarea>
 </div>
 <label>Title</label>
-<input type="text" id="title" placeholder="e.g. Sarikei Sunrise" value="Sarikei Sunrise">
-<label>Styles - Genre, Vibe, Tempo, Instruments</label>
+<input type="text" id="title" value="Sarikei Sunrise">
+<label>Styles</label>
 <textarea id="styleText" style="min-height:70px">pop, happy, acoustic guitar, 100 bpm</textarea>
 <div class="styles" id="styles">
 <button class="style-btn active" data-s="Pop">Pop</button>
@@ -137,15 +140,16 @@ Sarikei, my home, you shine so bright</textarea>
 <div class="status" id="recordStatus"></div>
 </div>
 <button class="generate-btn" id="genBtn">✨ Generate My Song</button>
-<div class="credits">Credits: <b>10</b> • Demo Mode</div>
+<div class="credits">Credits: <b>10</b> • Honest Demo Mode - No fake audio</div>
 <div class="status" id="status"></div>
 <div class="progress" id="progress"><div id="bar"></div></div>
 <div class="player" id="player">
-<span class="badge">✨ DEMO MODE - Real Suno via kie.ai coming soon</span>
+<span class="badge">✨ YOUR SONG STRUCTURE IS READY</span>
 <h3 id="songTitle">Your Song is Ready!</h3>
-<p id="songDesc" style="opacity:.7;font-size:14px"></p>
-<audio id="audio" controls></audio>
-<p class="demo-note" id="demoNote"></p>
+<div class="preview-meta" id="previewMeta"></div>
+<div class="preview-box" id="previewLyrics"></div>
+<div class="wait-box">⏳ Audio coming soon - Connect Suno via kie.ai to hear this song sung in this exact style & voice.</div>
+<p class="demo-note" id="demoNote">We removed fake demo audio. KalaVox will never play a stock loop and pretend it's your AI song. When Suno is connected, this exact prompt will become a real song.</p>
 <button class="generate-btn" onclick="location.reload()" style="background:#262640;color:#fff">🔄 Make Another</button>
 </div>
 <a class="back" href="/">← Back to KalaVox</a>
@@ -207,82 +211,6 @@ recordBtn.onclick=async()=>{
     recordStatus.textContent='🔴 Recording... hum your melody!';
   }catch(e){ recordStatus.textContent='❌ Mic blocked. Allow microphone in browser settings.'; }
 };
-const DEMO_TRACKS={
-  'Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-  'Malay Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
-  'Ballad':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
-  'Hip Hop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
-  'Rock':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
-  'Acoustic':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
-  'K-Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
-  'Iban':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
-  'Chinese Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
-  'Cantonese':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
-  'Mandarin Ballad':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
-  'Indian Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
-  'Bollywood':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
-  'J-Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
-  'R&B':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
-  'Soul':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
-  'Jazz':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',
-  'Blues':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',
-  'Country':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
-  'Folk':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
-  'EDM':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
-  'Dance':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
-  'Lo-Fi':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
-  'Chill':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
-  'Classical':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
-  'Piano':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
-  'Gospel':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',
-  'Reggae':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
-  'Metal':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
-  'Punk':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
-  'Rap':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
-  'Afrobeats':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
-  'Tamil':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
-  'Dangdut':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
-  'Korean Ballad':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
-  'Indonesian Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
-};
-const STYLE_LABEL={
-  'Pop':'Upbeat Pop • Bright, catchy',
-  'Malay Pop':'Malay Pop • Warm, acoustic',
-  'Ballad':'Ballad • Slow, piano, emotional',
-  'Hip Hop':'Hip Hop • Beat-driven',
-  'Rock':'Rock • Guitar-driven',
-  'Acoustic':'Acoustic • Guitar + soft feel',
-  'K-Pop':'K-Pop • Bright, synth pop',
-  'Iban':'Iban • Sarawak vibe, warm',
-  'Chinese Pop':'Chinese Pop • Bright, melodic',
-  'Cantonese':'Cantonese • Melodic, emotional',
-  'Mandarin Ballad':'Mandarin Ballad • Slow, emotional',
-  'Indian Pop':'Indian Pop • Rhythmic, bright',
-  'Bollywood':'Bollywood • Dramatic, rhythmic',
-  'J-Pop':'J-Pop • Bright, energetic',
-  'R&B':'R&B • Smooth, soulful',
-  'Soul':'Soul • Warm, emotional',
-  'Jazz':'Jazz • Smooth, swing',
-  'Blues':'Blues • Soulful guitar',
-  'Country':'Country • Storytelling, acoustic',
-  'Folk':'Folk • Acoustic storytelling',
-  'EDM':'EDM • High energy, synth',
-  'Dance':'Dance • High energy',
-  'Lo-Fi':'Lo-Fi • Chill, relaxed',
-  'Chill':'Chill • Relaxed, soft',
-  'Classical':'Classical • Orchestral',
-  'Piano':'Piano • Solo piano, calm',
-  'Gospel':'Gospel • Uplifting, choir feel',
-  'Reggae':'Reggae • Relaxed groove',
-  'Metal':'Metal • Heavy guitar',
-  'Punk':'Punk • Fast, raw',
-  'Rap':'Rap • Beat + flow',
-  'Afrobeats':'Afrobeats • Rhythmic, groove',
-  'Tamil':'Tamil • Rhythmic, melodic',
-  'Dangdut':'Dangdut • Indonesian groove',
-  'Korean Ballad':'Korean Ballad • Emotional, piano',
-  'Indonesian Pop':'Indonesian Pop • Warm, catchy'
-};
 const genBtn=document.getElementById('genBtn');
 genBtn.onclick=async()=>{
   const lyrics=document.getElementById('lyrics').value.trim();
@@ -291,33 +219,37 @@ genBtn.onclick=async()=>{
   const styleText=document.getElementById('styleText').value.trim();
   if(mode==='lyrics' && !lyrics){ alert('Add your lyrics first!'); return; }
   if(mode==='text' && !prompt){ alert('Describe your song first!'); return; }
-  genBtn.disabled=true; genBtn.textContent='Generating...';
+  genBtn.disabled=true; genBtn.textContent='Preparing...';
   document.getElementById('progress').style.display='block';
-  const steps=['Understanding your '+(mode==='lyrics'?'lyrics':'prompt')+'...','Style: '+selectedStyle+' • Voice: '+selectedVoice+' • '+(isInstrumental?'Instrumental':'With Vocals')+'...','Writing melody...','Composing arrangement...','Adding '+(isInstrumental?'instruments':'vocals')+'...','Mixing & mastering...'];
+  const steps=['Understanding your '+(mode==='lyrics'?'lyrics':'prompt')+'...','Style: '+selectedStyle+' • Voice: '+selectedVoice+'...','Structuring Verse / Chorus...','Preparing for Suno...','Ready - waiting for Suno connection...'];
   for(let i=0;i<steps.length;i++){
     document.getElementById('status').textContent=steps[i];
     document.getElementById('bar').style.width=((i+1)/steps.length*100)+'%';
-    await new Promise(r=>setTimeout(r,1100));
+    await new Promise(r=>setTimeout(r,900));
   }
+  // Try real API - if it returns audio, we will play it. If not, show honest preview.
   try{
     const res=await fetch('/api/generate-music',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,lyrics,prompt,title,style:styleText,voice:selectedVoice,instrumental:isInstrumental,hasRecording})});
     const data=await res.json();
-    if(data.audioUrl){ showSong(data.title||title, data.description||'', data.audioUrl); return; }
+    if(data.audioUrl){
+      // Real Suno song - show audio player
+      document.getElementById('player').innerHTML='<span class="badge">✅ REAL SUNO SONG</span><h3>'+title+'</h3><audio controls style="width:100%;margin-top:12px" src="'+data.audioUrl+'"></audio><p class="demo-note">'+data.description+'</p>';
+      document.getElementById('player').style.display='block';
+      document.getElementById('status').textContent='✅ Done! Real Suno song ready!';
+      document.getElementById('player').scrollIntoView({behavior:'smooth'});
+      genBtn.disabled=false; genBtn.textContent='✨ Generate My Song';
+      return;
+    }
   }catch(e){}
-  const demoUrl=DEMO_TRACKS[selectedStyle]||DEMO_TRACKS['Pop'];
-  const desc=(mode==='lyrics'?'Lyrics to Song • ':'Text to Song • ')+STYLE_LABEL[selectedStyle]+' • Voice: '+(isInstrumental?'Instrumental':selectedVoice)+' • '+(hasRecording?'With your hum (VibeSeed)':'');
-  showSong(title+' (Demo) - '+selectedStyle, desc, demoUrl);
-};
-function showSong(title,desc,url){
-  document.getElementById('status').textContent='✅ Done!';
+  // Honest Mode - no fake audio
+  document.getElementById('status').textContent='✅ Structure ready!';
   document.getElementById('player').style.display='block';
   document.getElementById('songTitle').textContent=title;
-  document.getElementById('songDesc').textContent=desc;
-  document.getElementById('demoNote').textContent='This is a style-matched demo preview. When you add your kie.ai Suno key, this will be YOUR real AI song in this exact style, voice and lyrics.';
-  const audio=document.getElementById('audio'); audio.src=url; audio.play().catch(()=>{});
+  document.getElementById('previewMeta').innerHTML='<span class="meta-tag">🎵 '+selectedStyle+'</span><span class="meta-tag">🎤 '+(isInstrumental?'Instrumental':selectedVoice)+'</span><span class="meta-tag">'+(mode==='lyrics'?'Lyrics to Song':'Text to Song')+'</span><span class="meta-tag">'+(hasRecording?'🎙️ With your hum':'')+'</span>';
+  document.getElementById('previewLyrics').textContent=(mode==='lyrics'?lyrics:prompt)+'\n\n---\nStyle: '+styleText+'\nVoice: '+(isInstrumental?'Instrumental':selectedVoice)+'\nTitle: '+title;
   document.getElementById('player').scrollIntoView({behavior:'smooth'});
   genBtn.disabled=false; genBtn.textContent='✨ Generate My Song';
-}
+};
 </script>
 </body>
 </html>
