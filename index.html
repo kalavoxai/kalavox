@@ -14,7 +14,7 @@ body{background:#08080f;color:#fff;min-height:100vh}
 .logo-text span{color:#a855f7}
 .topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
 .hero{max-width:1100px;margin:0 auto;padding:10px 20px 20px;text-align:center}
-.hero-logo{display:block;height:110px;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755} .hero .pill{display:inline-block;margin:0 auto}
+.hero-logo{display:block;height:110px;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
 .pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
 .hero h1{font-size:44px;line-height:1.05;font-weight:900;letter-spacing:-1.5px;margin:16px 0 12px}
 .hero h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -26,15 +26,14 @@ body{background:#08080f;color:#fff;min-height:100vh}
 .grid{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:34px}}
 .card{background:#12121f;border:1px solid #23233a;border-radius:22px;padding:22px;text-align:left;position:relative}
-.card .icon{font-size:32px;width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.c1 .icon{background:#a855f722}.c2 .icon{background:#f59e0b22}.c3 .icon{background:#ec489922}.c4 .icon{background:#22c55e22}
+.card .icon{width:56px;height:56px;border-radius:16px;margin-bottom:14px;object-fit:cover;display:block}
 .card h3{font-size:19px;margin-bottom:6px}
 .card p{opacity:.7;font-size:14px;line-height:1.6;margin-bottom:16px}
 .card a{color:#a855f7;font-weight:800;text-decoration:none;font-size:14px}
 .card .tag{position:absolute;top:16px;right:16px;font-size:11px;background:#f59e0b;color:#000;padding:4px 8px;border-radius:999px;font-weight:800}
 .pro{max-width:1100px;margin:6px auto 20px;padding:0 20px}
 .pro-inner{background:linear-gradient(135deg,#1a0b2e,#2d1a4a,#0f172a);border:1px solid #a855f755;border-radius:24px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.pro-inner h2{font-size:24px;margin-bottom:6px}
+.pro-inner h2{font-size:24px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
 .pro-inner p{opacity:.75;font-size:14px}
 .price{font-size:32px;font-weight:900}.price span{font-size:14px;opacity:.6;font-weight:400}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}
@@ -42,24 +41,24 @@ body{background:#08080f;color:#fff;min-height:100vh}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="logo-text"><img src="/logo.png" class="logo-img" alt="KalaVox"> Kala<span>Vox</span> 🎤</div><a href="/pro/">👑 Go Pro</a></div>
+<div class="topbar"><div class="logo-text"><img src="/logo.png" class="logo-img" alt="KalaVox"> Kala<span>Vox</span></div><a href="/pro/">Go Pro</a></div>
 <div class="hero">
 <img src="/logo.png" class="hero-logo" alt="KalaVox - AI Music Movie">
-<span class="pill">✨ 🤖 AI • 🎵 Music • 🎬 Movie • All in One</span>
+<span class="pill">AI • Music • Movie • All in One</span>
 <h1>Create Music.<br><em>Remove Vocals.<br>Make Videos.</em></h1>
 <p>AI Music, Vocal Remover, Song Cover & AI Video - everything you need to make your next hit, in one place. No external site.</p>
 <div class="hero-btns">
-<a class="btn btn-gold" href="/pro/">👑 Get KalaVox Pro - RM9.90/mo</a>
-<a class="btn btn-dark" href="/ai-music/">🎵 Try AI Music Free →</a>
+<a class="btn btn-gold" href="/pro/">Get KalaVox Pro - RM9.90/mo</a>
+<a class="btn btn-dark" href="/ai-music/">Try AI Music Free →</a>
 </div>
 </div>
 <div class="grid">
-<div class="card c1"><div class="icon">🤖🎵</div><h3>AI Music</h3><p>Create original songs from text. Choose style, mood & BPM.</p><a href="/ai-music/">Create AI Music →</a></div>
-<div class="card c2"><span class="tag">MOST POPULAR</span><div class="icon">🎤🎧</div><h3>Vocal Remover</h3><p>Separate Music + Vocal in seconds. MDX-Net 95% clean.</p><a href="/vocal-remover/">Remove Vocals →</a></div>
-<div class="card c3"><div class="icon">🎙️🎶</div><h3>Song Cover</h3><p>Turn any song into YOUR cover. Pick your voice style.</p><a href="/song-cover/">Make Song Cover →</a></div>
-<div class="card c4"><span class="tag">NEW</span><div class="icon">🎬🎞️</div><h3>AI Video</h3><p>Turn your song into a cinematic music video or lyric video.</p><a href="/ai-video/">Create AI Video →</a></div>
+<div class="card c1"><img src="/icon-ai-music.png" class="icon" alt="AI Music"><h3>AI Music</h3><p>Create original songs from text. Choose style, mood & BPM.</p><a href="/ai-music/">Create AI Music →</a></div>
+<div class="card c2"><span class="tag">MOST POPULAR</span><img src="/icon-vocal.png" class="icon" alt="Vocal Remover"><h3>Vocal Remover</h3><p>Separate Music + Vocal in seconds. MDX-Net 95% clean.</p><a href="/vocal-remover/">Remove Vocals →</a></div>
+<div class="card c3"><img src="/icon-cover.png" class="icon" alt="Song Cover"><h3>Song Cover</h3><p>Turn any song into YOUR cover. Pick your voice style.</p><a href="/song-cover/">Make Song Cover →</a></div>
+<div class="card c4"><span class="tag">NEW</span><img src="/icon-video.png" class="icon" alt="AI Video"><h3>AI Video</h3><p>Turn your song into a cinematic music video or lyric video.</p><a href="/ai-video/">Create AI Video →</a></div>
 </div>
-<div class="pro"><div class="pro-inner"><div><h2>👑 KalaVox Pro - Full Features</h2><p>Unlimited AI Music, Vocal Removal, Song Cover & AI Video • No daily limit • Priority • WAV</p></div><div style="text-align:right"><div class="price">RM9.90 <span>/ month</span></div><a class="btn btn-gold" href="/pro/" style="margin-top:10px">Upgrade to Pro →</a></div></div></div>
+<div class="pro"><div class="pro-inner"><div><h2><img src="/icon.png" style="height:32px;width:32px;border-radius:8px;object-fit:cover"> KalaVox Pro - Full Features</h2><p>Unlimited AI Music, Vocal Removal, Song Cover & AI Video • No daily limit • Priority • WAV</p></div><div style="text-align:right"><div class="price">RM9.90 <span>/ month</span></div><a class="btn btn-gold" href="/pro/" style="margin-top:10px">Upgrade to Pro →</a></div></div></div>
 <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.<br>Contact via Contact Us - Enquiry Form only. No WhatsApp, no direct email.</div>
 </body>
 </html>
