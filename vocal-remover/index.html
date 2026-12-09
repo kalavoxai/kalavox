@@ -3,28 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KalaVox Vocal Remover - Make Karaoke Track</title>
+<title>KalaVox Vocal Remover - Music + Vocal</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{background:#0a0a12;color:#fff;min-height:100vh;padding:20px}
-.container{max-width:640px;margin:0 auto;text-align:center}
+.container{max-width:700px;margin:0 auto;text-align:center}
 .logo{font-size:28px;font-weight:900;margin:18px 0 4px}
 .logo span{color:#a855f7}
-.sub{opacity:.7;margin-bottom:24px}
-.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:22px;margin-bottom:14px}
-.upload{border:2px dashed #a855f7;border-radius:16px;padding:30px;cursor:pointer;display:block}
+.sub{opacity:.7;margin-bottom:20px}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:20px;margin-bottom:14px}
+.upload{border:2px dashed #a855f7;border-radius:16px;padding:28px;cursor:pointer;display:block}
 .upload:hover{background:#262640}
 input[type=file]{display:none}
 .btn{width:100%;background:#fff;color:#000;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
 .btn:disabled{opacity:.5}
 .btn-purple{background:#a855f7;color:#fff}
-.btn-ai{background:#22c55e;color:#000}
 .status{margin:14px 0;min-height:22px;font-size:14px}
-audio{width:100%;margin-top:12px}
 .badge{display:inline-block;background:#22c55e;padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px;color:#000;font-weight:700}
 .note{font-size:12px;opacity:.6;margin-top:10px;line-height:1.5}
 .back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
-.slider-row{display:flex;align-items:center;gap:12px;margin-top:16px;text-align:left}
+.slider-row{display:flex;align-items:center;gap:12px;margin-top:14px;text-align:left}
 .slider-row label{flex:1.2;font-size:14px}
 .slider-row input{flex:2}
 .toggle-row{display:flex;justify-content:space-between;align-items:center;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:12px 14px;margin-top:12px;text-align:left}
@@ -32,154 +30,216 @@ audio{width:100%;margin-top:12px}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}
 .switch.on{background:#a855f7}
 .switch.on::after{left:27px}
-.divider{display:flex;align-items:center;gap:12px;margin:18px 0;opacity:.6;font-size:13px}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:#333}
-.compare{display:flex;gap:8px}
-.compare button{flex:1;background:#262640;border:1px solid #333;color:#fff;padding:10px;border-radius:999px;cursor:pointer;font-size:13px}
-.compare button.active{background:#a855f7;border-color:#a855f7}
+/* Track UI like vocalremover.org */
+.track{background:#0a0a12;border:1px solid #333;border-radius:16px;padding:14px;margin-top:14px;text-align:left}
+.track-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.track-title{font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dot-music{background:#22c55e}
+.dot-vocal{background:#a855f7}
+canvas{width:100%;height:70px;background:#1a1a2e;border-radius:10px;cursor:pointer}
+.track-controls{display:flex;align-items:center;gap:10px;margin-top:10px}
+.track-controls button{background:#262640;border:1px solid #333;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:16px;flex-shrink:0}
+.track-controls input{flex:1}
+.vol-label{font-size:13px;min-width:52px;text-align:right}
+.mix-bar{background:#a855f7;border-radius:12px;padding:12px;margin-top:14px;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
 <div class="container">
 <div class="logo">Kala<span>Vox</span> 🎤</div>
-<p class="sub">Vocal Remover - Upload a song, get a Karaoke track</p>
+<p class="sub">Vocal Remover - Music + Vocal, like a studio</p>
 <div class="card">
-<span class="badge">100% FREE • Works in your browser • No upload to server</span>
+<span class="badge">100% FREE • Built into KalaVox • No external site</span>
 <h3 style="margin:12px 0">1. Upload Song</h3>
 <label class="upload" for="fileInput">
 <div style="font-size:40px">🎵</div>
 <div style="margin-top:8px;font-weight:700" id="fileName">Click to choose MP3 / WAV</div>
-<div style="opacity:.6;font-size:13px;margin-top:4px">Your file stays on your phone / PC. Never uploaded.</div>
+<div style="opacity:.6;font-size:13px;margin-top:4px">Your file stays on your device. Never uploaded.</div>
 </label>
 <input type="file" id="fileInput" accept="audio/*">
 <div class="slider-row">
-<label>Vocal Removal Strength</label>
+<label>Removal Strength</label>
 <input type="range" id="strength" min="0" max="100" value="90">
 <span id="strengthVal">90%</span>
 </div>
 <div class="toggle-row">
-<div><b>Keep Bass & Drums</b><span>Prevents hollow sound - keeps low frequencies</span></div>
+<div><b>Keep Bass & Drums</b><span>Prevents hollow sound</span></div>
 <div class="switch on" id="bassSwitch" onclick="toggleBass()"></div>
 </div>
-<div class="toggle-row">
-<div><b>Vocal Band Cut</b><span>Extra cut 300Hz-3kHz where vocals live</span></div>
-<div class="switch on" id="bandSwitch" onclick="toggleBand()"></div>
-</div>
-<button class="btn btn-purple" id="processBtn" disabled>🎤 Remove Vocals - Browser Mode (70-85%)</button>
+<button class="btn btn-purple" id="processBtn" disabled>🎤 Split into Music + Vocal</button>
 <div class="status" id="status"></div>
-<div class="divider">NEED 100% CLEAN?</div>
-<a class="btn btn-ai" href="https://vocalremover.org/" target="_blank" rel="noopener">🤖 Try AI Vocal Remover - 95% Clean (Free External Tool) ↗</a>
-<p class="note">Browser Mode = fast, private, 70-85% removal. AI Mode = uses AI stem separation (Demucs), 95% clean, but file is uploaded to that service. KalaVox will add built-in AI mode later.</p>
 </div>
+
 <div class="card" id="resultCard" style="display:none">
-<h3>✅ Karaoke Track Ready!</h3>
-<p style="opacity:.7;font-size:14px">V2 - Stronger center removal + bass kept + vocal band cut.</p>
-<div class="compare" style="margin-top:12px">
-<button id="btnOrig" onclick="playOrig()">▶️ Original</button>
-<button id="btnKara" class="active" onclick="playKara()">🎤 Karaoke</button>
+<h3>✅ Split Done!</h3>
+<p style="opacity:.7;font-size:14px">Drag sliders to mix. Music 100% + Vocal 0% = Karaoke. Music 0% + Vocal 100% = Acapella.</p>
+
+<!-- MUSIC TRACK -->
+<div class="track">
+<div class="track-head">
+<div class="track-title"><span class="dot dot-music"></span> 🎵 Music</div>
+<div style="font-size:12px;opacity:.6" id="musicTime">0:00 / 0:00</div>
 </div>
-<audio id="originalAudio" controls></audio>
-<audio id="karaokeAudio" controls style="display:none"></audio>
-<a id="downloadBtn" class="btn btn-purple" download="kalavox-karaoke.wav">⬇️ Download Karaoke Track (WAV)</a>
-<p class="note">Honest note: Browser removal can never be 100%. If you still hear vocal reverb / backing vocals, that's normal. For studio-clean karaoke, use the AI button above. Tip: Try 100% strength + Keep Bass ON for best balance.</p>
+<canvas id="musicCanvas" width="600" height="70"></canvas>
+<div class="track-controls">
+<button id="musicPlayBtn" onclick="toggleMusic()">▶️</button>
+<input type="range" id="musicVol" min="0" max="100" value="100" oninput="updateMix()">
+<span class="vol-label" id="musicVolLabel">100%</span>
+</div>
+</div>
+
+<!-- VOCAL TRACK -->
+<div class="track">
+<div class="track-head">
+<div class="track-title"><span class="dot dot-vocal"></span> 🎤 Vocal</div>
+<div style="font-size:12px;opacity:.6" id="vocalTime">0:00 / 0:00</div>
+</div>
+<canvas id="vocalCanvas" width="600" height="70"></canvas>
+<div class="track-controls">
+<button id="vocalPlayBtn" onclick="toggleVocal()">▶️</button>
+<input type="range" id="vocalVol" min="0" max="100" value="0" oninput="updateMix()">
+<span class="vol-label" id="vocalVolLabel">0%</span>
+</div>
+</div>
+
+<div class="mix-bar" id="mixBar">🎧 Now Playing: Karaoke Mix - Music 100% • Vocal 0%</div>
+<div style="display:flex;gap:8px;margin-top:12px">
+<button class="btn btn-purple" style="flex:1" onclick="setMix(100,0)">Karaoke</button>
+<button class="btn" style="flex:1;background:#262640;color:#fff" onclick="setMix(50,50)">Original</button>
+<button class="btn" style="flex:1;background:#262640;color:#fff" onclick="setMix(0,100)">Acapella</button>
+</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<a id="dlMusic" class="btn" style="flex:1;background:#22c55e;color:#000" download="kalavox-music.wav">⬇️ Music</a>
+<a id="dlVocal" class="btn" style="flex:1;background:#a855f7;color:#fff" download="kalavox-vocal.wav">⬇️ Vocal</a>
+</div>
 <button class="btn" onclick="location.reload()">🔄 Try Another Song</button>
+<p class="note">Honest note: This is browser separation (center-channel). It gives you Music + Vocal to mix, like vocalremover.org UI. For 95% AI-clean separation, KalaVox AI Mode (Demucs) is coming - same UI, better separation, still inside KalaVox.</p>
 </div>
 <a class="back" href="/ai-music/">← Back to AI Music</a>
 <a class="back" href="/">← Back to KalaVox Home</a>
 </div>
+
+<audio id="musicAudio" style="display:none"></audio>
+<audio id="vocalAudio" style="display:none"></audio>
+
 <script>
-let audioBuffer=null, keepBass=true, vocalBand=true;
-let origURL=null, karaURL=null;
+let audioBuffer=null, keepBass=true;
+let musicBlobUrl=null, vocalBlobUrl=null;
 const fileInput=document.getElementById('fileInput');
 const processBtn=document.getElementById('processBtn');
 function toggleBass(){ keepBass=!keepBass; document.getElementById('bassSwitch').classList.toggle('on',keepBass); }
-function toggleBand(){ vocalBand=!vocalBand; document.getElementById('bandSwitch').classList.toggle('on',vocalBand); }
-function playOrig(){
-  document.getElementById('originalAudio').style.display='block';
-  document.getElementById('karaokeAudio').style.display='none';
-  document.getElementById('btnOrig').classList.add('active');
-  document.getElementById('btnKara').classList.remove('active');
-  document.getElementById('karaokeAudio').pause();
-  document.getElementById('originalAudio').play();
-}
-function playKara(){
-  document.getElementById('originalAudio').style.display='none';
-  document.getElementById('karaokeAudio').style.display='block';
-  document.getElementById('btnKara').classList.add('active');
-  document.getElementById('btnOrig').classList.remove('active');
-  document.getElementById('originalAudio').pause();
-  document.getElementById('karaokeAudio').play();
-}
 document.getElementById('strength').oninput=e=>{document.getElementById('strengthVal').textContent=e.target.value+'%';};
+function fmt(t){ if(!isFinite(t)) return '0:00'; const m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); }
+function setMix(m,v){
+  document.getElementById('musicVol').value=m;
+  document.getElementById('vocalVol').value=v;
+  updateMix();
+}
+function updateMix(){
+  const m=+document.getElementById('musicVol').value;
+  const v=+document.getElementById('vocalVol').value;
+  document.getElementById('musicVolLabel').textContent=m+'%';
+  document.getElementById('vocalVolLabel').textContent=v+'%';
+  document.getElementById('musicAudio').volume=m/100;
+  document.getElementById('vocalAudio').volume=v/100;
+  let label='Custom Mix';
+  if(m===100&&v===0) label='Karaoke Mix';
+  if(m===0&&v===100) label='Acapella Mix';
+  if(m===50&&v===50) label='Original Mix';
+  document.getElementById('mixBar').textContent='🎧 Now Playing: '+label+' - Music '+m+'% • Vocal '+v+'%';
+}
+function toggleMusic(){
+  const a=document.getElementById('musicAudio'), b=document.getElementById('vocalAudio');
+  if(a.paused){ a.play(); b.play(); document.getElementById('musicPlayBtn').textContent='⏸️'; document.getElementById('vocalPlayBtn').textContent='⏸️'; }
+  else { a.pause(); b.pause(); document.getElementById('musicPlayBtn').textContent='▶️'; document.getElementById('vocalPlayBtn').textContent='▶️'; }
+}
+function toggleVocal(){ toggleMusic(); }
+function drawWave(canvas, channelData, color){
+  const ctx=canvas.getContext('2d');
+  const w=canvas.width, h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#1a1a2e'; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle=color;
+  const step=Math.floor(channelData.length/w);
+  for(let x=0;x<w;x++){
+    let min=1, max=-1;
+    for(let i=0;i<step;i+=4){
+      const v=channelData[x*step+i]||0;
+      if(v<min) min=v; if(v>max) max=v;
+    }
+    const y1=(1+min)*h/2, y2=(1+max)*h/2;
+    ctx.fillRect(x, y1, 1, Math.max(1,y2-y1));
+  }
+}
 fileInput.onchange=async()=>{
   const file=fileInput.files[0]; if(!file) return;
   document.getElementById('fileName').textContent='🎵 '+file.name;
   document.getElementById('status').textContent='Loading...';
-  origURL=URL.createObjectURL(file);
-  document.getElementById('originalAudio').src=origURL;
   const ctx=new (window.AudioContext||window.webkitAudioContext)();
   const arr=await file.arrayBuffer();
   audioBuffer=await ctx.decodeAudioData(arr);
-  document.getElementById('status').textContent='✅ Loaded: '+file.name+' • '+audioBuffer.duration.toFixed(1)+' sec • '+audioBuffer.numberOfChannels+' ch';
+  document.getElementById('status').textContent='✅ Loaded: '+file.name+' • '+audioBuffer.duration.toFixed(1)+' sec';
   processBtn.disabled=false;
 };
 processBtn.onclick=async()=>{
   if(!audioBuffer) return;
-  processBtn.disabled=true; processBtn.textContent='Processing V2...';
-  document.getElementById('status').textContent='V2 processing: center removal + vocal band cut + bass keep... 10-30 sec for long songs.';
+  processBtn.disabled=true; processBtn.textContent='Splitting...';
+  document.getElementById('status').textContent='Splitting into Music + Vocal... 10-30 sec.';
   await new Promise(r=>setTimeout(r,100));
   try{
     const strength=document.getElementById('strength').value/100;
     const ctx=new (window.AudioContext||window.webkitAudioContext)();
     const len=audioBuffer.length, sr=audioBuffer.sampleRate;
-    const out=ctx.createBuffer(2, len, sr);
+    const musicBuf=ctx.createBuffer(2,len,sr);
+    const vocalBuf=ctx.createBuffer(2,len,sr);
     const left=audioBuffer.getChannelData(0);
     const right=audioBuffer.numberOfChannels>1?audioBuffer.getChannelData(1):left;
-    const outL=out.getChannelData(0), outR=out.getChannelData(1);
-    // Simple lowpass state for bass preservation - estimate bass as slow-moving average
-    let bassL=0, bassR=0;
-    const bassAlpha=0.02; // ~150Hz cutoff approx
-    // For vocal band cut, we track mid-band energy via difference of fast/slow averages
-    let midL=0, midR=0;
+    const mL=musicBuf.getChannelData(0), mR=musicBuf.getChannelData(1);
+    const vL=vocalBuf.getChannelData(0), vR=vocalBuf.getChannelData(1);
+    let bassL=0, bassR=0; const bassAlpha=0.02;
     for(let i=0;i<len;i++){
       const l=left[i], r=right[i];
-      const mid=(l+r)/2;
-      const side=(l-r)/2;
-      // Bass: lowpass of original
-      bassL += bassAlpha*(l-bassL);
-      bassR += bassAlpha*(r-bassR);
-      // Vocal band estimate: mid minus bass (rough 300Hz-3kHz region)
-      const vocalEst = mid - (bassL+bassR)/2;
-      let kL, kR;
-      if(vocalBand){
-        // Remove vocal band more aggressively, keep side (music) + bass
-        const cleanMid = mid - vocalEst*strength*0.9;
-        kL = side + cleanMid*0.25;
-        kR = -side + cleanMid*0.25;
-      } else {
-        kL = side + mid*(1-strength)*0.3;
-        kR = -side + mid*(1-strength)*0.3;
-      }
-      if(keepBass){
-        kL += bassL*0.9;
-        kR += bassR*0.9;
-      }
-      outL[i]=Math.max(-1,Math.min(1,kL*1.9));
-      outR[i]=Math.max(-1,Math.min(1,kR*1.9));
+      const mid=(l+r)/2, side=(l-r)/2;
+      bassL+=bassAlpha*(l-bassL); bassR+=bassAlpha*(r-bassR);
+      const vocalEst=mid-(bassL+bassR)/2;
+      const cleanMid=mid-vocalEst*strength*0.9;
+      let kL=side+cleanMid*0.25, kR=-side+cleanMid*0.25;
+      if(keepBass){ kL+=bassL*0.9; kR+=bassR*0.9; }
+      mL[i]=Math.max(-1,Math.min(1,kL*1.9));
+      mR[i]=Math.max(-1,Math.min(1,kR*1.9));
+      // Vocal = center
+      vL[i]=Math.max(-1,Math.min(1,mid*1.2));
+      vR[i]=Math.max(-1,Math.min(1,mid*1.2));
     }
-    const wav=bufferToWav(out);
-    const blob=new Blob([wav],{type:'audio/wav'});
-    karaURL=URL.createObjectURL(blob);
-    document.getElementById('karaokeAudio').src=karaURL;
-    document.getElementById('downloadBtn').href=karaURL;
+    musicBlobUrl=URL.createObjectURL(new Blob([bufferToWav(musicBuf)],{type:'audio/wav'}));
+    vocalBlobUrl=URL.createObjectURL(new Blob([bufferToWav(vocalBuf)],{type:'audio/wav'}));
+    const mA=document.getElementById('musicAudio'), vA=document.getElementById('vocalAudio');
+    mA.src=musicBlobUrl; vA.src=vocalBlobUrl;
+    document.getElementById('dlMusic').href=musicBlobUrl;
+    document.getElementById('dlVocal').href=vocalBlobUrl;
+    drawWave(document.getElementById('musicCanvas'), mL, '#22c55e');
+    drawWave(document.getElementById('vocalCanvas'), vL, '#a855f7');
+    mA.onloadedmetadata=()=>{ document.getElementById('musicTime').textContent='0:00 / '+fmt(mA.duration); };
+    vA.onloadedmetadata=()=>{ document.getElementById('vocalTime').textContent='0:00 / '+fmt(vA.duration); };
+    mA.ontimeupdate=()=>{ document.getElementById('musicTime').textContent=fmt(mA.currentTime)+' / '+fmt(mA.duration); document.getElementById('vocalTime').textContent=fmt(mA.currentTime)+' / '+fmt(vA.duration); };
+    // Click waveform to seek
+    document.getElementById('musicCanvas').onclick=e=>{
+      const rect=e.target.getBoundingClientRect();
+      const pct=(e.clientX-rect.left)/rect.width;
+      mA.currentTime=pct*mA.duration; vA.currentTime=pct*vA.duration;
+    };
+    document.getElementById('vocalCanvas').onclick=e=>{
+      const rect=e.target.getBoundingClientRect();
+      const pct=(e.clientX-rect.left)/rect.width;
+      mA.currentTime=pct*mA.duration; vA.currentTime=pct*vA.duration;
+    };
     document.getElementById('resultCard').style.display='block';
-    document.getElementById('status').textContent='✅ V2 Done! Play Karaoke - vocal should be quieter, music less hollow.';
+    document.getElementById('status').textContent='✅ Split Done! Music + Vocal ready. Default is Karaoke (Music 100%, Vocal 0%).';
+    updateMix();
     document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
-    playKara();
-  }catch(e){
-    document.getElementById('status').textContent='❌ Error: '+e.message;
-  }
-  processBtn.disabled=false; processBtn.textContent='🎤 Remove Vocals - Browser Mode (70-85%)';
+  }catch(e){ document.getElementById('status').textContent='❌ Error: '+e.message; }
+  processBtn.disabled=false; processBtn.textContent='🎤 Split into Music + Vocal';
 };
 function bufferToWav(buffer){
   const numCh=buffer.numberOfChannels, len=buffer.length*numCh*2+44;
@@ -190,12 +250,7 @@ function bufferToWav(buffer){
   view.setUint32(24,buffer.sampleRate,true); view.setUint32(28,buffer.sampleRate*numCh*2,true);
   view.setUint16(32,numCh*2,true); view.setUint16(34,16,true); write(36,'data'); view.setUint32(40,len-44,true);
   let offset=44;
-  for(let i=0;i<buffer.length;i++){
-    for(let ch=0;ch<numCh;ch++){
-      let s=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i]));
-      view.setInt16(offset, s<0?s*0x8000:s*0x7FFF, true); offset+=2;
-    }
-  }
+  for(let i=0;i<buffer.length;i++){ for(let ch=0;ch<numCh;ch++){ let s=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i])); view.setInt16(offset, s<0?s*0x8000:s*0x7FFF, true); offset+=2; } }
   return view.buffer;
 }
 </script>
