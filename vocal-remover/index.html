@@ -3,291 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KalaVox Vocal Remover - Music + Vocal</title>
+<title>KalaVox Pro - Full Features of AI Vocal Removal</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{background:#0a0a12;color:#fff;min-height:100vh;padding:20px}
-.container{max-width:800px;margin:0 auto;text-align:center}
+.container{max-width:520px;margin:0 auto;text-align:center}
 .logo{font-size:28px;font-weight:900;margin:18px 0 4px}
 .logo span{color:#a855f7}
-.sub{opacity:.7;margin-bottom:20px}
-.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:20px;margin-bottom:14px}
-.upload{border:2px dashed #a855f7;border-radius:16px;padding:28px;cursor:pointer;display:block}
-.upload:hover{background:#262640}
-input[type=file]{display:none}
-.btn{width:100%;background:#fff;color:#000;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
-.btn:disabled{opacity:.5}
-.btn-purple{background:#a855f7;color:#fff}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:24px;margin-bottom:14px}
+.badge-gold{display:inline-block;background:linear-gradient(135deg,#f59e0b,#a855f7);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700}
+.price{font-size:42px;font-weight:900;margin:16px 0 4px}
+.price span{font-size:16px;opacity:.6;font-weight:400}
+.features{text-align:left;line-height:2;font-size:15px;margin:18px 0}
+.btn{width:100%;background:#fff;color:#000;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.status{margin:14px 0;min-height:22px;font-size:14px}
-.badge{display:inline-block;background:#22c55e;padding:6px 14px;border-radius:999px;font-size:12px;margin-bottom:10px;color:#000;font-weight:700}
+.btn-outline{background:transparent;border:1px solid #333;color:#fff}
 .back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
-.slider-row{display:flex;align-items:center;gap:12px;margin-top:14px;text-align:left}
-.slider-row label{flex:1.2;font-size:14px}
-.slider-row input{flex:2}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:12px 14px;margin-top:12px;text-align:left;gap:10px}
-.switch{width:52px;height:28px;background:#333;border-radius:999px;position:relative;cursor:pointer;flex-shrink:0}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}
-.switch.on{background:#a855f7}
-.switch.on::after{left:27px}
-.mode-box{display:flex;gap:8px;margin-top:12px;align-items:stretch}
-.mode-box button{flex:1;padding:12px 8px;border-radius:12px;border:1px solid #333;background:#0a0a12;color:#fff;cursor:pointer;font-weight:700;line-height:1.4;min-height:62px}
-.mode-box button.active{background:#a855f7;border-color:#a855f7}
-.mode-box button small{font-weight:400;opacity:.8;font-size:12px}
-.result-wrap{background:#fff;color:#111;border-radius:20px;padding:24px;margin-bottom:14px;text-align:center}
-.split-badge{display:inline-flex;align-items:center;gap:6px;background:#ede9fe;color:#6d28d9;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
-.result-title{font-size:30px;font-weight:900;margin:14px 0 8px;color:#111}
-.result-sub{color:#666;font-size:14px;line-height:1.5;max-width:480px;margin:0 auto}
-.file-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #eee;border-radius:999px;padding:6px 14px;margin-top:14px;font-size:13px;color:#444}
-.tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-@media(max-width:600px){.tracks{grid-template-columns:1fr}}
-.stem-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:16px;text-align:left;box-shadow:0 2px 12px rgba(0,0,0,.05)}
-.stem-head{display:flex;justify-content:space-between;align-items:flex-start}
-.stem-title{display:flex;gap:10px;align-items:center}
-.stem-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.icon-vocal{background:#ede9fe}
-.icon-music{background:#ccfbf1}
-.stem-title b{font-size:16px;color:#111;display:block}
-.stem-title span{font-size:12px;color:#888}
-.preview-pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
-.preview-vocal{background:#ede9fe;color:#6d28d9}
-.preview-music{background:#ccfbf1;color:#0d9488}
-.wave-row{display:flex;align-items:center;gap:10px;margin-top:14px}
-.play-btn{width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;font-size:16px;color:#fff;flex-shrink:0}
-.play-vocal{background:#7c3aed}
-.play-music{background:#0d9488}
-.wave-wrap{flex:1}
-.wave-wrap canvas{width:100%;height:44px;background:#fff;cursor:pointer;display:block}
-.time-row{display:flex;justify-content:space-between;font-size:12px;color:#999;margin-top:4px}
-.dl-btn{width:38px;height:38px;border:1px solid #eee;border-radius:10px;background:#fff;cursor:pointer;font-size:16px;flex-shrink:0}
-.free-note{font-size:12px;color:#888;margin-top:12px;display:flex;align-items:center;gap:6px}
-.mix-row{display:flex;align-items:center;gap:10px;margin-top:12px;background:#f9fafb;border-radius:12px;padding:10px 12px;font-size:13px;color:#444}
-.mix-row input{flex:1}
-.download-all{background:#fff;border:1px solid #eee;border-radius:16px;padding:20px;margin-top:14px;text-align:center}
-.download-all .checks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:13px;color:#444;margin-bottom:14px}
-.download-all .checks span{color:#7c3aed}
-.big-download{background:#6d28d9;color:#fff;border:none;padding:16px 24px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;width:100%;max-width:420px}
+.note{font-size:12px;opacity:.6;margin-top:12px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="container">
-<div class="logo">Kala<span>Vox</span> 🎤</div>
-<p class="sub">Vocal Remover - Music + Vocal, inside KalaVox</p>
-
-<div class="card" id="uploadCard">
-<span class="badge">100% FREE</span>
-<h3 style="margin:12px 0">1. Upload Song</h3>
-<label class="upload" for="fileInput">
-<div style="font-size:40px">🎵</div>
-<div style="margin-top:8px;font-weight:700" id="fileName">Click to choose MP3 / WAV</div>
-<div style="opacity:.6;font-size:13px;margin-top:4px">Your file stays on your device for Browser Mode.</div>
-</label>
-<input type="file" id="fileInput" accept="audio/*">
-<h3 style="margin:18px 0 0">2. Choose Mode</h3>
-<div class="mode-box">
-<button id="btnBrowser" class="active" onclick="setMode('browser')">🎧 Browser Mode<br><small>Free • Unlimited • 70-85%</small></button>
-<button id="btnAI" onclick="setMode('ai')">✨ AI Mode<br><small>95% Clean • <span id="aiLeft">3 free today</span></small></button>
-</div>
-<div id="aiInfo" style="display:none;background:#f59e0b22;border:1px solid #f59e0b55;border-radius:12px;padding:10px;margin-top:10px;font-size:13px;text-align:left;line-height:1.6">✨ <b>AI Mode</b><br>• 95% clean separation • Stays in KalaVox<br>• <span id="aiLeft2">3 free left today</span> • Resets tomorrow</div>
-<div class="slider-row" id="browserControls">
-<label>Removal Strength</label>
-<input type="range" id="strength" min="0" max="100" value="90">
-<span id="strengthVal">90%</span>
-</div>
-<div class="toggle-row" id="bassRow">
-<div style="display:flex;flex-direction:column;gap:2px"><b>Keep Bass &amp; Drums</b><span style="opacity:.6;font-size:12px">Prevents hollow sound</span></div>
-<div class="switch on" id="bassSwitch" onclick="toggleBass()"></div>
-</div>
-<button class="btn btn-purple" id="processBtn" disabled>🎤 Split into Music + Vocal</button>
-<button class="btn btn-gold" id="aiBtn" style="display:none" disabled>✨ Split with AI - 95% Clean</button>
-<div class="status" id="status"></div>
-<button class="btn btn-gold" onclick="openPro()" style="margin-top:8px">👑 Get KalaVox Pro - Full Features of AI Vocal Removal - Music + Vocal</button>
-</div>
-
-<div id="resultCard" style="display:none">
-<div class="result-wrap">
-<span class="split-badge">✓ Split complete</span>
-<h2 class="result-title">Your track is split</h2>
-<p class="result-sub">Preview each track. Download to get the full-length vocals and instrumental.</p>
-<div class="file-pill"><span>♫</span><span id="resultFileName">song.mp3</span><span id="resultDuration" style="color:#999">0:00</span></div>
-<div class="tracks">
-<div class="stem-card">
-<div class="stem-head">
-<div class="stem-title"><div class="stem-icon icon-vocal">🎤</div><div><b>Vocals</b><span>Isolated voice, no music</span></div></div>
-<span class="preview-pill preview-vocal">▶ Preview</span>
-</div>
-<div class="wave-row">
-<button class="play-btn play-vocal" id="vocalPlayBtn" onclick="toggleVocal()">▶</button>
-<div class="wave-wrap"><canvas id="vocalCanvas" width="300" height="44"></canvas><div class="time-row"><span id="vocalCur">0:00</span><span id="vocalTotal">0:00</span></div></div>
-<a id="dlVocal" download="kalavox-vocal.wav"><button class="dl-btn">⬇️</button></a>
-</div>
-<div class="mix-row"><span>🎤 Vocal</span><input type="range" id="vocalVol" min="0" max="100" value="100" oninput="updateMix()"><span id="vocalVolLabel">100%</span></div>
-<div class="free-note">🔓 Full track - free download</div>
-</div>
-<div class="stem-card">
-<div class="stem-head">
-<div class="stem-title"><div class="stem-icon icon-music">🎵</div><div><b>Instrumental</b><span>Karaoke-ready backing track</span></div></div>
-<span class="preview-pill preview-music">▶ Preview</span>
-</div>
-<div class="wave-row">
-<button class="play-btn play-music" id="musicPlayBtn" onclick="toggleMusic()">▶</button>
-<div class="wave-wrap"><canvas id="musicCanvas" width="300" height="44"></canvas><div class="time-row"><span id="musicCur">0:00</span><span id="musicTotal">0:00</span></div></div>
-<a id="dlMusic" download="kalavox-music.wav"><button class="dl-btn">⬇️</button></a>
-</div>
-<div class="mix-row"><span>🎵 Music</span><input type="range" id="musicVol" min="0" max="100" value="100" oninput="updateMix()"><span id="musicVolLabel">100%</span></div>
-<div class="free-note">🔓 Full track - free download</div>
-</div>
-</div>
-<div class="download-all">
-<div class="checks"><span>✓</span> Full-length tracks &nbsp; <span>✓</span> High-quality WAV &nbsp; <span>✓</span> Vocals + instrumental</div>
-<button class="big-download" onclick="downloadBoth()">⬇️ Download vocals + instrumental</button>
-<p style="font-size:12px;color:#888;margin-top:10px" id="mixBar">🎧 Mix: Music 100% • Vocal 100% - Drag sliders to mix like Karaoke / Acapella</p>
-<div style="display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap">
-<button onclick="setMix(100,0)" style="border:1px solid #ddd;background:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:700">Karaoke</button>
-<button onclick="setMix(50,50)" style="border:1px solid #ddd;background:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:700">Original</button>
-<button onclick="setMix(0,100)" style="border:1px solid #ddd;background:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:700">Acapella</button>
-<button onclick="location.reload()" style="border:1px solid #ddd;background:#fff;padding:8px 14px;border-radius:999px;cursor:pointer">🔄 Try Another Song</button>
-</div>
-<button class="btn btn-gold" onclick="openPro()" style="margin-top:14px;max-width:420px;margin-left:auto;margin-right:auto">👑 Get KalaVox Pro - Full Features of AI Vocal Removal - Music + Vocal</button>
-<p style="font-size:12px;color:#888;margin-top:8px">Unlimited AI • Full-length • High-quality WAV • No daily limit</p>
-</div>
-</div>
-</div>
-<a class="back" href="/ai-music/">← Back to AI Music</a>
-<a class="back" href="/">← Back to KalaVox Home</a>
-</div>
-<audio id="musicAudio" style="display:none"></audio>
-<audio id="vocalAudio" style="display:none"></audio>
-
-<!-- KalaVox Pro - KalaVox only, no other programs -->
-<div id="proModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99;align-items:center;justify-content:center;padding:20px">
-<div style="background:#1a1a2e;border:1px solid #a855f7;border-radius:20px;padding:24px;max-width:400px;width:100%;text-align:center;color:#fff">
-<div style="font-size:40px">👑</div>
-<h2 style="margin:10px 0;color:#fff">Get KalaVox Pro</h2>
-<p style="opacity:.8;font-size:14px;line-height:1.7;text-align:left">
+<div class="logo">Kala<span>Vox</span> 👑</div>
+<p style="opacity:.7;margin-bottom:20px">KalaVox Pro</p>
+<div class="card">
+<span class="badge-gold">👑 KALAVOX PRO</span>
+<h2 style="margin:14px 0 4px">Get KalaVox Pro</h2>
+<p style="opacity:.7;font-size:14px">Full Features of AI Vocal Removal - Music + Vocal</p>
+<div class="price">RM9.90 <span>/ month</span></div>
+<p style="font-size:13px;color:#22c55e;font-weight:700">Cancel anytime • Stay in KalaVox</p>
+<div class="features">
 ✅ <b>Full Features of AI Vocal Removal - Music + Vocal</b><br>
 ✅ Unlimited AI Separation - MDX-Net 95% clean<br>
 ✅ Unlimited Music + Vocal stems<br>
 ✅ Full-length tracks, High-quality WAV<br>
 ✅ No daily limit, no waiting<br>
 ✅ Priority processing<br>
-✅ Stay in KalaVox
-</p>
-<div style="background:#0a0a12;border-radius:12px;padding:12px;margin:14px 0;font-weight:800;font-size:18px">RM9.90 <span style="font-size:13px;opacity:.6">/ month</span><br><span style="font-size:12px;color:#22c55e">Cancel anytime</span></div>
-<a href="https://wa.me/601XXXXXXXXX?text=Hi%20I%20want%20KalaVox%20Pro%20-%20Full%20Features%20of%20AI%20Vocal%20Removal" target="_blank" class="btn btn-gold" style="display:block">👑 Get KalaVox Pro</a>
-<button onclick="closePro()" style="background:none;border:none;color:#fff;opacity:.6;margin-top:12px;cursor:pointer">Maybe later</button>
+✅ All KalaVox AI Music features<br>
+✅ Stay in KalaVox - no external site
 </div>
+<a class="btn btn-gold" href="/contact/?type=KalaVox%20Pro%20-%20Full%20Features%20of%20AI%20Vocal%20Removal">📩 Get KalaVox Pro - Contact Us</a>
+<p style="font-size:13px;opacity:.7;margin-top:10px">Click above to go to Contact Us - Enquiry Form.<br>Select "KalaVox Pro" and send your enquiry.<br>We will reply with payment details within 24 hours.</p>
+<a class="btn btn-outline" href="/vocal-remover/">← Back to Vocal Remover</a>
+<p class="note">Contact via Contact Us - Enquiry Form only.<br>No WhatsApp, no direct email.<br>After payment, we will activate your KalaVox Pro within 24 hours.<br>No other programs sold in KalaVox - only KalaVox Pro.</p>
 </div>
-
-<script>
-let audioBuffer=null, keepBass=true, mode='browser', selectedFile=null;
-const fileInput=document.getElementById('fileInput');
-const processBtn=document.getElementById('processBtn');
-const aiBtn=document.getElementById('aiBtn');
-function openPro(){ document.getElementById('proModal').style.display='flex'; }
-function closePro(){ document.getElementById('proModal').style.display='none'; }
-function getAILimit(){ const today=new Date().toDateString(); const data=JSON.parse(localStorage.getItem('kalavox_ai_vocal')||'{}'); if(data.date!==today) return {date:today,count:0}; return data; }
-function updateAILabel(){ const d=getAILimit(); const left=Math.max(0,3-d.count); document.getElementById('aiLeft').textContent=left+' free today'; document.getElementById('aiLeft2').textContent=left+' free left today'; }
-updateAILabel();
-function setMode(m){ mode=m; document.getElementById('btnBrowser').classList.toggle('active',m==='browser'); document.getElementById('btnAI').classList.toggle('active',m==='ai'); document.getElementById('aiInfo').style.display=m==='ai'?'block':'none'; document.getElementById('browserControls').style.display=m==='browser'?'flex':'none'; document.getElementById('bassRow').style.display=m==='browser'?'flex':'none'; processBtn.style.display=m==='browser'?'block':'none'; aiBtn.style.display=m==='ai'?'block':'none'; }
-function toggleBass(){ keepBass=!keepBass; document.getElementById('bassSwitch').classList.toggle('on',keepBass); }
-document.getElementById('strength').oninput=e=>{document.getElementById('strengthVal').textContent=e.target.value+'%';};
-function fmt(t){ if(!isFinite(t)) return '0:00'; const m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); }
-function setMix(m,v){ document.getElementById('musicVol').value=m; document.getElementById('vocalVol').value=v; updateMix(); }
-function updateMix(){ const m=+document.getElementById('musicVol').value, v=+document.getElementById('vocalVol').value; document.getElementById('musicVolLabel').textContent=m+'%'; document.getElementById('vocalVolLabel').textContent=v+'%'; document.getElementById('musicAudio').volume=m/100; document.getElementById('vocalAudio').volume=v/100; let label='Custom Mix'; if(m===100&&v===0) label='Karaoke Mix'; if(m===0&&v===100) label='Acapella Mix'; if(m===50&&v===50) label='Original Mix'; document.getElementById('mixBar').textContent='🎧 Mix: '+label+' - Music '+m+'% • Vocal '+v+'%'; }
-function toggleMusic(){ const a=document.getElementById('musicAudio'); if(a.paused){ a.play(); document.getElementById('musicPlayBtn').textContent='⏸'; } else { a.pause(); document.getElementById('musicPlayBtn').textContent='▶'; } }
-function toggleVocal(){ const a=document.getElementById('vocalAudio'); if(a.paused){ a.play(); document.getElementById('vocalPlayBtn').textContent='⏸'; } else { a.pause(); document.getElementById('vocalPlayBtn').textContent='▶'; } }
-function downloadBoth(){ document.getElementById('dlMusic').click(); setTimeout(()=>document.getElementById('dlVocal').click(),500); }
-function drawWave(canvas, channelData, color){ const ctx=canvas.getContext('2d'); const w=canvas.width, h=canvas.height; ctx.clearRect(0,0,w,h); ctx.fillStyle=color; const step=Math.floor(channelData.length/w); for(let x=0;x<w;x++){ let min=1,max=-1; for(let i=0;i<step;i+=4){ const v=channelData[x*step+i]||0; if(v<min)min=v; if(v>max)max=v; } const y1=(1+min)*h/2, y2=(1+max)*h/2; ctx.fillRect(x,y1,1,Math.max(1,y2-y1)); } }
-fileInput.onchange=async()=>{ const file=fileInput.files[0]; if(!file) return; selectedFile=file; document.getElementById('fileName').textContent='🎵 '+file.name; document.getElementById('status').textContent='Loading...'; const ctx=new (window.AudioContext||window.webkitAudioContext)(); const arr=await file.arrayBuffer(); audioBuffer=await ctx.decodeAudioData(arr); document.getElementById('status').textContent='✅ Loaded: '+file.name+' • '+audioBuffer.duration.toFixed(1)+' sec'; processBtn.disabled=false; aiBtn.disabled=false; };
-aiBtn.onclick=async()=>{
-  if(!selectedFile) return;
-  const limit=getAILimit();
-  if(limit.count>=3){ document.getElementById('status').textContent='⏳ You used 3 free AI separations today. Come back tomorrow - or use Browser Mode free unlimited.'; openPro(); return; }
-  aiBtn.disabled=true; aiBtn.textContent='✨ AI Separating... 20-60 sec, stay on this page';
-  document.getElementById('status').textContent='✨ Sending to MDX-Net AI... Stay in KalaVox, no redirect. This takes 20-60 sec.';
-  try{
-    const fd=new FormData(); fd.append('file', selectedFile);
-    const up=await fetch('https://tmpfiles.org/api/v1/upload',{method:'POST',body:fd});
-    const upJson=await up.json();
-    const audioUrl=upJson.data.url.replace('https://tmpfiles.org/','https://tmpfiles.org/dl/');
-    const res=await fetch('/api/vocal-remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audioUrl})});
-    const data=await res.json();
-    if(data.demo){ document.getElementById('status').textContent='⚠️ AI Mode ready, but REPLICATE_API_TOKEN not added yet in Vercel. Using Browser Mode for now.'; aiBtn.disabled=false; aiBtn.textContent='✨ Split with AI - 95% Clean'; return; }
-    if(data.error) throw new Error(data.error);
-    localStorage.setItem('kalavox_ai_vocal', JSON.stringify({date:new Date().toDateString(), count: limit.count+1}));
-    updateAILabel();
-    const mA=document.getElementById('musicAudio'), vA=document.getElementById('vocalAudio');
-    vA.src=data.vocalUrl;
-    const ctx=new (window.AudioContext||window.webkitAudioContext)();
-    const urls=[data.musicUrls.bass, data.musicUrls.drums, data.musicUrls.other].filter(Boolean);
-    const buffers=await Promise.all(urls.map(async u=>{ const r=await fetch(u); const ab=await r.arrayBuffer(); return await ctx.decodeAudioData(ab); }));
-    const len=Math.max(...buffers.map(b=>b.length));
-    const mixed=ctx.createBuffer(2,len,ctx.sampleRate);
-    for(let ch=0;ch<2;ch++){ const out=mixed.getChannelData(ch); buffers.forEach(b=>{ const d=b.getChannelData(Math.min(ch,b.numberOfChannels-1)); for(let i=0;i<b.length;i++) out[i]+=d[i]/buffers.length; }); }
-    mA.src=URL.createObjectURL(new Blob([bufferToWav(mixed)],{type:'audio/wav'}));
-    document.getElementById('dlMusic').href=mA.src;
-    document.getElementById('dlVocal').href=data.vocalUrl;
-    document.getElementById('resultFileName').textContent=selectedFile.name;
-    const vr=await fetch(data.vocalUrl); const vBuf=await ctx.decodeAudioData(await vr.arrayBuffer());
-    drawWave(document.getElementById('vocalCanvas'), vBuf.getChannelData(0), '#7c3aed');
-    setupResult(mixed.getChannelData(0));
-    document.getElementById('status').textContent='✅ AI Split Done! MDX-Net 95% clean. Stays in KalaVox.';
-  }catch(e){ document.getElementById('status').textContent='❌ AI Error: '+e.message+' - Try Browser Mode.'; }
-  aiBtn.disabled=false; aiBtn.textContent='✨ Split with AI - 95% Clean';
-};
-function setupResult(musicChannel){
-  const mA=document.getElementById('musicAudio'), vA=document.getElementById('vocalAudio');
-  drawWave(document.getElementById('musicCanvas'), musicChannel, '#0d9488');
-  document.getElementById('resultCard').style.display='block';
-  document.getElementById('resultFileName').textContent=selectedFile?selectedFile.name:'song.mp3';
-  mA.onloadedmetadata=()=>{ document.getElementById('musicTotal').textContent=fmt(mA.duration); document.getElementById('resultDuration').textContent=fmt(mA.duration); };
-  vA.onloadedmetadata=()=>{ document.getElementById('vocalTotal').textContent=fmt(vA.duration); };
-  mA.ontimeupdate=()=>{ document.getElementById('musicCur').textContent=fmt(mA.currentTime); };
-  vA.ontimeupdate=()=>{ document.getElementById('vocalCur').textContent=fmt(vA.currentTime); };
-  const seekMusic=(e)=>{ const rect=e.target.getBoundingClientRect(); const pct=(e.clientX-rect.left)/rect.width; mA.currentTime=pct*mA.duration; };
-  const seekVocal=(e)=>{ const rect=e.target.getBoundingClientRect(); const pct=(e.clientX-rect.left)/rect.width; vA.currentTime=pct*vA.duration; };
-  document.getElementById('musicCanvas').onclick=seekMusic;
-  document.getElementById('vocalCanvas').onclick=seekVocal;
-  updateMix();
-  document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
-}
-processBtn.onclick=async()=>{
-  if(!audioBuffer) return;
-  processBtn.disabled=true; processBtn.textContent='Splitting...';
-  document.getElementById('status').textContent='Splitting into Music + Vocal... 10-30 sec.';
-  await new Promise(r=>setTimeout(r,100));
-  try{
-    const strength=document.getElementById('strength').value/100;
-    const ctx=new (window.AudioContext||window.webkitAudioContext)();
-    const len=audioBuffer.length, sr=audioBuffer.sampleRate;
-    const musicBuf=ctx.createBuffer(2,len,sr); const vocalBuf=ctx.createBuffer(2,len,sr);
-    const left=audioBuffer.getChannelData(0); const right=audioBuffer.numberOfChannels>1?audioBuffer.getChannelData(1):left;
-    const mL=musicBuf.getChannelData(0), mR=musicBuf.getChannelData(1); const vL=vocalBuf.getChannelData(0), vR=vocalBuf.getChannelData(1);
-    let bassL=0,bassR=0; const bassAlpha=0.02;
-    for(let i=0;i<len;i++){ const l=left[i], r=right[i]; const mid=(l+r)/2, side=(l-r)/2; bassL+=bassAlpha*(l-bassL); bassR+=bassAlpha*(r-bassR); const vocalEst=mid-(bassL+bassR)/2; const cleanMid=mid-vocalEst*strength*0.9; let kL=side+cleanMid*0.25, kR=-side+cleanMid*0.25; if(keepBass){ kL+=bassL*0.9; kR+=bassR*0.9; } mL[i]=Math.max(-1,Math.min(1,kL*1.9)); mR[i]=Math.max(-1,Math.min(1,kR*1.9)); vL[i]=Math.max(-1,Math.min(1,mid*1.2)); vR[i]=Math.max(-1,Math.min(1,mid*1.2)); }
-    const mA=document.getElementById('musicAudio'), vA=document.getElementById('vocalAudio');
-    mA.src=URL.createObjectURL(new Blob([bufferToWav(musicBuf)],{type:'audio/wav'}));
-    vA.src=URL.createObjectURL(new Blob([bufferToWav(vocalBuf)],{type:'audio/wav'}));
-    document.getElementById('dlMusic').href=mA.src; document.getElementById('dlVocal').href=vA.src;
-    drawWave(document.getElementById('vocalCanvas'), vL, '#7c3aed');
-    setupResult(mL);
-    document.getElementById('status').textContent='✅ Split Done! Browser Mode.';
-  }catch(e){ document.getElementById('status').textContent='❌ Error: '+e.message; }
-  processBtn.disabled=false; processBtn.textContent='🎤 Split into Music + Vocal';
-};
-function bufferToWav(buffer){
-  const numCh=buffer.numberOfChannels, len=buffer.length*numCh*2+44;
-  const view=new DataView(new ArrayBuffer(len));
-  const write=(off,s)=>{for(let i=0;i<s.length;i++) view.setUint8(off+i,s.charCodeAt(i));};
-  write(0,'RIFF'); view.setUint32(4,len-8,true); write(8,'WAVE'); write(12,'fmt ');
-  view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,numCh,true);
-  view.setUint32(24,buffer.sampleRate,true); view.setUint32(28,buffer.sampleRate*numCh*2,true);
-  view.setUint16(32,numCh*2,true); view.setUint16(34,16,true); write(36,'data'); view.setUint32(40,len-44,true);
-  let offset=44;
-  for(let i=0;i<buffer.length;i++){ for(let ch=0;ch<numCh;ch++){ let s=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i])); view.setInt16(offset, s<0?s*0x8000:s*0x7FFF, true); offset+=2; } }
-  return view.buffer;
-}
-</script>
+<a class="back" href="/">← Back to KalaVox Home</a>
+</div>
 </body>
 </html>
