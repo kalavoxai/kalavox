@@ -4,36 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KalaVox - AI Music, Vocal Remover, Song Cover & AI Video</title>
+<link rel="icon" href="/logo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-.logo{font-size:26px;font-weight:900}
-.logo span{color:#a855f7}
-.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#ffffff22;border:1px solid #ffffff33;padding:9px 14px;border-radius:999px;backdrop-filter:blur(10px)}
-.hero{position:relative;overflow:hidden;padding:0 0 30px}
-.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1600&auto=format&fit=crop'),url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1600&auto=format&fit=crop');background-size:cover;background-position:center}
-.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,15,.55),rgba(8,8,15,.85) 55%,#08080f 100%),linear-gradient(135deg,rgba(168,85,247,.45),rgba(245,158,11,.25),rgba(236,72,153,.35))}
-.hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:34px 20px 10px;text-align:center}
-.pill{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;backdrop-filter:blur(10px)}
-.hero h1{font-size:46px;line-height:1.05;font-weight:900;letter-spacing:-1.5px;margin:18px 0 12px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
-.hero h1 em{font-style:normal;background:linear-gradient(135deg,#fbbf24,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{opacity:.9;font-size:17px;line-height:1.6;max-width:620px;margin:0 auto;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo-img{height:48px;border-radius:12px}
+.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:10px}
+.logo-text span{color:#a855f7}
+.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
+.hero{max-width:1100px;margin:0 auto;padding:10px 20px 20px;text-align:center}
+.hero-logo{height:110px;border-radius:20px;margin:10px auto;box-shadow:0 10px 30px #a855f755}
+.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.hero h1{font-size:44px;line-height:1.05;font-weight:900;letter-spacing:-1.5px;margin:16px 0 12px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{opacity:.75;font-size:17px;line-height:1.6;max-width:620px;margin:0 auto}
 .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 22px;border-radius:14px;font-size:15px;font-weight:800;text-decoration:none}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;box-shadow:0 12px 30px #a855f755}
-.btn-dark{background:#ffffff1a;border:1px solid #ffffff55;color:#fff;backdrop-filter:blur(10px)}
-.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px auto 0;max-width:700px}
-.stat{background:#12121fcc;border:1px solid #ffffff22;border-radius:14px;padding:12px 16px;font-size:13px;backdrop-filter:blur(10px)}
-.stat b{display:block;font-size:18px}
-.band{max-width:1100px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:640px){.band{grid-template-columns:1fr}.hero h1{font-size:34px}}
-.band div{height:150px;border-radius:18px;background-size:cover;background-position:center;position:relative;overflow:hidden;border:1px solid #ffffff22}
-.band div span{position:absolute;left:12px;bottom:12px;background:#000000aa;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.btn-dark{background:#1a1a2e;border:1px solid #333;color:#fff}
 .grid{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.card{background:#12121f;border:1px solid #23233a;border-radius:22px;padding:22px;text-align:left;position:relative;overflow:hidden}
-.card:hover{border-color:#a855f7}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:34px}}
+.card{background:#12121f;border:1px solid #23233a;border-radius:22px;padding:22px;text-align:left;position:relative}
 .card .icon{font-size:32px;width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
 .c1 .icon{background:#a855f722}.c2 .icon{background:#f59e0b22}.c3 .icon{background:#ec489922}.c4 .icon{background:#22c55e22}
 .card h3{font-size:19px;margin-bottom:6px}
@@ -41,47 +33,33 @@ body{background:#08080f;color:#fff;min-height:100vh}
 .card a{color:#a855f7;font-weight:800;text-decoration:none;font-size:14px}
 .card .tag{position:absolute;top:16px;right:16px;font-size:11px;background:#f59e0b;color:#000;padding:4px 8px;border-radius:999px;font-weight:800}
 .pro{max-width:1100px;margin:6px auto 20px;padding:0 20px}
-.pro-inner{position:relative;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1600&auto=format&fit=crop');background-size:cover;background-position:center;border:1px solid #a855f755;border-radius:24px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.pro-inner::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,5,20,.92),rgba(45,26,74,.75))}
-.pro-inner>*{position:relative;z-index:2}
+.pro-inner{background:linear-gradient(135deg,#1a0b2e,#2d1a4a,#0f172a);border:1px solid #a855f755;border-radius:24px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .pro-inner h2{font-size:24px;margin-bottom:6px}
-.pro-inner p{opacity:.85;font-size:14px}
+.pro-inner p{opacity:.75;font-size:14px}
 .price{font-size:32px;font-weight:900}.price span{font-size:14px;opacity:.6;font-weight:400}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}
 .footer a{color:#a855f7;text-decoration:none}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="logo-text"><img src="/logo.png" class="logo-img" alt="KalaVox"> Kala<span>Vox</span> 🎤</div><a href="/pro/">👑 Go Pro</a></div>
 <div class="hero">
-<div class="hero-bg"></div>
-<div class="topbar"><div class="logo">Kala<span>Vox</span> 🎤</div><a href="/pro/">👑 Go Pro</a></div>
-<div class="hero-inner">
-<span class="pill">✨ AI Studio in One • Musical Instruments • AI Movie Scene</span>
+<img src="/logo.png" class="hero-logo" alt="KalaVox - AI Music Movie">
+<span class="pill">✨ 🤖 AI • 🎵 Music • 🎬 Movie • All in One</span>
 <h1>Create Music.<br><em>Remove Vocals.<br>Make Videos.</em></h1>
-<p>AI Music, Vocal Remover, Song Cover & AI Video - everything you need to make your next hit, in ONE KalaVox AI Studio. </p>
+<p>AI Music, Vocal Remover, Song Cover & AI Video - everything you need to make your next hit, in one place. No external site.</p>
 <div class="hero-btns">
 <a class="btn btn-gold" href="/pro/">👑 Get KalaVox Pro - RM9.90/mo</a>
 <a class="btn btn-dark" href="/ai-music/">🎵 Try AI Music Free →</a>
 </div>
-<div class="stats">
-<div class="stat"><b>🌍 KalaVox AI Studio for Everyone</b></div>
-<div class="stat"><b>🎸 Instruments</b>Guitar • Piano • Drums</div>
-<div class="stat"><b>🎬 AI Movie</b>Cinematic Video</div>
-</div>
-</div>
-</div>
-<div class="band">
-<div style="background-image:url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=800&auto=format&fit=crop')"><span>🎤 Diverse Voices Singing</span></div>
-<div style="background-image:url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=800&auto=format&fit=crop')"><span>🎸 Musical Instruments</span></div>
-<div style="background-image:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=800&auto=format&fit=crop')"><span>🎬 AI Movie Scene</span></div>
 </div>
 <div class="grid">
-<div class="card c1"><div class="icon">🎵</div><h3>AI Music</h3><p>Create original songs from text. Choose style, mood & BPM. Perfect for TikTok, YouTube & covers.</p><a href="/ai-music/">Create AI Music →</a></div>
-<div class="card c2"><span class="tag">MOST POPULAR</span><div class="icon">🎤</div><h3>Vocal Remover</h3><p>Separate Music + Vocal in seconds. MDX-Net 95% clean. Get karaoke, acapella & stems.</p><a href="/vocal-remover/">Remove Vocals →</a></div>
-<div class="card c3"><div class="icon">🎙️</div><h3>Song Cover</h3><p>Turn any song into YOUR cover. Pick your voice style, generate, download & share.</p><a href="/song-cover/">Make Song Cover →</a></div>
-<div class="card c4"><span class="tag">NEW</span><div class="icon">🎬</div><h3>AI Video</h3><p>Turn your song into a cinematic music video or lyric video. Ready for TikTok & Reels.</p><a href="/ai-video/">Create AI Video →</a></div>
+<div class="card c1"><div class="icon">🤖🎵</div><h3>AI Music</h3><p>Create original songs from text. Choose style, mood & BPM.</p><a href="/ai-music/">Create AI Music →</a></div>
+<div class="card c2"><span class="tag">MOST POPULAR</span><div class="icon">🎤🎧</div><h3>Vocal Remover</h3><p>Separate Music + Vocal in seconds. MDX-Net 95% clean.</p><a href="/vocal-remover/">Remove Vocals →</a></div>
+<div class="card c3"><div class="icon">🎙️🎶</div><h3>Song Cover</h3><p>Turn any song into YOUR cover. Pick your voice style.</p><a href="/song-cover/">Make Song Cover →</a></div>
+<div class="card c4"><span class="tag">NEW</span><div class="icon">🎬🎞️</div><h3>AI Video</h3><p>Turn your song into a cinematic music video or lyric video.</p><a href="/ai-video/">Create AI Video →</a></div>
 </div>
 <div class="pro"><div class="pro-inner"><div><h2>👑 KalaVox Pro - Full Features</h2><p>Unlimited AI Music, Vocal Removal, Song Cover & AI Video • No daily limit • Priority • WAV</p></div><div style="text-align:right"><div class="price">RM9.90 <span>/ month</span></div><a class="btn btn-gold" href="/pro/" style="margin-top:10px">Upgrade to Pro →</a></div></div></div>
-<div class="footer">Contact via <a href="/contact/">Contact Us - Enquiry Form</a> only. No WhatsApp, no direct email.<br>No other programs sold in KalaVox - only KalaVox Pro.<br>© 2026 KalaVox</div>
+<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.<br>Contact via Contact Us - Enquiry Form only. No WhatsApp, no direct email.</div>
 </body>
 </html>
