@@ -130,9 +130,43 @@ genBtn.onclick=async()=>{
       return;
     }
   }catch(e){}
-  // DEMO MODE - sample song
-  showSong('Sarikei Sunrise (Demo)', prompt+' • Style: '+selectedStyle+' • '+(hasRecording?'With your hum':''),
-    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', true);
+ const DEMO_TRACKS={
+  'Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+  'Malay Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+  'Ballad':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
+  'Hip Hop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
+  'Rock':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+  'Acoustic':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
+  'K-Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+  'Iban':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
+  'Chinese Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+  'Cantonese':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+  'Mandarin Ballad':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
+  'Indian Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+  'Bollywood':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+  'J-Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+  'R&B':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
+  'Soul':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
+  'Jazz':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',
+  'Blues':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',
+  'Country':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
+  'Folk':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
+  'EDM':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
+  'Dance':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
+  'Lo-Fi':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
+  'Chill':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
+  'Classical':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
+  'Piano':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
+  'Gospel':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',
+  'Reggae':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
+  'Metal':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+  'Punk':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+  'Rap':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
+  'Afrobeats':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+  'Tamil':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+  'Dangdut':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
+  'Korean Ballad':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
+  'Indonesian Pop':'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
 };
 
 function showSong(title,desc,url,isDemo){
