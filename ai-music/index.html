@@ -3,103 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Music - KalaVox</title>
+<title>AI Music - Create Original Songs | KalaVox</title>
+<link rel="icon" href="/logo.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#0a0a12;color:#fff;min-height:100vh;padding:0 20px 20px}
-.container{max-width:520px;margin:0 auto;text-align:center}
-.logo{font-size:28px;font-weight:900;margin:18px 0 4px}
-.logo span{color:#a855f7}
-.sub{opacity:.7;margin-bottom:20px}
-.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:24px;margin-bottom:14px;text-align:left}
-.card h2{text-align:center;margin-bottom:8px}
-.card p{text-align:center;opacity:.7;font-size:14px;margin-bottom:16px}
-label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
-input,select,textarea{width:100%;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:13px;color:#fff;font-size:15px;font-family:inherit}
-textarea{min-height:90px;resize:vertical}
-.btn{width:100%;background:#fff;color:#000;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh}
+.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
+.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:10px}
+.logo-text span{color:#a855f7}
+.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
+.wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
+.hero-logo{display:block;height:100px;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
+.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px}
+h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{opacity:.75;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto}
+.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
+label{font-size:13px;font-weight:700;opacity:.8;display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:14px;border-radius:12px;font-size:15px;outline:none}
+textarea{height:90px;resize:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#1a1a2e;border:1px solid #333;padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer}
+.chip.active{background:#a855f7;border-color:#a855f7}
+.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.btn-purple{background:#a855f7;color:#fff}
-.btn-outline{background:transparent;border:1px solid #333;color:#fff}
-.back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
-.note{font-size:12px;opacity:.6;margin-top:12px;line-height:1.6;text-align:center}
-.pro-banner{display:block;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;text-align:center;padding:12px 16px;font-weight:800;font-size:15px;text-decoration:none;margin:0 -20px 0 -20px}
-.features{text-align:left;line-height:2;font-size:14px}
-.result{display:none;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:16px;margin-top:14px;text-align:center}
+.btn-dark{background:#1a1a2e;border:1px solid #333;color:#fff}
+.result{display:none;background:#0a0a15;border:1px solid #a855f755;border-radius:16px;padding:18px;margin-top:16px;text-align:center}
+audio{width:100%;margin-top:10px}
+.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 </style>
 </head>
 <body>
-<a href="/pro/" class="pro-banner">👑 KalaVox Pro - RM9.90/month - Unlock Full Features →</a>
-<div class="container">
-<div class="logo">Kala<span>Vox</span> 🎵</div>
-<p class="sub">AI Music - Create Music with AI</p>
-
-<div class="card">
-<h2>🎵 AI Music Generator</h2>
-<p>Create original music from your text prompt.<br>Stay in KalaVox - no external site.</p>
-
-<label>Describe Your Music *</label>
-<textarea id="prompt" placeholder="Example: Happy pop song, upbeat, female vocal, 120 BPM, about friendship...">Happy pop song, upbeat, female vocal, about friendship</textarea>
-
-<label>Music Style</label>
-<select id="style">
-<option value="Pop">Pop</option>
-<option value="Rock">Rock</option>
-<option value="Hip Hop">Hip Hop</option>
-<option value="R&B">R&B</option>
-<option value="Electronic / EDM">Electronic / EDM</option>
-<option value="Acoustic">Acoustic</option>
-<option value="K-Pop">K-Pop</option>
-<option value="Malay Pop">Malay Pop</option>
-</select>
-
-<label>Mood</label>
-<select id="mood">
-<option value="Happy">Happy</option>
-<option value="Chill">Chill</option>
-<option value="Energetic">Energetic</option>
-<option value="Romantic">Romantic</option>
-<option value="Sad">Sad</option>
-</select>
-
-<button class="btn btn-purple" onclick="generateMusic()">🎵 Generate AI Music</button>
-<div id="result" class="result">
-<p style="font-size:30px">🎵</p>
-<p><b>Your AI Music is ready!</b></p>
-<p style="opacity:.7;font-size:13px;margin-top:6px" id="resultText">Demo preview - Full generation in KalaVox Pro</p>
-<a class="btn btn-gold" href="/pro/" style="margin-top:12px">👑 Unlock Full AI Music in Pro</a>
+<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:10px"><img src="/logo.png" class="logo-img" alt="KalaVox"> Kala<span>Vox</span></a></div><a href="/pro/">👑 Go Pro</a></div>
+<div class="wrap">
+<img src="/logo.png" class="hero-logo" alt="KalaVox AI Music">
+<span class="pill">🤖🎵 AI Music • Create Original Songs</span>
+<h1>Describe It.<br><em>We Make The Song.</em></h1>
+<p class="sub">Type your idea, pick a style. KalaVox AI creates an original song for you in seconds. Free: 3 songs / day. Pro: Unlimited.</p>
+<div class="box">
+<label>🎤 Song Idea / Lyrics Prompt</label>
+<textarea id="prompt" placeholder="Example: A happy Malay pop song about falling in love in Sarikei, upbeat, guitar..."></textarea>
+<label>🎵 Style</label>
+<div class="chips" id="styles">
+<span class="chip active" onclick="pick(this)">Pop</span><span class="chip" onclick="pick(this)">Rock</span><span class="chip" onclick="pick(this)">Hip Hop</span><span class="chip" onclick="pick(this)">Ballad</span><span class="chip" onclick="pick(this)">Dangdut</span><span class="chip" onclick="pick(this)">K-Pop</span><span class="chip" onclick="pick(this)">Lo-Fi</span>
 </div>
-<p class="note">Free: 2 generations per day • Pro: Unlimited</p>
+<label>⏱️ Duration</label>
+<select id="duration"><option>30 seconds - Preview</option><option>60 seconds</option><option>Full Song - 3 min (Pro)</option></select>
+<label>🎚️ Mood</label>
+<select id="mood"><option>Happy & Upbeat</option><option>Romantic</option><option>Sad & Emotional</option><option>Energetic / Party</option><option>Chill / Relax</option></select>
+<button class="btn btn-gold" onclick="generate()">✨ Generate AI Song →</button>
+<div class="result" id="result">
+<div style="font-size:32px">🎵</div>
+<h3 style="margin:8px 0">Your Song Is Ready!</h3>
+<p style="opacity:.7;font-size:14px" id="resultText"></p>
+<audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<p style="font-size:12px;opacity:.6;margin-top:10px">Demo audio - Connect AI API to generate real songs.</p>
+<a href="/pro/" class="btn btn-gold" style="margin-top:12px">👑 Get Unlimited Songs - Pro RM9.90/mo</a>
 </div>
-
-<div class="card">
-<h2>👑 Love AI Music?</h2>
-<p>Upgrade to KalaVox Pro for Unlimited AI Music + Full Vocal Removal</p>
-<div class="features">
-✅ Unlimited AI Music generations<br>
-✅ Full Features of AI Vocal Removal - Music + Vocal<br>
-✅ Unlimited Music + Vocal stems, MDX-Net 95% clean<br>
-✅ High-quality WAV, Full-length tracks<br>
-✅ No daily limit, Priority processing<br>
-✅ Stay in KalaVox - no external site
+<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px">Free: 3 songs / day • Pro: Unlimited • All songs are original, no copyright.</p>
 </div>
-<a class="btn btn-gold" href="/pro/">Get KalaVox Pro - RM9.90/month</a>
-<a class="btn btn-outline" href="/contact/?type=KalaVox%20Pro%20-%20Full%20Features%20of%20AI%20Vocal%20Removal">📩 Get KalaVox Pro - Contact Us</a>
 </div>
-
-<a class="btn btn-outline" href="/vocal-remover/">🎤 Go to Vocal Remover</a>
-<a class="back" href="/pro/">👑 View KalaVox Pro →</a>
-<a class="back" href="/">← Back to KalaVox Home</a>
-</div>
-
+<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
-function generateMusic(){
-  var prompt = document.getElementById('prompt').value || 'Happy pop song';
-  var style = document.getElementById('style').value;
-  var mood = document.getElementById('mood').value;
-  document.getElementById('resultText').innerText = style + ' • ' + mood + ' • "' + prompt.substring(0,60) + '" - Demo preview - Full generation in KalaVox Pro';
-  document.getElementById('result').style.display='block';
-  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+let style='Pop';
+function pick(el){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');style=el.innerText;}
+function generate(){
+let p=document.getElementById('prompt').value||'A happy song about love';
+let m=document.getElementById('mood').value;
+let d=document.getElementById('duration').value;
+document.getElementById('resultText').innerText='"'+p+'" • Style: '+style+' • Mood: '+m+' • '+d;
+document.getElementById('result').style.display='block';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
 </script>
 </body>
