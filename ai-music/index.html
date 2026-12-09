@@ -39,9 +39,9 @@ audio{width:100%;margin-top:10px}
 <div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:10px"><img src="/logo.png" class="logo-img" alt="KalaVox"> Kala<span>Vox</span></a></div><a href="/pro/">Go Pro</a></div>
 <div class="wrap">
 <img src="/icon-ai-music.png" class="hero-logo" alt="KalaVox AI Music">
-<span class="pill">AI Music • 36 Styles • Create Original Songs</span>
+<span class="pill">AI Music • 36 Styles • 18 Moods • Up to 6 Mins</span>
 <h1>Describe It.<br><em>We Make The Song.</em></h1>
-<p class="sub">Type your idea, pick a style from 36 styles. KalaVox AI creates an original song for you. Free: 3 songs / day. Pro: Unlimited.</p>
+<p class="sub">Type your idea, pick style + mood. KalaVox AI creates an original song. Free: 3 songs / day. Pro: Unlimited.</p>
 <div class="box">
 <label>Song Idea / Lyrics Prompt</label>
 <textarea id="prompt" placeholder="Example: A happy Malay pop song about falling in love in Sarikei, upbeat, guitar..."></textarea>
@@ -62,10 +62,29 @@ audio{width:100%;margin-top:10px}
 <div class="chips">
 <span class="chip" onclick="pick(this)">Afrobeats</span><span class="chip" onclick="pick(this)">Amapiano</span><span class="chip" onclick="pick(this)">Latin</span><span class="chip" onclick="pick(this)">Reggaeton</span><span class="chip" onclick="pick(this)">Reggae</span>
 </div>
-<label>Duration</label>
-<select id="duration"><option>30 seconds - Preview</option><option>60 seconds</option><option>Full Song - 3 min (Pro)</option></select>
-<label>Mood</label>
-<select id="mood"><option>Happy & Upbeat</option><option>Romantic</option><option>Sad & Emotional</option><option>Energetic / Party</option><option>Chill / Relax</option></select>
+<label>Duration - Up to 6 Mins</label>
+<select id="duration"><option>30 seconds - Preview (Free)</option><option>60 seconds (Free)</option><option>2 mins - Full Short Song</option><option>3 mins - Full Song (Pro)</option><option>4 mins - Extended (Pro)</option><option>6 mins - Long / Album Version (Pro)</option></select>
+<label>Mood - 18 Moods</label>
+<select id="mood">
+<option>Happy & Upbeat</option>
+<option>Romantic</option>
+<option>Sad & Emotional</option>
+<option>Energetic / Party</option>
+<option>Chill / Relax</option>
+<option>Motivational / Inspiring</option>
+<option>Nostalgic</option>
+<option>Dreamy</option>
+<option>Dark & Mysterious</option>
+<option>Angry / Intense</option>
+<option>Hopeful</option>
+<option>Heartbroken</option>
+<option>Confident / Bold</option>
+<option>Peaceful / Calm</option>
+<option>Melancholic</option>
+<option>Fun & Playful</option>
+<option>Epic / Cinematic</option>
+<option>Spiritual / Uplifting</option>
+</select>
 <button class="btn btn-gold" onclick="generate()">Generate AI Song →</button>
 <div class="result" id="result">
 <div style="font-size:32px">🎵</div>
@@ -75,7 +94,7 @@ audio{width:100%;margin-top:10px}
 <p style="font-size:12px;opacity:.6;margin-top:10px">Demo audio - Connect AI API to generate real songs.</p>
 <a href="/pro/" class="btn btn-gold" style="margin-top:12px">Get Unlimited Songs - Pro RM9.90/mo</a>
 </div>
-<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px">Free: 3 songs / day • Pro: Unlimited • All songs are original, no copyright.</p>
+<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px">Free: 3 songs / day • Pro: Unlimited up to 6 mins • All songs are original, no copyright.</p>
 </div>
 </div>
 <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
