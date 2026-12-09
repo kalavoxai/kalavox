@@ -54,7 +54,7 @@ canvas{width:100%;height:70px;background:#1a1a2e;border-radius:10px;cursor:point
 <div class="logo">Kala<span>Vox</span> 🎤</div>
 <p class="sub">Vocal Remover - Music + Vocal, inside KalaVox</p>
 <div class="card">
-<span class="badge">100% FREE • No External Site</span>
+<span class="badge">100% FREE</span>
 <h3 style="margin:12px 0">1. Upload Song</h3>
 <label class="upload" for="fileInput">
 <div style="font-size:40px">🎵</div>
@@ -67,7 +67,7 @@ canvas{width:100%;height:70px;background:#1a1a2e;border-radius:10px;cursor:point
 <button id="btnBrowser" class="active" onclick="setMode('browser')">🎧 Browser Mode<br><small>Free • Unlimited • 70-85%</small></button>
 <button id="btnAI" onclick="setMode('ai')">✨ AI Mode<br><small>95% Clean • <span id="aiLeft">3 free today</span></small></button>
 </div>
-<div id="aiInfo" style="display:none;background:#f59e0b22;border:1px solid #f59e0b55;border-radius:12px;padding:10px;margin-top:10px;font-size:13px;text-align:left;line-height:1.6">✨ <b>AI Mode</b><br>• 95% clean separation • Stays in KalaVox<br>• <span id="aiLeft2">3 free left today</span> • After that, KalaVox Pro</div>
+<div id="aiInfo" style="display:none;background:#f59e0b22;border:1px solid #f59e0b55;border-radius:12px;padding:10px;margin-top:10px;font-size:13px;text-align:left;line-height:1.6">✨ <b>AI Mode</b><br>• 95% clean separation • Stays in KalaVox<br>• <span id="aiLeft2">3 free left today</span> • Resets tomorrow</div>
 <div class="slider-row" id="browserControls">
 <label>Removal Strength</label>
 <input type="range" id="strength" min="0" max="100" value="90">
@@ -112,26 +112,11 @@ canvas{width:100%;height:70px;background:#1a1a2e;border-radius:10px;cursor:point
 </div>
 <audio id="musicAudio" style="display:none"></audio>
 <audio id="vocalAudio" style="display:none"></audio>
-
-<!-- KalaVox Pro Modal -->
-<div id="proModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99;align-items:center;justify-content:center;padding:20px">
-<div style="background:#1a1a2e;border:1px solid #a855f7;border-radius:20px;padding:24px;max-width:380px;width:100%;text-align:center">
-<div style="font-size:40px">👑</div>
-<h2 style="margin:10px 0">Get KalaVox Pro</h2>
-<p style="opacity:.8;font-size:14px;line-height:1.6">You used your 3 free AI separations today.<br><br>✅ <b>Unlimited AI Voice Removal</b> - 95% clean<br>✅ Unlimited Music + Vocal stems<br>✅ No daily limit, no waiting<br>✅ Priority processing<br>✅ Stay in KalaVox, no redirect</p>
-<div style="background:#0a0a12;border-radius:12px;padding:12px;margin:14px 0;font-weight:800;font-size:18px">RM9.90 <span style="font-size:13px;opacity:.6">/ month</span><br><span style="font-size:12px;color:#22c55e">Cancel anytime</span></div>
-<a href="https://wa.me/601XXXXXXXXX?text=Hi%20I%20want%20KalaVox%20Pro%20-%20Unlimited%20AI%20Voice%20Removal" target="_blank" class="btn btn-gold" style="display:block">👑 Get KalaVox Pro - WhatsApp</a>
-<button onclick="closePro()" style="background:none;border:none;color:#fff;opacity:.6;margin-top:12px;cursor:pointer">Maybe later - Come back tomorrow</button>
-</div>
-</div>
-
 <script>
 let audioBuffer=null, keepBass=true, mode='browser', selectedFile=null;
 const fileInput=document.getElementById('fileInput');
 const processBtn=document.getElementById('processBtn');
 const aiBtn=document.getElementById('aiBtn');
-function openPro(){ document.getElementById('proModal').style.display='flex'; }
-function closePro(){ document.getElementById('proModal').style.display='none'; }
 function getAILimit(){ const today=new Date().toDateString(); const data=JSON.parse(localStorage.getItem('kalavox_ai_vocal')||'{}'); if(data.date!==today) return {date:today,count:0}; return data; }
 function updateAILabel(){ const d=getAILimit(); const left=Math.max(0,3-d.count); document.getElementById('aiLeft').textContent=left+' free today'; document.getElementById('aiLeft2').textContent=left+' free left today'; }
 updateAILabel();
@@ -148,7 +133,7 @@ fileInput.onchange=async()=>{ const file=fileInput.files[0]; if(!file) return; s
 aiBtn.onclick=async()=>{
   if(!selectedFile) return;
   const limit=getAILimit();
-  if(limit.count>=3){ document.getElementById('status').textContent='⏳ You used 3 free AI today.'; openPro(); return; }
+  if(limit.count>=3){ document.getElementById('status').textContent='⏳ You used 3 free AI separations today. Come back tomorrow - or use Browser Mode free unlimited.'; return; }
   aiBtn.disabled=true; aiBtn.textContent='✨ AI Separating... 20-60 sec, stay on this page';
   document.getElementById('status').textContent='✨ Sending to MDX-Net AI... Stay in KalaVox, no redirect. This takes 20-60 sec.';
   try{
