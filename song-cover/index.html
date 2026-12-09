@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Song Cover - KalaVox</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0a0a12;color:#fff;min-height:100vh;padding:0 20px 20px}
+.container{max-width:520px;margin:0 auto;text-align:center}
+.logo{font-size:28px;font-weight:900;margin:18px 0 4px}
+.logo span{color:#a855f7}
+.sub{opacity:.7;margin-bottom:20px}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:24px;margin-bottom:14px;text-align:left}
+.card h2{text-align:center;margin-bottom:8px}
+.card p{text-align:center;opacity:.7;font-size:14px;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:13px;color:#fff;font-size:15px;font-family:inherit}
+textarea{min-height:80px;resize:vertical}
+.btn{width:100%;background:#fff;color:#000;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
+.btn-purple{background:#a855f7;color:#fff}
+.btn-outline{background:transparent;border:1px solid #333;color:#fff}
+.back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
+.note{font-size:12px;opacity:.6;margin-top:12px;line-height:1.6;text-align:center}
+.pro-banner{display:block;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;text-align:center;padding:12px 16px;font-weight:800;font-size:15px;text-decoration:none;margin:0 -20px 0 -20px}
+.features{text-align:left;line-height:2;font-size:14px}
+.result{display:none;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:16px;margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<a href="/pro/" class="pro-banner">👑 KalaVox Pro - RM9.90/month - Unlock Full Features →</a>
+<div class="container">
+<div class="logo">Kala<span>Vox</span> 🎙️</div>
+<p class="sub">Song Cover - Create Your Cover</p>
+
+<div class="card">
+<h2>🎙️ Song Cover Generator</h2>
+<p>Upload a song, choose your voice style.<br>Stay in KalaVox - no external site.</p>
+
+<label>Song Title *</label>
+<input type="text" id="songTitle" placeholder="Example: Perfect - Ed Sheeran" value="Perfect - Ed Sheeran">
+
+<label>Your Voice Style</label>
+<select id="voice">
+<option value="Female Pop">Female Pop</option>
+<option value="Male Pop">Male Pop</option>
+<option value="Female R&B">Female R&B</option>
+<option value="Male R&B">Male R&B</option>
+<option value="Rap">Rap</option>
+<option value="Acoustic">Acoustic</option>
+</select>
+
+<label>Or Paste YouTube / Song Link (Optional)</label>
+<input type="text" id="songLink" placeholder="Paste song link here...">
+
+<button class="btn btn-purple" onclick="generateCover()">🎙️ Generate Song Cover</button>
+<div id="result" class="result">
+<p style="font-size:30px">🎙️</p>
+<p><b>Your Song Cover is ready!</b></p>
+<p style="opacity:.7;font-size:13px;margin-top:6px" id="resultText">Demo preview - Full generation in KalaVox Pro</p>
+<a class="btn btn-gold" href="/pro/" style="margin-top:12px">👑 Unlock Full Song Cover in Pro</a>
+</div>
+<p class="note">Free: 2 covers per day • Pro: Unlimited</p>
+</div>
+
+<div class="card">
+<h2>👑 Love Song Cover?</h2>
+<p>Upgrade to KalaVox Pro for Unlimited Song Cover + Full Vocal Removal</p>
+<div class="features">
+✅ Unlimited Song Cover generations<br>
+✅ Full Features of AI Vocal Removal - Music + Vocal<br>
+✅ Unlimited Music + Vocal stems, MDX-Net 95% clean<br>
+✅ High-quality WAV, Full-length tracks<br>
+✅ No daily limit, Priority processing<br>
+✅ Stay in KalaVox - no external site
+</div>
+<a class="btn btn-gold" href="/pro/">Get KalaVox Pro - RM9.90/month</a>
+<a class="btn btn-outline" href="/contact/?type=KalaVox%20Pro%20-%20Full%20Features%20of%20AI%20Vocal%20Removal">📩 Get KalaVox Pro - Contact Us</a>
+</div>
+
+<a class="btn btn-outline" href="/ai-music/">🎵 Go to AI Music</a>
+<a class="btn btn-outline" href="/vocal-remover/">🎤 Go to Vocal Remover</a>
+<a class="back" href="/pro/">👑 View KalaVox Pro →</a>
+<a class="back" href="/">← Back to KalaVox Home</a>
+</div>
+
+<script>
+function generateCover(){
+  var title = document.getElementById('songTitle').value || 'Your Song';
+  var voice = document.getElementById('voice').value;
+  document.getElementById('resultText').innerText = '"' + title + '" • ' + voice + ' • Demo preview - Full generation in KalaVox Pro';
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
