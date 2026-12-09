@@ -3,90 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KalaVox - Create Music & Video With Just Your Voice</title>
+<title>KalaVox - AI Music, Vocal Remover & Song Cover</title>
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background:#0a0a0f; color:#fff; line-height:1.6; }
-  .container { max-width:1100px; margin:0 auto; padding:0 20px; }
-  header { display:flex; justify-content:space-between; align-items:center; padding:20px 0; }
-  .logo { font-size:24px; font-weight:800; letter-spacing:-0.5px; }
-  .logo span { color:#a78bfa; }
-  nav a { color:#ccc; text-decoration:none; margin-left:24px; font-size:14px; }
-  nav a:hover { color:#fff; }
-  .hero { text-align:center; padding:80px 0 40px; }
-  .badge { display:inline-block; background:#1e1e2e; border:1px solid #333; padding:6px 14px; border-radius:100px; font-size:13px; color:#a78bfa; margin-bottom:24px; }
-  h1 { font-size:52px; line-height:1.1; font-weight:800; letter-spacing:-1px; max-width:800px; margin:0 auto 20px; }
-  h1 span { background:linear-gradient(90deg,#a78bfa,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-  .subtitle { color:#aaa; font-size:18px; max-width:650px; margin:0 auto 32px; }
-  .email-box { display:flex; gap:10px; max-width:500px; margin:0 auto 12px; background:#1a1a26; padding:6px; border-radius:12px; border:1px solid #333; }
-  .email-box input { flex:1; background:transparent; border:none; outline:none; color:#fff; padding:12px; font-size:15px; }
-  .email-box button { background:#7c3aed; color:#fff; border:none; padding:12px 22px; border-radius:8px; font-weight:600; cursor:pointer; white-space:nowrap; }
-  .email-box button:hover { background:#6d28d9; }
-  .small { color:#777; font-size:13px; }
-  .cards { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:60px 0; }
-  .card { background:#14141f; border:1px solid #262636; border-radius:16px; padding:28px; text-align:left; }
-  .card-icon { font-size:32px; margin-bottom:12px; }
-  .card h3 { font-size:20px; margin-bottom:8px; }
-  .card p { color:#aaa; font-size:15px; }
-  .features { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-bottom:80px; }
-  .feature { background:#14141f; border:1px solid #262636; border-radius:16px; padding:24px; text-align:left; }
-  .feature h4 { margin-bottom:6px; font-size:16px; }
-  .feature p { color:#aaa; font-size:14px; }
-  footer { text-align:center; padding:30px 0; border-top:1px solid #222; color:#777; font-size:14px; }
-  footer a { color:#aaa; text-decoration:none; margin:0 8px; }
-  @media(max-width:700px){
-    h1{font-size:36px} .cards{grid-template-columns:1fr} .features{grid-template-columns:1fr}
-    nav a{display:none} .email-box{flex-direction:column; background:transparent; border:none; padding:0}
-    .email-box input{background:#1a1a26; border:1px solid #333; border-radius:12px}
-  }
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0a0a12;color:#fff;min-height:100vh;padding:20px}
+.container{max-width:520px;margin:0 auto;text-align:center}
+.logo{font-size:36px;font-weight:900;margin:18px 0 4px}
+.logo span{color:#a855f7}
+.sub{opacity:.7;margin-bottom:20px}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:24px;margin-bottom:14px}
+.btn{width:100%;background:#fff;color:#000;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
+.btn-purple{background:#a855f7;color:#fff}
+.btn-outline{background:transparent;border:1px solid #333;color:#fff}
+.note{font-size:12px;opacity:.6;margin-top:12px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="container">
-  <header>
-    <div class="logo">Kala<span>Vox</span></div>
-    <nav>
-      <a href="#">Features</a>
-      <a href="#">How It Works</a>
-      <a href="#">Pricing</a>
-    </nav>
-  </header>
-
-  <div class="hero">
-    <div class="badge">✦ Now in Early Access</div>
-    <h1>Create Music &amp; Video<br>With Just <span>Your Voice.</span></h1>
-    <p class="subtitle">KalaVox turns your ideas into songs, beats and videos in seconds. No studio. No skills. Just speak it.</p>
-
-    <form class="email-box" onsubmit="alert('Thanks! You are on the list.'); return false;">
-      <input type="email" placeholder="Enter your email" required>
-      <button type="submit">Get Early Access →</button>
-    </form>
-    <p class="small">Free to join • No credit card needed • Launching soon</p>
-  </div>
-
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">🎵</div>
-      <h3>AI Music</h3>
-      <p>Describe a vibe, hum a melody, or just speak — KalaVox turns it into a full song in your style.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🎬</div>
-      <h3>AI Video</h3>
-      <p>Turn your song into a stunning music video automatically. Ready to share on TikTok, Reels &amp; YouTube.</p>
-    </div>
-  </div>
-
-  <div class="features">
-    <div class="feature"><h4>🎤 Voice to Song</h4><p>Speak or sing an idea, get a finished track.</p></div>
-    <div class="feature"><h4>⚡ 30-Second Creation</h4><p>From idea to song in under a minute.</p></div>
-    <div class="feature"><h4>🌍 Any Language</h4><p>Create in English, Malay, Iban, Mandarin &amp; more.</p></div>
-  </div>
-
-  <footer>
-    <p>© 2026 KalaVox. All rights reserved.</p>
-    <p style="margin-top:8px;"><a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">Contact</a></p>
-  </footer>
+<div class="logo">Kala<span>Vox</span> 🎤</div>
+<p class="sub">AI Music • Vocal Remover • Song Cover<br>All in one place - Stay in KalaVox</p>
+<div class="card">
+<a class="btn btn-gold" href="/pro/">👑 KalaVox Pro - RM9.90/month - Get Full Features</a>
+<p class="note">Full Features of AI Vocal Removal - Music + Vocal • Unlimited • MDX-Net 95% clean</p>
+</div>
+<div class="card">
+<h2 style="margin-bottom:12px">Choose Your Tool</h2>
+<a class="btn btn-purple" href="/ai-music/">🎵 AI Music - Create Music with AI</a>
+<a class="btn btn-purple" href="/vocal-remover/">🎤 Vocal Remover - Remove Vocal / Music</a>
+<a class="btn btn-purple" href="/song-cover/">🎙️ Song Cover - Create Your Cover</a>
+<a class="btn btn-outline" href="/pro/">👑 KalaVox Pro - View Pro</a>
+<a class="btn btn-outline" href="/contact/">📩 Contact Us - Enquiry Form</a>
+</div>
+<div class="card">
+<h3>Why KalaVox?</h3>
+<p style="text-align:left;line-height:2;font-size:14px;margin-top:10px">
+✅ AI Music - Create original songs<br>
+✅ Vocal Remover - Music + Vocal stems<br>
+✅ Song Cover - Your voice, any song<br>
+✅ Stay in KalaVox - no external site<br>
+✅ Pro: Unlimited, WAV, Priority
+</p>
+</div>
+<p class="note">Contact via Contact Us - Enquiry Form only.<br>No WhatsApp, no direct email.<br>No other programs sold in KalaVox - only KalaVox Pro.</p>
 </div>
 </body>
 </html>
