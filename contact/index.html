@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - KalaVox</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0a0a12;color:#fff;min-height:100vh;padding:20px}
+.container{max-width:520px;margin:0 auto;text-align:center}
+.logo{font-size:28px;font-weight:900;margin:18px 0 4px}
+.logo span{color:#a855f7}
+.sub{opacity:.7;margin-bottom:20px}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:24px;margin-bottom:14px;text-align:left}
+.card h2{text-align:center;margin-bottom:4px}
+.card p{text-align:center;opacity:.7;font-size:14px;margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:13px;color:#fff;font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#a855f7}
+textarea{min-height:110px;resize:vertical}
+.btn{width:100%;background:#a855f7;color:#fff;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:18px;display:block;text-decoration:none;text-align:center}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
+.back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
+.note{font-size:12px;opacity:.6;margin-top:12px;line-height:1.6;text-align:center}
+.success{display:none;background:#22c55e22;border:1px solid #22c55e55;border-radius:12px;padding:14px;margin-top:14px;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">Kala<span>Vox</span> 🎤</div>
+<p class="sub">Contact Us - Enquiry Form</p>
+<div class="card">
+<h2>📩 Contact Us</h2>
+<p>We reply within 24 hours.<br>No WhatsApp, no direct email - only this form.</p>
+<form id="contactForm" action="https://formsubmit.co/kalavox.ai@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New KalaVox Enquiry">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://kalavox.app/contact/?sent=1">
+<label>Your Name *</label>
+<input type="text" name="name" placeholder="Your full name" required>
+<label>Your Email *</label>
+<input type="email" name="email" placeholder="you@example.com" required>
+<label>Enquiry About *</label>
+<select name="enquiry_type" id="enquiryType" required>
+<option value="">-- Select --</option>
+<option value="KalaVox Pro - Full Features of AI Vocal Removal" selected>KalaVox Pro - Full Features of AI Vocal Removal - Music + Vocal</option>
+<option value="AI Music">AI Music</option>
+<option value="Vocal Remover">Vocal Remover</option>
+<option value="Song Cover">Song Cover</option>
+<option value="General Question">General Question</option>
+<option value="Technical Issue">Technical Issue / Bug</option>
+</select>
+<label>Message *</label>
+<textarea name="message" id="messageBox" placeholder="Hi KalaVox Team, I want to get KalaVox Pro - RM9.90/month..." required>Hi KalaVox Team,
+
+I want to get KalaVox Pro - Full Features of AI Vocal Removal - Music + Vocal (RM9.90/month).
+
+Please send me payment details.
+
+Thank you!</textarea>
+<button type="submit" class="btn btn-gold">📩 Send Enquiry</button>
+</form>
+<div id="successBox" class="success">✅ Thank you! Your enquiry has been sent.<br>We will reply within 24 hours via email.</div>
+<p class="note">By sending, you agree to be contacted via email about your enquiry.<br>Only KalaVox team will contact you. No other programs sold in KalaVox.</p>
+</div>
+<a class="back" href="/pro/">← Back to KalaVox Pro</a>
+<a class="back" href="/">← Back to KalaVox Home</a>
+</div>
+<script>
+const params=new URLSearchParams(location.search);
+if(params.get('sent')==='1'){ document.getElementById('successBox').style.display='block'; document.getElementById('contactForm').style.display='none'; window.scrollTo({top:0,behavior:'smooth'}); }
+const typeParam=params.get('type');
+if(typeParam){ document.getElementById('enquiryType').value=typeParam; }
+if(document.referrer.includes('/pro/')){ document.getElementById('enquiryType').value='KalaVox Pro - Full Features of AI Vocal Removal'; }
+</script>
+</body>
+</html>
