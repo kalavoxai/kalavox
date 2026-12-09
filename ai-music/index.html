@@ -3,112 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Music - Create Original Songs | KalaVox</title>
+<title>KalaVox AI Music - Create Original Song | Coins</title>
 <link rel="icon" href="/logo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#08080f;z-index:100}
 .logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
-.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0px}
+.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
 .logo-text span{color:#a855f7}
 .topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
+.hero-bg{background:linear-gradient(rgba(8,8,15,.65),rgba(8,8,15,.95)),url('/hero-bg.jpg') center/cover no-repeat;padding:20px 0 40px;border-radius:0 0 30px 30px}
 .wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
 .hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
-.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
-h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px}
+h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px;text-shadow:0 2px 20px rgba(0,0,0,.8)}
 h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{opacity:.75;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto}
+.sub{opacity:.9;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
-label{font-size:13px;font-weight:700;opacity:.8;display:block;margin:14px 0 6px}
-input,select,textarea{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:14px;border-radius:12px;font-size:15px;outline:none}
-textarea{height:90px;resize:none}
-.subcat{font-size:12px;font-weight:800;letter-spacing:1px;color:#a855f7;margin:16px 0 8px;text-transform:uppercase}
-.subcat:first-child{margin-top:4px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:#1a1a2e;border:1px solid #333;padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer}
-.chip.active{background:#a855f7;border-color:#a855f7}
+.box h2{font-size:19px;margin-bottom:10px;color:#d8b4fe}
+.box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
+.box ul{padding-left:18px;margin:8px 0}
 .btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.result{display:none;background:#0a0a15;border:1px solid #a855f755;border-radius:16px;padding:18px;margin-top:16px;text-align:center}
-audio{width:100%;margin-top:10px}
+.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+.mini{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:16px;text-align:center}
+.mini b{font-size:15px}.mini p{font-size:13px;opacity:.7;margin-top:4px;line-height:1.6}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
+input,select,textarea{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:13px;border-radius:12px;font-size:15px;margin-top:8px}
+label{font-size:13px;font-weight:700;opacity:.8}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
+
+<div class="hero-bg">
 <div class="wrap">
-<img src="/icon-ai-music.png" class="hero-logo" alt="KalaVox AI Music">
-<span class="pill">AI Music • 36 Styles • 18 Moods • Up to 6 Mins</span>
-<h1>Describe It.<br><em>We Make The Song.</em></h1>
+<img src="/icon-music.png" class="hero-logo" alt="AI Music">
+<h1>Create Music.<br><em>With Just Words.</em></h1>
 <p class="sub">Type your idea, pick style + mood. KalaVox AI creates an original song. Free: 3 songs / day. Coins: 10 Coins / song.</p>
+</div>
+</div>
+
+<div class="wrap">
 <div class="box">
-<label>Song Idea / Lyrics Prompt</label>
-<textarea id="prompt" placeholder="Example: A happy Malay pop song about falling in love in Sarikei, upbeat, guitar..."></textarea>
-<label>Style - 36 Styles (Tap to pick)</label>
-<div class="subcat">🎵 Pop / Rock / Hip Hop / Main</div>
-<div class="chips">
-<span class="chip active" onclick="pick(this)">Pop</span><span class="chip" onclick="pick(this)">Rock</span><span class="chip" onclick="pick(this)">Hip Hop</span><span class="chip" onclick="pick(this)">Ballad</span><span class="chip" onclick="pick(this)">R&B</span><span class="chip" onclick="pick(this)">Indie</span><span class="chip" onclick="pick(this)">Alternative</span><span class="chip" onclick="pick(this)">Soul</span><span class="chip" onclick="pick(this)">Funk</span><span class="chip" onclick="pick(this)">Disco</span><span class="chip" onclick="pick(this)">Country</span><span class="chip" onclick="pick(this)">Folk</span><span class="chip" onclick="pick(this)">Metal</span><span class="chip" onclick="pick(this)">Punk</span><span class="chip" onclick="pick(this)">Jazz</span><span class="chip" onclick="pick(this)">Blues</span><span class="chip" onclick="pick(this)">Classical</span><span class="chip" onclick="pick(this)">Gospel</span><span class="chip" onclick="pick(this)">Acoustic</span>
+<h2>🎵 Create Your Song</h2>
+<label>Your Song Idea</label>
+<textarea rows="3" placeholder="e.g. A happy song about Xiao Yu going to school in Sarikei, with friends, hopeful..."></textarea>
+<div class="grid">
+<div><label>Style</label><select><option>Pop</option><option>Ballad</option><option>Rock</option><option>Hip-Hop</option><option>R&B</option><option>Dangdut</option><option>Chinese Pop</option><option>Tamil Pop</option></select></div>
+<div><label>Mood</label><select><option>Happy</option><option>Emotional</option><option>Romantic</option><option>Motivational</option><option>Sad</option></select></div>
+<div><label>Language</label><select><option>Malay</option><option>English</option><option>Chinese</option><option>Tamil</option><option>Mix</option></select></div>
+<div><label>Voice</label><select><option>Female - Asian</option><option>Male - Asian</option><option>Female - Western</option><option>Male - Western</option></select></div>
 </div>
-<div class="subcat">⚡ EDM / Electronic / Dance</div>
-<div class="chips">
-<span class="chip" onclick="pick(this)">EDM</span><span class="chip" onclick="pick(this)">House</span><span class="chip" onclick="pick(this)">Techno</span><span class="chip" onclick="pick(this)">Trap</span><span class="chip" onclick="pick(this)">Lo-Fi</span><span class="chip" onclick="pick(this)">Synthwave</span>
+<a class="btn btn-gold" href="/coins/">Create Song - 10 Coins →</a>
+<p style="text-align:center;font-size:12px;margin-top:10px">Free: 3 songs / day. After free, use Coins. 1 Coin = RM0.10. No Watermark + Commercial Use.</p>
 </div>
-<div class="subcat">🌏 Asian</div>
-<div class="chips">
-<span class="chip" onclick="pick(this)">K-Pop</span><span class="chip" onclick="pick(this)">J-Pop</span><span class="chip" onclick="pick(this)">C-Pop</span><span class="chip" onclick="pick(this)">Malay Pop</span><span class="chip" onclick="pick(this)">Bollywood</span><span class="chip" onclick="pick(this)">Dangdut</span>
+
+<div class="box" style="text-align:center">
+<h2 style="text-align:center">💰 Need Coins?</h2>
+<p style="text-align:center">10 Coins = RM1.00 per song. Buy 100 Coins for RM10, get 10 songs.</p>
+<a class="btn btn-dark" href="/coins/">Buy Coins - From RM10 →</a>
 </div>
-<div class="subcat">🌍 World / Latin</div>
-<div class="chips">
-<span class="chip" onclick="pick(this)">Afrobeats</span><span class="chip" onclick="pick(this)">Amapiano</span><span class="chip" onclick="pick(this)">Latin</span><span class="chip" onclick="pick(this)">Reggaeton</span><span class="chip" onclick="pick(this)">Reggae</span>
-</div>
-<label>Duration - Up to 6 Mins</label>
-<select id="duration"><option>30 seconds - Preview (Free)</option><option>60 seconds (Free)</option><option>2 mins - Full Short Song</option><option>3 mins - Full Song (Pro)</option><option>4 mins - Extended (Pro)</option><option>6 mins - Long / Album Version (Pro)</option></select>
-<label>Mood - 18 Moods</label>
-<select id="mood">
-<option>Happy & Upbeat</option>
-<option>Romantic</option>
-<option>Sad & Emotional</option>
-<option>Energetic / Party</option>
-<option>Chill / Relax</option>
-<option>Motivational / Inspiring</option>
-<option>Nostalgic</option>
-<option>Dreamy</option>
-<option>Dark & Mysterious</option>
-<option>Angry / Intense</option>
-<option>Hopeful</option>
-<option>Heartbroken</option>
-<option>Confident / Bold</option>
-<option>Peaceful / Calm</option>
-<option>Melancholic</option>
-<option>Fun & Playful</option>
-<option>Epic / Cinematic</option>
-<option>Spiritual / Uplifting</option>
-</select>
-<button class="btn btn-gold" onclick="generate()">Generate AI Song →</button>
-<div class="result" id="result">
-<div style="font-size:32px">🎵</div>
-<h3 style="margin:8px 0">Your Song Is Ready!</h3>
-<p style="opacity:.7;font-size:14px" id="resultText"></p>
-<audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
-<p style="font-size:12px;opacity:.6;margin-top:10px">Demo audio - Connect AI API to generate real songs.</p>
-<a href="/pro/" class="btn btn-gold" style="margin-top:12px">Get Unlimited Songs - Pro RM9.90/mo</a>
-</div>
-<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px">Free: 3 songs / day • Pro: Unlimited up to 6 mins • All songs are original, no copyright.</p>
+
+<div class="box">
+<h2>⭐ Why KalaVox AI Music?</h2>
+<p>✅ Original song - not copy, copyright safe<br>
+✅ Asian + Western voices<br>
+✅ Malay / Chinese / English / Tamil / Mix<br>
+✅ No Watermark + Commercial Use with Coins<br>
+✅ Ready for TikTok / Reels / YouTube</p>
 </div>
 </div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
-<script>
-let style='Pop';
-function pick(el){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');style=el.innerText;}
-function generate(){
-let p=document.getElementById('prompt').value||'A happy song about love';
-let m=document.getElementById('mood').value;
-let d=document.getElementById('duration').value;
-document.getElementById('resultText').innerText='"'+p+'" • Style: '+style+' • Mood: '+m+' • '+d;
-document.getElementById('result').style.display='block';
-document.getElementById('result').scrollIntoView({behavior:'smooth'});
-}
-</script>
+<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 </body>
 </html>
