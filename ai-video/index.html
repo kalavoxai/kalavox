@@ -3,53 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Video - KalaVox</title>
+<title>KalaVox - AI Music, Vocal Remover, Song Cover & AI Video</title>
+<link rel="icon" href="/logo.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#0a0a12;color:#fff;min-height:100vh;padding:0 20px 20px}
-.container{max-width:520px;margin:0 auto;text-align:center}
-.logo{font-size:28px;font-weight:900;margin:18px 0 4px}
-.logo span{color:#a855f7}
-.sub{opacity:.7;margin-bottom:20px}
-.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:24px;margin-bottom:14px;text-align:left}
-.card h2{text-align:center;margin-bottom:8px}
-.card p{text-align:center;opacity:.7;font-size:14px;margin-bottom:16px}
-label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
-input,select,textarea{width:100%;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:13px;color:#fff;font-size:15px;font-family:inherit}
-textarea{min-height:80px;resize:vertical}
-.btn{width:100%;background:#fff;color:#000;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh}
+.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
+.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:10px}
+.logo-text span{color:#a855f7}
+.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center}
+.hero-logo{display:block;height:110px;width:110px;object-fit:cover;border-radius:22px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
+.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:42px;line-height:1.1;font-weight:900;margin:16px 0 10px}
+h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{opacity:.75;font-size:16px;line-height:1.6;max-width:650px;margin:0 auto}
+.btn{display:inline-block;padding:15px 26px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin:18px 6px 0}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.btn-purple{background:#a855f7;color:#fff}
-.btn-outline{background:transparent;border:1px solid #333;color:#fff}
-.back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
-.note{font-size:12px;opacity:.6;margin-top:12px;line-height:1.6;text-align:center}
-.pro-banner{display:block;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;text-align:center;padding:12px 16px;font-weight:800;font-size:15px;text-decoration:none;margin:0 -20px 0 -20px}
-.features{text-align:left;line-height:2;font-size:14px}
-.result{display:none;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:16px;margin-top:14px;text-align:center}
+.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px;text-align:left}
+@media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+.card{background:#12121f;border:1px solid #23233a;border-radius:22px;padding:22px;text-decoration:none;color:#fff;display:block}
+.card:hover{border-color:#a855f7}
+.card img{height:64px;width:64px;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{opacity:.7;font-size:14px;line-height:1.6}
+.tag{display:inline-block;background:#a855f7;color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;margin-bottom:10px}
+.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 </style>
 </head>
 <body>
-<a href="/pro/" class="pro-banner">👑 KalaVox Pro - RM9.90/month - Unlock Full Features →</a>
-<div class="container">
-<div class="logo">Kala<span>Vox</span> 🎬</div>
-<p class="sub">AI Video - Create Music Video with AI</p>
-<div class="card">
-<h2>🎬 AI Video Generator</h2>
-<p>Turn your song into a music video.<br>Stay in KalaVox - no external site.</p>
-<label>Describe Your Video *</label>
-<textarea id="prompt" placeholder="Example: Cinematic music video, singer on beach at sunset, neon lights...">Cinematic music video, singer on beach at sunset, neon lights</textarea>
-<label>Video Style</label>
-<select id="style"><option>Music Video</option><option>Lyric Video</option><option>Animated</option><option>Cinematic</option><option>Performance</option></select>
-<button class="btn btn-purple" onclick="gen()">🎬 Generate AI Video</button>
-<div id="result" class="result"><p style="font-size:30px">🎬</p><p><b>Your AI Video is ready!</b></p><p style="opacity:.7;font-size:13px;margin-top:6px" id="rt">Demo preview - Full generation in KalaVox Pro</p><a class="btn btn-gold" href="/pro/" style="margin-top:12px">👑 Unlock Full AI Video in Pro</a></div>
-<p class="note">Free: 2 videos per day • Pro: Unlimited</p>
+<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:10px"><img src="/logo.png" class="logo-img" alt="KalaVox"> Kala<span>Vox</span></a></div><a href="/pro/">Go Pro</a></div>
+<div class="wrap">
+<img src="/logo.png" class="hero-logo" alt="KalaVox">
+<span class="pill">AI Music Studio • Made In Sarawak</span>
+<h1>Create Music.<br><em>With Just Words.</em></h1>
+<p class="sub">AI Music, Vocal Remover, Song Cover & AI Video - all in one place. Stay in KalaVox. No external site. Free to start.</p>
+<a class="btn btn-gold" href="/ai-music/">Start Creating →</a>
+<a class="btn btn-dark" href="/pro/">Go Pro RM9.90/mo</a>
+<div class="grid">
+<a class="card" href="/ai-music/">
+<img src="/icon-music.png" alt="AI Music">
+<h3>AI Music Generator</h3>
+<p>Describe It. Hear It.</p>
+<p style="margin-top:8px;opacity:.55;font-size:12px">3 songs / day Free • Unlimited Pro</p>
+</a>
+<a class="card" href="/vocal-remover/">
+<img src="/icon-vocal.png" alt="Vocal Remover">
+<h3>Vocal Remover</h3>
+<p>Remove Vocals. Keep The Music.</p>
+<p style="margin-top:8px;opacity:.55;font-size:12px">3 removals / day Free • Unlimited Pro</p>
+</a>
+<a class="card" href="/song-cover/">
+<img src="/icon-cover.png" alt="Song Cover">
+<h3>Song Cover</h3>
+<p>Sing Any Song. In YOUR Voice.</p>
+<p style="margin-top:8px;opacity:.55;font-size:12px">2 covers / day Free • Unlimited Pro</p>
+</a>
+<a class="card" href="/ai-video/">
+<img src="/icon-video.png" alt="AI Video">
+<span class="tag">NEW</span>
+<h3>AI Video Generator</h3>
+<p>Your Song. Now A Movie.</p>
+<p style="margin-top:8px;opacity:.55;font-size:12px">1 video / day Free • Unlimited Pro</p>
+</a>
 </div>
-<div class="card"><h2>👑 Love AI Video?</h2><p>Upgrade to KalaVox Pro for Unlimited AI Video + Full Vocal Removal</p><div class="features">✅ Unlimited AI Video generations<br>✅ Full Features of AI Vocal Removal - Music + Vocal<br>✅ Unlimited Music + Vocal stems, MDX-Net 95% clean<br>✅ High-quality WAV, Full-length tracks<br>✅ No daily limit, Priority processing<br>✅ Stay in KalaVox - no external site</div><a class="btn btn-gold" href="/pro/">Get KalaVox Pro - RM9.90/month</a><a class="btn btn-outline" href="/contact/?type=KalaVox%20Pro%20-%20Full%20Features%20of%20AI%20Vocal%20Removal">📩 Get KalaVox Pro - Contact Us</a></div>
-<a class="btn btn-outline" href="/ai-music/">🎵 Go to AI Music</a>
-<a class="btn btn-outline" href="/vocal-remover/">🎤 Go to Vocal Remover</a>
-<a class="back" href="/pro/">👑 View KalaVox Pro →</a>
-<a class="back" href="/">← Back to KalaVox Home</a>
 </div>
-<script>function gen(){var p=document.getElementById('prompt').value;document.getElementById('rt').innerText='"'+p.substring(0,60)+'" • Demo preview - Full generation in KalaVox Pro';document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});}</script>
+<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • <a href="/pro/">Pro</a><br>© 2026 KalaVox. All Rights Reserved.</div>
 </body>
 </html>
