@@ -278,6 +278,22 @@ function bufferToWav(buffer){
   for(let i=0;i<buffer.length;i++){ for(let ch=0;ch<numCh;ch++){ let s=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i])); view.setInt16(offset, s<0?s*0x8000:s*0x7FFF, true); offset+=2; } }
   return view.buffer;
 }
+  <!-- KalaVox Pro Modal -->
+<div id="proModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99;align-items:center;justify-content:center;padding:20px">
+<div style="background:#1a1a2e;border:1px solid #a855f7;border-radius:20px;padding:24px;max-width:380px;width:100%;text-align:center">
+<div style="font-size:40px">👑</div>
+<h2 style="margin:10px 0">Get KalaVox Pro</h2>
+<p style="opacity:.8;font-size:14px;line-height:1.6">You used your 3 free AI separations today.<br><br>✅ <b>Unlimited AI Voice Removal</b> - MDX-Net 95% clean<br>✅ Unlimited Music + Vocal stems<br>✅ No daily limit, no waiting<br>✅ Priority processing<br>✅ Stay in KalaVox, no redirect</p>
+<div style="background:#0a0a12;border-radius:12px;padding:12px;margin:14px 0;font-weight:800;font-size:18px">RM9.90 <span style="font-size:13px;opacity:.6">/ month</span><br><span style="font-size:12px;color:#22c55e">Cancel anytime</span></div>
+<a href="https://wa.me/601XXXXXXXXX?text=Hi%20I%20want%20KalaVox%20Pro%20-%20Unlimited%20AI%20Voice%20Removal" target="_blank" class="btn btn-gold" style="display:block">👑 Get KalaVox Pro - WhatsApp</a>
+<button onclick="closePro()" style="background:none;border:none;color:#fff;opacity:.6;margin-top:12px;cursor:pointer">Maybe later - Come back tomorrow</button>
+</div>
+</div>
+<script>
+function openPro(){ document.getElementById('proModal').style.display='flex'; }
+function closePro(){ document.getElementById('proModal').style.display='none'; }
+// Update AI limit logic to open Pro modal
+const _oldAI = document.getElementById('aiBtn').onclick;
 </script>
 </body>
 </html>
