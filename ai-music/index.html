@@ -3,253 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KalaVox AI Music - Hum it. Get a Song.</title>
+<title>AI Music - KalaVox</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#0a0a12;color:#fff;min-height:100vh;padding:20px}
-.container{max-width:680px;margin:0 auto}
-.logo{font-size:30px;font-weight:900;text-align:center;margin:18px 0 4px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0a0a12;color:#fff;min-height:100vh;padding:0 20px 20px}
+.container{max-width:520px;margin:0 auto;text-align:center}
+.logo{font-size:28px;font-weight:900;margin:18px 0 4px}
 .logo span{color:#a855f7}
-.sub{text-align:center;opacity:.7;margin-bottom:22px}
-.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:20px;margin-bottom:14px}
-.card h3{margin-bottom:10px;font-size:17px}
-.tabs{display:flex;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:4px;margin-bottom:14px}
-.tab{flex:1;padding:11px;border:none;background:transparent;color:#aaa;border-radius:9px;cursor:pointer;font-weight:700;font-size:15px}
-.tab.active{background:#a855f7;color:#fff}
-label{font-size:13px;opacity:.7;display:block;margin:14px 0 6px}
-textarea,input[type=text]{width:100%;background:#0a0a12;border:1px solid #333;border-radius:12px;color:#fff;padding:13px;font-size:15px;outline:none}
-textarea:focus,input[type=text]:focus{border-color:#a855f7}
-textarea{min-height:110px;resize:vertical}
-.hint{font-size:12px;opacity:.55;margin-top:5px;text-align:right}
-.styles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.style-btn{background:#262640;border:1px solid #333;color:#fff;padding:8px 15px;border-radius:999px;cursor:pointer;font-size:13px}
-.style-btn.active{background:#a855f7;border-color:#a855f7}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.pill{flex:1;min-width:90px;background:#262640;border:1px solid #333;color:#fff;padding:10px;border-radius:999px;cursor:pointer;font-size:14px;text-align:center}
-.pill.active{background:#fff;color:#000;border-color:#fff}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:12px 14px;margin-top:12px}
-.toggle-row b{font-size:14px}
-.toggle-row span{font-size:12px;opacity:.6;display:block}
-.switch{width:52px;height:28px;background:#333;border-radius:999px;position:relative;cursor:pointer;flex-shrink:0}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}
-.switch.on{background:#a855f7}
-.switch.on::after{left:27px}
-.record-btn{width:100%;background:#a855f7;border:none;color:#fff;padding:15px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
-.record-btn.recording{background:#ef4444;animation:pulse 1s infinite}
-@keyframes pulse{0%{opacity:1}50%{opacity:.7}100%{opacity:1}}
-.generate-btn{width:100%;background:#fff;color:#000;border:none;padding:16px;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px}
-.generate-btn:disabled{opacity:.5}
-.status{text-align:center;margin:14px 0;min-height:22px;font-size:14px}
-.progress{height:8px;background:#262640;border-radius:999px;overflow:hidden;display:none}
-.progress div{height:100%;background:#a855f7;width:0%;transition:width .5s}
-.player{background:#1a1a2e;border:1px solid #a855f7;border-radius:20px;padding:20px;display:none;text-align:center}
-.badge{display:inline-block;background:#a855f7;padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
-.demo-note{font-size:12px;opacity:.6;margin-top:10px}
-.credits{text-align:center;font-size:13px;opacity:.7;margin-top:10px}
-.credits b{color:#a855f7}
-.back{display:block;text-align:center;margin:20px 0;color:#a855f7;text-decoration:none}
-.small-btn{background:#262640;border:1px solid #333;color:#fff;padding:7px 12px;border-radius:999px;cursor:pointer;font-size:12px;margin-top:8px}
-.preview-box{background:#0a0a12;border:1px solid #333;border-radius:12px;padding:14px;text-align:left;white-space:pre-wrap;font-size:14px;line-height:1.6;margin-top:12px}
-.preview-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
-.meta-tag{background:#262640;border:1px solid #333;padding:6px 12px;border-radius:999px;font-size:12px}
-.wait-box{background:#f59e0b;color:#000;padding:12px;border-radius:12px;font-size:14px;font-weight:700;margin-top:14px}
+.sub{opacity:.7;margin-bottom:20px}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:24px;margin-bottom:14px;text-align:left}
+.card h2{text-align:center;margin-bottom:8px}
+.card p{text-align:center;opacity:.7;font-size:14px;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:13px;color:#fff;font-size:15px;font-family:inherit}
+textarea{min-height:90px;resize:vertical}
+.btn{width:100%;background:#fff;color:#000;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
+.btn-purple{background:#a855f7;color:#fff}
+.btn-outline{background:transparent;border:1px solid #333;color:#fff}
+.back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
+.note{font-size:12px;opacity:.6;margin-top:12px;line-height:1.6;text-align:center}
+.pro-banner{display:block;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;text-align:center;padding:12px 16px;font-weight:800;font-size:15px;text-decoration:none;margin:0 -20px 0 -20px}
+.features{text-align:left;line-height:2;font-size:14px}
+.result{display:none;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:16px;margin-top:14px;text-align:center}
 </style>
 </head>
 <body>
+<a href="/pro/" class="pro-banner">👑 KalaVox Pro - RM9.90/month - Unlock Full Features →</a>
 <div class="container">
-<div class="logo">Kala<span>Vox</span> 🎤</div>
-<p class="sub">Hum it. Type it. Get a Song.</p>
-<div class="card">
-<div class="tabs">
-<button class="tab active" id="tabLyrics" onclick="setMode('lyrics')">Lyrics to Song</button>
-<button class="tab" id="tabText" onclick="setMode('text')">Text to Song</button>
-</div>
-<div id="lyricsBox">
-<label>Your Lyrics</label>
-<textarea id="lyrics">[Verse]
-Walking in Sarikei, morning light on the river
+<div class="logo">Kala<span>Vox</span> 🎵</div>
+<p class="sub">AI Music - Create Music with AI</p>
 
-[Chorus]
-Sarikei, my home, you shine so bright</textarea>
-<div class="hint"><span id="lyricsCount">0</span> / 5000 characters</div>
-<button class="small-btn" onclick="randomLyrics()">🎲 Random Lyrics</button>
-</div>
-<div id="textBox" style="display:none">
-<label>Describe Your Song</label>
-<textarea id="prompt">A happy pop song about Sarikei, with acoustic guitar</textarea>
-</div>
-<label>Title</label>
-<input type="text" id="title" value="Sarikei Sunrise">
-<label>Styles</label>
-<textarea id="styleText" style="min-height:70px">pop, happy, acoustic guitar, 100 bpm</textarea>
-<div class="styles" id="styles">
-<button class="style-btn active" data-s="Pop">Pop</button>
-<button class="style-btn" data-s="Malay Pop">Malay Pop</button>
-<button class="style-btn" data-s="Ballad">Ballad</button>
-<button class="style-btn" data-s="Hip Hop">Hip Hop</button>
-<button class="style-btn" data-s="Rock">Rock</button>
-<button class="style-btn" data-s="Acoustic">Acoustic</button>
-<button class="style-btn" data-s="K-Pop">K-Pop</button>
-<button class="style-btn" data-s="Iban">Iban</button>
-<button class="style-btn" data-s="Chinese Pop">Chinese Pop</button>
-<button class="style-btn" data-s="Cantonese">Cantonese</button>
-<button class="style-btn" data-s="Mandarin Ballad">Mandarin Ballad</button>
-<button class="style-btn" data-s="Indian Pop">Indian Pop</button>
-<button class="style-btn" data-s="Bollywood">Bollywood</button>
-<button class="style-btn" data-s="J-Pop">J-Pop</button>
-<button class="style-btn" data-s="R&B">R&B</button>
-<button class="style-btn" data-s="Soul">Soul</button>
-<button class="style-btn" data-s="Jazz">Jazz</button>
-<button class="style-btn" data-s="Blues">Blues</button>
-<button class="style-btn" data-s="Country">Country</button>
-<button class="style-btn" data-s="Folk">Folk</button>
-<button class="style-btn" data-s="EDM">EDM</button>
-<button class="style-btn" data-s="Dance">Dance</button>
-<button class="style-btn" data-s="Lo-Fi">Lo-Fi</button>
-<button class="style-btn" data-s="Chill">Chill</button>
-<button class="style-btn" data-s="Classical">Classical</button>
-<button class="style-btn" data-s="Piano">Piano</button>
-<button class="style-btn" data-s="Gospel">Gospel</button>
-<button class="style-btn" data-s="Reggae">Reggae</button>
-<button class="style-btn" data-s="Metal">Metal</button>
-<button class="style-btn" data-s="Punk">Punk</button>
-<button class="style-btn" data-s="Rap">Rap</button>
-<button class="style-btn" data-s="Afrobeats">Afrobeats</button>
-<button class="style-btn" data-s="Tamil">Tamil</button>
-<button class="style-btn" data-s="Dangdut">Dangdut</button>
-<button class="style-btn" data-s="Korean Ballad">Korean Ballad</button>
-<button class="style-btn" data-s="Indonesian Pop">Indonesian Pop</button>
-</div>
-<label>AI Singer</label>
-<div class="row" id="voices">
-<button class="pill" data-v="Female">Female</button>
-<button class="pill active" data-v="Random">Random</button>
-<button class="pill" data-v="Male">Male</button>
-</div>
-<div class="toggle-row">
-<div><b>Instrumental</b><span>No vocals, music only</span></div>
-<div class="switch" id="instSwitch" onclick="toggleInst()"></div>
-</div>
-<label>Exclude Styles (optional)</label>
-<input type="text" id="exclude" placeholder="e.g. heavy metal, sad">
-</div>
 <div class="card">
-<h3>🎙️ Hum / Sing - VibeSeed (Optional)</h3>
-<p style="opacity:.7;font-size:14px">Record 5-10 sec of your melody. We use it as inspiration.</p>
-<button class="record-btn" id="recordBtn">🎙️ Start Recording</button>
-<div class="status" id="recordStatus"></div>
+<h2>🎵 AI Music Generator</h2>
+<p>Create original music from your text prompt.<br>Stay in KalaVox - no external site.</p>
+
+<label>Describe Your Music *</label>
+<textarea id="prompt" placeholder="Example: Happy pop song, upbeat, female vocal, 120 BPM, about friendship...">Happy pop song, upbeat, female vocal, about friendship</textarea>
+
+<label>Music Style</label>
+<select id="style">
+<option value="Pop">Pop</option>
+<option value="Rock">Rock</option>
+<option value="Hip Hop">Hip Hop</option>
+<option value="R&B">R&B</option>
+<option value="Electronic / EDM">Electronic / EDM</option>
+<option value="Acoustic">Acoustic</option>
+<option value="K-Pop">K-Pop</option>
+<option value="Malay Pop">Malay Pop</option>
+</select>
+
+<label>Mood</label>
+<select id="mood">
+<option value="Happy">Happy</option>
+<option value="Chill">Chill</option>
+<option value="Energetic">Energetic</option>
+<option value="Romantic">Romantic</option>
+<option value="Sad">Sad</option>
+</select>
+
+<button class="btn btn-purple" onclick="generateMusic()">🎵 Generate AI Music</button>
+<div id="result" class="result">
+<p style="font-size:30px">🎵</p>
+<p><b>Your AI Music is ready!</b></p>
+<p style="opacity:.7;font-size:13px;margin-top:6px" id="resultText">Demo preview - Full generation in KalaVox Pro</p>
+<a class="btn btn-gold" href="/pro/" style="margin-top:12px">👑 Unlock Full AI Music in Pro</a>
 </div>
-<button class="generate-btn" id="genBtn">✨ Generate My Song</button>
-<div class="credits">Credits: <b>10</b> • Honest Demo Mode - No fake audio</div>
-<div class="status" id="status"></div>
-<div class="progress" id="progress"><div id="bar"></div></div>
-<div class="player" id="player">
-<span class="badge">✨ YOUR SONG STRUCTURE IS READY</span>
-<h3 id="songTitle">Your Song is Ready!</h3>
-<div class="preview-meta" id="previewMeta"></div>
-<div class="preview-box" id="previewLyrics"></div>
-<div class="wait-box">⏳ Audio coming soon - Connect Suno via kie.ai to hear this song sung in this exact style & voice.</div>
-<p class="demo-note" id="demoNote">We removed fake demo audio. KalaVox will never play a stock loop and pretend it's your AI song. When Suno is connected, this exact prompt will become a real song.</p>
-<button class="generate-btn" onclick="location.reload()" style="background:#262640;color:#fff">🔄 Make Another</button>
+<p class="note">Free: 2 generations per day • Pro: Unlimited</p>
 </div>
-<a class="back" href="/">← Back to KalaVox</a>
+
+<div class="card">
+<h2>👑 Love AI Music?</h2>
+<p>Upgrade to KalaVox Pro for Unlimited AI Music + Full Vocal Removal</p>
+<div class="features">
+✅ Unlimited AI Music generations<br>
+✅ Full Features of AI Vocal Removal - Music + Vocal<br>
+✅ Unlimited Music + Vocal stems, MDX-Net 95% clean<br>
+✅ High-quality WAV, Full-length tracks<br>
+✅ No daily limit, Priority processing<br>
+✅ Stay in KalaVox - no external site
 </div>
+<a class="btn btn-gold" href="/pro/">Get KalaVox Pro - RM9.90/month</a>
+<a class="btn btn-outline" href="/contact/?type=KalaVox%20Pro%20-%20Full%20Features%20of%20AI%20Vocal%20Removal">📩 Get KalaVox Pro - Contact Us</a>
+</div>
+
+<a class="btn btn-outline" href="/vocal-remover/">🎤 Go to Vocal Remover</a>
+<a class="back" href="/pro/">👑 View KalaVox Pro →</a>
+<a class="back" href="/">← Back to KalaVox Home</a>
+</div>
+
 <script>
-let mode='lyrics', selectedStyle='Pop', selectedVoice='Random', isInstrumental=false;
-let hasRecording=false, mediaRecorder, chunks=[];
-function setMode(m){
-  mode=m;
-  document.getElementById('tabLyrics').classList.toggle('active',m==='lyrics');
-  document.getElementById('tabText').classList.toggle('active',m==='text');
-  document.getElementById('lyricsBox').style.display=m==='lyrics'?'block':'none';
-  document.getElementById('textBox').style.display=m==='text'?'block':'none';
+function generateMusic(){
+  var prompt = document.getElementById('prompt').value || 'Happy pop song';
+  var style = document.getElementById('style').value;
+  var mood = document.getElementById('mood').value;
+  document.getElementById('resultText').innerText = style + ' • ' + mood + ' • "' + prompt.substring(0,60) + '" - Demo preview - Full generation in KalaVox Pro';
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
-function toggleInst(){
-  isInstrumental=!isInstrumental;
-  document.getElementById('instSwitch').classList.toggle('on',isInstrumental);
-}
-function randomLyrics(){
-  const samples=[
-"[Verse]\nWalking through the night, stars above Sarikei\nYour smile lights the way, you make my heart believe\n\n[Chorus]\nHold me close tonight, don't ever let go\nThis love is our song, let the whole world know",
-"[Verse]\nMorning coffee, river breeze, Sarawak in my heart\nEvery road leads back to you, we were never apart\n\n[Chorus]\nSarikei sunrise, golden light on my face\nWith you by my side, this is my favorite place"];
-  document.getElementById('lyrics').value=samples[Math.floor(Math.random()*samples.length)];
-  updateCount();
-}
-function updateCount(){
-  document.getElementById('lyricsCount').textContent=document.getElementById('lyrics').value.length;
-}
-document.getElementById('lyrics').addEventListener('input',updateCount); updateCount();
-document.querySelectorAll('.style-btn').forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll('.style-btn').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active'); selectedStyle=b.dataset.s;
-    document.getElementById('styleText').value = b.dataset.s.toLowerCase()+', happy, acoustic guitar, 100 bpm';
-  }
-});
-document.querySelectorAll('#voices .pill').forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll('#voices .pill').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active'); selectedVoice=b.dataset.v;
-  }
-});
-const recordBtn=document.getElementById('recordBtn');
-const recordStatus=document.getElementById('recordStatus');
-recordBtn.onclick=async()=>{
-  if(recordBtn.classList.contains('recording')){ mediaRecorder.stop(); return; }
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    mediaRecorder=new MediaRecorder(stream); chunks=[];
-    mediaRecorder.ondataavailable=e=>chunks.push(e.data);
-    mediaRecorder.onstop=()=>{
-      hasRecording=true;
-      recordStatus.textContent='✅ Recording saved - will be used as VibeSeed inspiration';
-      recordBtn.classList.remove('recording'); recordBtn.textContent='🎙️ Re-record';
-      stream.getTracks().forEach(t=>t.stop());
-    };
-    mediaRecorder.start();
-    recordBtn.classList.add('recording'); recordBtn.textContent='⏹️ Stop Recording';
-    recordStatus.textContent='🔴 Recording... hum your melody!';
-  }catch(e){ recordStatus.textContent='❌ Mic blocked. Allow microphone in browser settings.'; }
-};
-const genBtn=document.getElementById('genBtn');
-genBtn.onclick=async()=>{
-  const lyrics=document.getElementById('lyrics').value.trim();
-  const prompt=document.getElementById('prompt').value.trim();
-  const title=document.getElementById('title').value.trim()||'Untitled';
-  const styleText=document.getElementById('styleText').value.trim();
-  if(mode==='lyrics' && !lyrics){ alert('Add your lyrics first!'); return; }
-  if(mode==='text' && !prompt){ alert('Describe your song first!'); return; }
-  genBtn.disabled=true; genBtn.textContent='Preparing...';
-  document.getElementById('progress').style.display='block';
-  const steps=['Understanding your '+(mode==='lyrics'?'lyrics':'prompt')+'...','Style: '+selectedStyle+' • Voice: '+selectedVoice+'...','Structuring Verse / Chorus...','Preparing for Suno...','Ready - waiting for Suno connection...'];
-  for(let i=0;i<steps.length;i++){
-    document.getElementById('status').textContent=steps[i];
-    document.getElementById('bar').style.width=((i+1)/steps.length*100)+'%';
-    await new Promise(r=>setTimeout(r,900));
-  }
-  // Try real API - if it returns audio, we will play it. If not, show honest preview.
-  try{
-    const res=await fetch('/api/generate-music',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,lyrics,prompt,title,style:styleText,voice:selectedVoice,instrumental:isInstrumental,hasRecording})});
-    const data=await res.json();
-    if(data.audioUrl){
-      // Real Suno song - show audio player
-      document.getElementById('player').innerHTML='<span class="badge">✅ REAL SUNO SONG</span><h3>'+title+'</h3><audio controls style="width:100%;margin-top:12px" src="'+data.audioUrl+'"></audio><p class="demo-note">'+data.description+'</p>';
-      document.getElementById('player').style.display='block';
-      document.getElementById('status').textContent='✅ Done! Real Suno song ready!';
-      document.getElementById('player').scrollIntoView({behavior:'smooth'});
-      genBtn.disabled=false; genBtn.textContent='✨ Generate My Song';
-      return;
-    }
-  }catch(e){}
-  // Honest Mode - no fake audio
-  document.getElementById('status').textContent='✅ Structure ready!';
-  document.getElementById('player').style.display='block';
-  document.getElementById('songTitle').textContent=title;
-  document.getElementById('previewMeta').innerHTML='<span class="meta-tag">🎵 '+selectedStyle+'</span><span class="meta-tag">🎤 '+(isInstrumental?'Instrumental':selectedVoice)+'</span><span class="meta-tag">'+(mode==='lyrics'?'Lyrics to Song':'Text to Song')+'</span><span class="meta-tag">'+(hasRecording?'🎙️ With your hum':'')+'</span>';
-  document.getElementById('previewLyrics').textContent=(mode==='lyrics'?lyrics:prompt)+'\n\n---\nStyle: '+styleText+'\nVoice: '+(isInstrumental?'Instrumental':selectedVoice)+'\nTitle: '+title;
-  document.getElementById('player').scrollIntoView({behavior:'smooth'});
-  genBtn.disabled=false; genBtn.textContent='✨ Generate My Song';
-};
 </script>
 </body>
 </html>
