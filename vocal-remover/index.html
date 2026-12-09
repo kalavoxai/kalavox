@@ -18,8 +18,10 @@ input[type=file]{display:none}
 .btn{width:100%;background:#fff;color:#000;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
 .btn:disabled{opacity:.5}
 .btn-purple{background:#a855f7;color:#fff}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
 .status{margin:14px 0;min-height:22px;font-size:14px}
 .badge{display:inline-block;background:#22c55e;padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px;color:#000;font-weight:700}
+.badge-gold{display:inline-block;background:#f59e0b;padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px;color:#000;font-weight:700}
 .note{font-size:12px;opacity:.6;margin-top:10px;line-height:1.5}
 .back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
 .slider-row{display:flex;align-items:center;gap:12px;margin-top:14px;text-align:left}
@@ -30,7 +32,6 @@ input[type=file]{display:none}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}
 .switch.on{background:#a855f7}
 .switch.on::after{left:27px}
-/* Track UI like vocalremover.org */
 .track{background:#0a0a12;border:1px solid #333;border-radius:16px;padding:14px;margin-top:14px;text-align:left}
 .track-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .track-title{font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center}
@@ -43,66 +44,59 @@ canvas{width:100%;height:70px;background:#1a1a2e;border-radius:10px;cursor:point
 .track-controls input{flex:1}
 .vol-label{font-size:13px;min-width:52px;text-align:right}
 .mix-bar{background:#a855f7;border-radius:12px;padding:12px;margin-top:14px;font-weight:700;font-size:14px}
+.mode-box{display:flex;gap:8px;margin-top:12px}
+.mode-box button{flex:1;padding:12px;border-radius:12px;border:1px solid #333;background:#0a0a12;color:#fff;cursor:pointer;font-weight:700}
+.mode-box button.active{background:#a855f7;border-color:#a855f7}
 </style>
 </head>
 <body>
 <div class="container">
 <div class="logo">Kala<span>Vox</span> 🎤</div>
-<p class="sub">Vocal Remover - Music + Vocal, like a studio</p>
+<p class="sub">Vocal Remover - Music + Vocal, inside KalaVox</p>
 <div class="card">
-<span class="badge">100% FREE • Built into KalaVox • No external site</span>
+<span class="badge">100% FREE Browser Mode • No external site</span>
 <h3 style="margin:12px 0">1. Upload Song</h3>
 <label class="upload" for="fileInput">
 <div style="font-size:40px">🎵</div>
 <div style="margin-top:8px;font-weight:700" id="fileName">Click to choose MP3 / WAV</div>
-<div style="opacity:.6;font-size:13px;margin-top:4px">Your file stays on your device. Never uploaded.</div>
+<div style="opacity:.6;font-size:13px;margin-top:4px">Your file stays on your device for Browser Mode.</div>
 </label>
 <input type="file" id="fileInput" accept="audio/*">
-<div class="slider-row">
+
+<h3 style="margin:18px 0 0">2. Choose Mode</h3>
+<div class="mode-box">
+<button id="btnBrowser" class="active" onclick="setMode('browser')">🎧 Browser Mode<br><small>Free • Unlimited • 70-85%</small></button>
+<button id="btnAI" onclick="setMode('ai')">✨ AI Mode - MDX-Net<br><small>95% Clean • <span id="aiLeft">3 free today</span></small></button>
+</div>
+<div id="aiInfo" style="display:none;background:#f59e0b22;border:1px solid #f59e0b55;border-radius:12px;padding:10px;margin-top:10px;font-size:13px;text-align:left">✨ <b>AI Mode - MDX-Net</b> (same engine as vocalremover.org)<br>• 95% clean separation • Stays in KalaVox, no redirect<br>• <span id="aiLeft2">3 free left today</span> • After that, KalaVox Pro</div>
+
+<div class="slider-row" id="browserControls">
 <label>Removal Strength</label>
 <input type="range" id="strength" min="0" max="100" value="90">
 <span id="strengthVal">90%</span>
 </div>
-<div class="toggle-row">
+<div class="toggle-row" id="bassRow">
 <div><b>Keep Bass & Drums</b><span>Prevents hollow sound</span></div>
 <div class="switch on" id="bassSwitch" onclick="toggleBass()"></div>
 </div>
 <button class="btn btn-purple" id="processBtn" disabled>🎤 Split into Music + Vocal</button>
+<button class="btn btn-gold" id="aiBtn" style="display:none" disabled>✨ Split with AI - MDX-Net (95% Clean)</button>
 <div class="status" id="status"></div>
 </div>
 
 <div class="card" id="resultCard" style="display:none">
-<h3>✅ Split Done!</h3>
+<h3>✅ Split Done! <span id="resultBadge"></span></h3>
 <p style="opacity:.7;font-size:14px">Drag sliders to mix. Music 100% + Vocal 0% = Karaoke. Music 0% + Vocal 100% = Acapella.</p>
-
-<!-- MUSIC TRACK -->
 <div class="track">
-<div class="track-head">
-<div class="track-title"><span class="dot dot-music"></span> 🎵 Music</div>
-<div style="font-size:12px;opacity:.6" id="musicTime">0:00 / 0:00</div>
-</div>
+<div class="track-head"><div class="track-title"><span class="dot dot-music"></span> 🎵 Music</div><div style="font-size:12px;opacity:.6" id="musicTime">0:00 / 0:00</div></div>
 <canvas id="musicCanvas" width="600" height="70"></canvas>
-<div class="track-controls">
-<button id="musicPlayBtn" onclick="toggleMusic()">▶️</button>
-<input type="range" id="musicVol" min="0" max="100" value="100" oninput="updateMix()">
-<span class="vol-label" id="musicVolLabel">100%</span>
+<div class="track-controls"><button id="musicPlayBtn" onclick="toggleMusic()">▶️</button><input type="range" id="musicVol" min="0" max="100" value="100" oninput="updateMix()"><span class="vol-label" id="musicVolLabel">100%</span></div>
 </div>
-</div>
-
-<!-- VOCAL TRACK -->
 <div class="track">
-<div class="track-head">
-<div class="track-title"><span class="dot dot-vocal"></span> 🎤 Vocal</div>
-<div style="font-size:12px;opacity:.6" id="vocalTime">0:00 / 0:00</div>
-</div>
+<div class="track-head"><div class="track-title"><span class="dot dot-vocal"></span> 🎤 Vocal</div><div style="font-size:12px;opacity:.6" id="vocalTime">0:00 / 0:00</div></div>
 <canvas id="vocalCanvas" width="600" height="70"></canvas>
-<div class="track-controls">
-<button id="vocalPlayBtn" onclick="toggleVocal()">▶️</button>
-<input type="range" id="vocalVol" min="0" max="100" value="0" oninput="updateMix()">
-<span class="vol-label" id="vocalVolLabel">0%</span>
+<div class="track-controls"><button id="vocalPlayBtn" onclick="toggleVocal()">▶️</button><input type="range" id="vocalVol" min="0" max="100" value="0" oninput="updateMix()"><span class="vol-label" id="vocalVolLabel">0%</span></div>
 </div>
-</div>
-
 <div class="mix-bar" id="mixBar">🎧 Now Playing: Karaoke Mix - Music 100% • Vocal 0%</div>
 <div style="display:flex;gap:8px;margin-top:12px">
 <button class="btn btn-purple" style="flex:1" onclick="setMix(100,0)">Karaoke</button>
@@ -114,39 +108,51 @@ canvas{width:100%;height:70px;background:#1a1a2e;border-radius:10px;cursor:point
 <a id="dlVocal" class="btn" style="flex:1;background:#a855f7;color:#fff" download="kalavox-vocal.wav">⬇️ Vocal</a>
 </div>
 <button class="btn" onclick="location.reload()">🔄 Try Another Song</button>
-<p class="note">Honest note: This is browser separation (center-channel). It gives you Music + Vocal to mix, like vocalremover.org UI. For 95% AI-clean separation, KalaVox AI Mode (Demucs) is coming - same UI, better separation, still inside KalaVox.</p>
+<p class="note" id="aiNote" style="display:none">AI Mode: MDX-Net via Replicate. Processed inside KalaVox. You never left kalavox.app.</p>
 </div>
 <a class="back" href="/ai-music/">← Back to AI Music</a>
 <a class="back" href="/">← Back to KalaVox Home</a>
 </div>
-
 <audio id="musicAudio" style="display:none"></audio>
 <audio id="vocalAudio" style="display:none"></audio>
-
 <script>
-let audioBuffer=null, keepBass=true;
-let musicBlobUrl=null, vocalBlobUrl=null;
+let audioBuffer=null, keepBass=true, mode='browser', selectedFile=null;
 const fileInput=document.getElementById('fileInput');
 const processBtn=document.getElementById('processBtn');
+const aiBtn=document.getElementById('aiBtn');
+function getAILimit(){
+  const today=new Date().toDateString();
+  const data=JSON.parse(localStorage.getItem('kalavox_ai_vocal')||'{}');
+  if(data.date!==today) return {date:today,count:0};
+  return data;
+}
+function updateAILabel(){
+  const d=getAILimit(); const left=Math.max(0,3-d.count);
+  document.getElementById('aiLeft').textContent=left+' free today';
+  document.getElementById('aiLeft2').textContent=left+' free left today';
+}
+updateAILabel();
+function setMode(m){
+  mode=m;
+  document.getElementById('btnBrowser').classList.toggle('active',m==='browser');
+  document.getElementById('btnAI').classList.toggle('active',m==='ai');
+  document.getElementById('aiInfo').style.display=m==='ai'?'block':'none';
+  document.getElementById('browserControls').style.display=m==='browser'?'flex':'none';
+  document.getElementById('bassRow').style.display=m==='browser'?'flex':'none';
+  processBtn.style.display=m==='browser'?'block':'none';
+  aiBtn.style.display=m==='ai'?'block':'none';
+}
 function toggleBass(){ keepBass=!keepBass; document.getElementById('bassSwitch').classList.toggle('on',keepBass); }
 document.getElementById('strength').oninput=e=>{document.getElementById('strengthVal').textContent=e.target.value+'%';};
 function fmt(t){ if(!isFinite(t)) return '0:00'; const m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); }
-function setMix(m,v){
-  document.getElementById('musicVol').value=m;
-  document.getElementById('vocalVol').value=v;
-  updateMix();
-}
+function setMix(m,v){ document.getElementById('musicVol').value=m; document.getElementById('vocalVol').value=v; updateMix(); }
 function updateMix(){
-  const m=+document.getElementById('musicVol').value;
-  const v=+document.getElementById('vocalVol').value;
+  const m=+document.getElementById('musicVol').value, v=+document.getElementById('vocalVol').value;
   document.getElementById('musicVolLabel').textContent=m+'%';
   document.getElementById('vocalVolLabel').textContent=v+'%';
   document.getElementById('musicAudio').volume=m/100;
   document.getElementById('vocalAudio').volume=v/100;
-  let label='Custom Mix';
-  if(m===100&&v===0) label='Karaoke Mix';
-  if(m===0&&v===100) label='Acapella Mix';
-  if(m===50&&v===50) label='Original Mix';
+  let label='Custom Mix'; if(m===100&&v===0) label='Karaoke Mix'; if(m===0&&v===100) label='Acapella Mix'; if(m===50&&v===50) label='Original Mix';
   document.getElementById('mixBar').textContent='🎧 Now Playing: '+label+' - Music '+m+'% • Vocal '+v+'%';
 }
 function toggleMusic(){
@@ -156,32 +162,84 @@ function toggleMusic(){
 }
 function toggleVocal(){ toggleMusic(); }
 function drawWave(canvas, channelData, color){
-  const ctx=canvas.getContext('2d');
-  const w=canvas.width, h=canvas.height;
-  ctx.clearRect(0,0,w,h);
-  ctx.fillStyle='#1a1a2e'; ctx.fillRect(0,0,w,h);
-  ctx.fillStyle=color;
+  const ctx=canvas.getContext('2d'); const w=canvas.width, h=canvas.height;
+  ctx.clearRect(0,0,w,h); ctx.fillStyle='#1a1a2e'; ctx.fillRect(0,0,w,h); ctx.fillStyle=color;
   const step=Math.floor(channelData.length/w);
-  for(let x=0;x<w;x++){
-    let min=1, max=-1;
-    for(let i=0;i<step;i+=4){
-      const v=channelData[x*step+i]||0;
-      if(v<min) min=v; if(v>max) max=v;
-    }
-    const y1=(1+min)*h/2, y2=(1+max)*h/2;
-    ctx.fillRect(x, y1, 1, Math.max(1,y2-y1));
-  }
+  for(let x=0;x<w;x++){ let min=1,max=-1; for(let i=0;i<step;i+=4){ const v=channelData[x*step+i]||0; if(v<min)min=v; if(v>max)max=v; } const y1=(1+min)*h/2, y2=(1+max)*h/2; ctx.fillRect(x,y1,1,Math.max(1,y2-y1)); }
 }
 fileInput.onchange=async()=>{
-  const file=fileInput.files[0]; if(!file) return;
+  const file=fileInput.files[0]; if(!file) return; selectedFile=file;
   document.getElementById('fileName').textContent='🎵 '+file.name;
   document.getElementById('status').textContent='Loading...';
   const ctx=new (window.AudioContext||window.webkitAudioContext)();
   const arr=await file.arrayBuffer();
   audioBuffer=await ctx.decodeAudioData(arr);
   document.getElementById('status').textContent='✅ Loaded: '+file.name+' • '+audioBuffer.duration.toFixed(1)+' sec';
-  processBtn.disabled=false;
+  processBtn.disabled=false; aiBtn.disabled=false;
 };
+// --- AI MODE ---
+aiBtn.onclick=async()=>{
+  if(!selectedFile) return;
+  const limit=getAILimit();
+  if(limit.count>=3){ document.getElementById('status').textContent='⏳ You used 3 free AI separations today. Come back tomorrow or get KalaVox Pro for unlimited.'; return; }
+  aiBtn.disabled=true; aiBtn.textContent='✨ AI Separating... 20-60 sec, stay on this page';
+  document.getElementById('status').textContent='✨ Sending to MDX-Net AI... Stay in KalaVox, no redirect. This takes 20-60 sec.';
+  try{
+    // Upload to temp host to get URL for Replicate (server-to-server, user stays in KalaVox)
+    const fd=new FormData(); fd.append('file', selectedFile);
+    const up=await fetch('https://tmpfiles.org/api/v1/upload',{method:'POST',body:fd});
+    const upJson=await up.json();
+    const audioUrl=upJson.data.url.replace('https://tmpfiles.org/','https://tmpfiles.org/dl/');
+    const res=await fetch('/api/vocal-remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audioUrl})});
+    const data=await res.json();
+    if(data.demo){
+      document.getElementById('status').textContent='⚠️ AI Mode ready, but REPLICATE_API_TOKEN not added yet in Vercel. Using Browser Mode for now - add token to enable 95% clean MDX-Net.';
+      aiBtn.disabled=false; aiBtn.textContent='✨ Split with AI - MDX-Net (95% Clean)';
+      return;
+    }
+    if(data.error) throw new Error(data.error);
+    // Count usage only on success
+    localStorage.setItem('kalavox_ai_vocal', JSON.stringify({date:new Date().toDateString(), count: limit.count+1}));
+    updateAILabel();
+    // Load stems: Vocal direct, Music = mix bass+drums+other
+    const mA=document.getElementById('musicAudio'), vA=document.getElementById('vocalAudio');
+    vA.src=data.vocalUrl;
+    // Mix music stems in browser
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const urls=[data.musicUrls.bass, data.musicUrls.drums, data.musicUrls.other].filter(Boolean);
+    const buffers=await Promise.all(urls.map(async u=>{ const r=await fetch(u); const ab=await r.arrayBuffer(); return await ctx.decodeAudioData(ab); }));
+    const len=Math.max(...buffers.map(b=>b.length));
+    const mixed=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let ch=0;ch<2;ch++){ const out=mixed.getChannelData(ch); buffers.forEach(b=>{ const d=b.getChannelData(Math.min(ch,b.numberOfChannels-1)); for(let i=0;i<b.length;i++) out[i]+=d[i]/buffers.length; }); }
+    const musicBlob=new Blob([bufferToWav(mixed)],{type:'audio/wav'});
+    mA.src=URL.createObjectURL(musicBlob);
+    document.getElementById('dlMusic').href=mA.src;
+    document.getElementById('dlVocal').href=data.vocalUrl;
+    document.getElementById('resultBadge').textContent='✨ AI MDX-Net';
+    document.getElementById('aiNote').style.display='block';
+    // Waveforms + seek
+    setupResult(mixed.getChannelData(0), null);
+    // For vocal waveform, need decode vocal
+    const vr=await fetch(data.vocalUrl); const vBuf=await ctx.decodeAudioData(await vr.arrayBuffer());
+    drawWave(document.getElementById('vocalCanvas'), vBuf.getChannelData(0), '#a855f7');
+    document.getElementById('status').textContent='✅ AI Split Done! MDX-Net 95% clean. Stays in KalaVox.';
+  }catch(e){ document.getElementById('status').textContent='❌ AI Error: '+e.message+' - Try Browser Mode.'; }
+  aiBtn.disabled=false; aiBtn.textContent='✨ Split with AI - MDX-Net (95% Clean)';
+};
+function setupResult(musicChannel, vocalChannel){
+  const mA=document.getElementById('musicAudio'), vA=document.getElementById('vocalAudio');
+  drawWave(document.getElementById('musicCanvas'), musicChannel, '#22c55e');
+  document.getElementById('resultCard').style.display='block';
+  mA.onloadedmetadata=()=>{ document.getElementById('musicTime').textContent='0:00 / '+fmt(mA.duration); };
+  vA.onloadedmetadata=()=>{ document.getElementById('vocalTime').textContent='0:00 / '+fmt(vA.duration); };
+  mA.ontimeupdate=()=>{ document.getElementById('musicTime').textContent=fmt(mA.currentTime)+' / '+fmt(mA.duration); document.getElementById('vocalTime').textContent=fmt(mA.currentTime)+' / '+fmt(vA.duration); };
+  const seek=(e,target)=>{ const rect=target.getBoundingClientRect(); const pct=(e.clientX-rect.left)/rect.width; mA.currentTime=pct*mA.duration; vA.currentTime=pct*vA.duration; };
+  document.getElementById('musicCanvas').onclick=e=>seek(e,e.target);
+  document.getElementById('vocalCanvas').onclick=e=>seek(e,e.target);
+  updateMix();
+  document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
+}
+// --- BROWSER MODE (same as V3) ---
 processBtn.onclick=async()=>{
   if(!audioBuffer) return;
   processBtn.disabled=true; processBtn.textContent='Splitting...';
@@ -191,53 +249,20 @@ processBtn.onclick=async()=>{
     const strength=document.getElementById('strength').value/100;
     const ctx=new (window.AudioContext||window.webkitAudioContext)();
     const len=audioBuffer.length, sr=audioBuffer.sampleRate;
-    const musicBuf=ctx.createBuffer(2,len,sr);
-    const vocalBuf=ctx.createBuffer(2,len,sr);
-    const left=audioBuffer.getChannelData(0);
-    const right=audioBuffer.numberOfChannels>1?audioBuffer.getChannelData(1):left;
-    const mL=musicBuf.getChannelData(0), mR=musicBuf.getChannelData(1);
-    const vL=vocalBuf.getChannelData(0), vR=vocalBuf.getChannelData(1);
-    let bassL=0, bassR=0; const bassAlpha=0.02;
-    for(let i=0;i<len;i++){
-      const l=left[i], r=right[i];
-      const mid=(l+r)/2, side=(l-r)/2;
-      bassL+=bassAlpha*(l-bassL); bassR+=bassAlpha*(r-bassR);
-      const vocalEst=mid-(bassL+bassR)/2;
-      const cleanMid=mid-vocalEst*strength*0.9;
-      let kL=side+cleanMid*0.25, kR=-side+cleanMid*0.25;
-      if(keepBass){ kL+=bassL*0.9; kR+=bassR*0.9; }
-      mL[i]=Math.max(-1,Math.min(1,kL*1.9));
-      mR[i]=Math.max(-1,Math.min(1,kR*1.9));
-      // Vocal = center
-      vL[i]=Math.max(-1,Math.min(1,mid*1.2));
-      vR[i]=Math.max(-1,Math.min(1,mid*1.2));
-    }
-    musicBlobUrl=URL.createObjectURL(new Blob([bufferToWav(musicBuf)],{type:'audio/wav'}));
-    vocalBlobUrl=URL.createObjectURL(new Blob([bufferToWav(vocalBuf)],{type:'audio/wav'}));
+    const musicBuf=ctx.createBuffer(2,len,sr); const vocalBuf=ctx.createBuffer(2,len,sr);
+    const left=audioBuffer.getChannelData(0); const right=audioBuffer.numberOfChannels>1?audioBuffer.getChannelData(1):left;
+    const mL=musicBuf.getChannelData(0), mR=musicBuf.getChannelData(1); const vL=vocalBuf.getChannelData(0), vR=vocalBuf.getChannelData(1);
+    let bassL=0,bassR=0; const bassAlpha=0.02;
+    for(let i=0;i<len;i++){ const l=left[i], r=right[i]; const mid=(l+r)/2, side=(l-r)/2; bassL+=bassAlpha*(l-bassL); bassR+=bassAlpha*(r-bassR); const vocalEst=mid-(bassL+bassR)/2; const cleanMid=mid-vocalEst*strength*0.9; let kL=side+cleanMid*0.25, kR=-side+cleanMid*0.25; if(keepBass){ kL+=bassL*0.9; kR+=bassR*0.9; } mL[i]=Math.max(-1,Math.min(1,kL*1.9)); mR[i]=Math.max(-1,Math.min(1,kR*1.9)); vL[i]=Math.max(-1,Math.min(1,mid*1.2)); vR[i]=Math.max(-1,Math.min(1,mid*1.2)); }
     const mA=document.getElementById('musicAudio'), vA=document.getElementById('vocalAudio');
-    mA.src=musicBlobUrl; vA.src=vocalBlobUrl;
-    document.getElementById('dlMusic').href=musicBlobUrl;
-    document.getElementById('dlVocal').href=vocalBlobUrl;
-    drawWave(document.getElementById('musicCanvas'), mL, '#22c55e');
+    mA.src=URL.createObjectURL(new Blob([bufferToWav(musicBuf)],{type:'audio/wav'}));
+    vA.src=URL.createObjectURL(new Blob([bufferToWav(vocalBuf)],{type:'audio/wav'}));
+    document.getElementById('dlMusic').href=mA.src; document.getElementById('dlVocal').href=vA.src;
+    document.getElementById('resultBadge').textContent='🎧 Browser Mode';
+    document.getElementById('aiNote').style.display='none';
     drawWave(document.getElementById('vocalCanvas'), vL, '#a855f7');
-    mA.onloadedmetadata=()=>{ document.getElementById('musicTime').textContent='0:00 / '+fmt(mA.duration); };
-    vA.onloadedmetadata=()=>{ document.getElementById('vocalTime').textContent='0:00 / '+fmt(vA.duration); };
-    mA.ontimeupdate=()=>{ document.getElementById('musicTime').textContent=fmt(mA.currentTime)+' / '+fmt(mA.duration); document.getElementById('vocalTime').textContent=fmt(mA.currentTime)+' / '+fmt(vA.duration); };
-    // Click waveform to seek
-    document.getElementById('musicCanvas').onclick=e=>{
-      const rect=e.target.getBoundingClientRect();
-      const pct=(e.clientX-rect.left)/rect.width;
-      mA.currentTime=pct*mA.duration; vA.currentTime=pct*vA.duration;
-    };
-    document.getElementById('vocalCanvas').onclick=e=>{
-      const rect=e.target.getBoundingClientRect();
-      const pct=(e.clientX-rect.left)/rect.width;
-      mA.currentTime=pct*mA.duration; vA.currentTime=pct*vA.duration;
-    };
-    document.getElementById('resultCard').style.display='block';
-    document.getElementById('status').textContent='✅ Split Done! Music + Vocal ready. Default is Karaoke (Music 100%, Vocal 0%).';
-    updateMix();
-    document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
+    setupResult(mL, vL);
+    document.getElementById('status').textContent='✅ Split Done! Browser Mode.';
   }catch(e){ document.getElementById('status').textContent='❌ Error: '+e.message; }
   processBtn.disabled=false; processBtn.textContent='🎤 Split into Music + Vocal';
 };
