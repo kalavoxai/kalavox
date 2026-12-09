@@ -22,7 +22,7 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 .box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
 label{font-size:13px;font-weight:700;opacity:.8;display:block;margin:14px 0 6px}
 input,select,textarea{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:14px;border-radius:12px;font-size:15px;outline:none}
-textarea{height:120px;resize:vertical;line-height:1.6}
+textarea{height:140px;resize:vertical;line-height:1.6}
 .btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
@@ -53,13 +53,7 @@ textarea{height:120px;resize:vertical;line-height:1.6}
 <option>Copyright / Takedown</option>
 </select>
 <label>Message *</label>
-<textarea name="message" id="msg" required>Hi KalaVox team,
-
-I want KalaVox Pro - Full Features (RM9.90/month).
-
-Please send me payment details.
-
-Thank you!</textarea>
+<textarea name="message" id="msg" required>Hi KalaVox team, I want KalaVox Pro - Full Features (RM9.90/month). Please send me payment details. Thank you!</textarea>
 <button class="btn btn-gold" type="submit">📩 Send Enquiry →</button>
 </form>
 <p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px;line-height:1.6">By sending, you agree to be contacted via email about your enquiry.<br>Only KalaVox team will contact you. No other programs sold in KalaVox.</p>
@@ -69,7 +63,7 @@ Thank you!</textarea>
 <script>
 function fillMsg(){
 var v=document.getElementById('enquiry').value;
-document.getElementById('msg').value='Hi KalaVox team,\n\nI want: '+v+'.\n\nPlease send me payment details.\n\nThank you!';
+document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. Please send me payment details. Thank you!';
 }
 </script>
 </body>
