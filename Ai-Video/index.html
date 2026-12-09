@@ -3,51 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KalaVox - AI Music, Vocal Remover, Song Cover & AI Video</title>
+<title>AI Video - KalaVox</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#0a0a12;color:#fff;min-height:100vh;padding:20px}
+body{background:#0a0a12;color:#fff;min-height:100vh;padding:0 20px 20px}
 .container{max-width:520px;margin:0 auto;text-align:center}
-.logo{font-size:36px;font-weight:900;margin:18px 0 4px}
+.logo{font-size:28px;font-weight:900;margin:18px 0 4px}
 .logo span{color:#a855f7}
 .sub{opacity:.7;margin-bottom:20px}
-.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:24px;margin-bottom:14px}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:24px;margin-bottom:14px;text-align:left}
+.card h2{text-align:center;margin-bottom:8px}
+.card p{text-align:center;opacity:.7;font-size:14px;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:13px;color:#fff;font-size:15px;font-family:inherit}
+textarea{min-height:80px;resize:vertical}
 .btn{width:100%;background:#fff;color:#000;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
 .btn-purple{background:#a855f7;color:#fff}
 .btn-outline{background:transparent;border:1px solid #333;color:#fff}
-.note{font-size:12px;opacity:.6;margin-top:12px;line-height:1.6}
+.back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
+.note{font-size:12px;opacity:.6;margin-top:12px;line-height:1.6;text-align:center}
+.pro-banner{display:block;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;text-align:center;padding:12px 16px;font-weight:800;font-size:15px;text-decoration:none;margin:0 -20px 0 -20px}
+.features{text-align:left;line-height:2;font-size:14px}
+.result{display:none;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:16px;margin-top:14px;text-align:center}
 </style>
 </head>
 <body>
+<a href="/pro/" class="pro-banner">👑 KalaVox Pro - RM9.90/month - Unlock Full Features →</a>
 <div class="container">
-<div class="logo">Kala<span>Vox</span> 🎤</div>
-<p class="sub">AI Music • Vocal Remover • Song Cover • AI Video<br>All in one place - Stay in KalaVox</p>
+<div class="logo">Kala<span>Vox</span> 🎬</div>
+<p class="sub">AI Video - Create Music Video with AI</p>
 <div class="card">
-<a class="btn btn-gold" href="/pro/">👑 KalaVox Pro - RM9.90/month - Get Full Features</a>
-<p class="note">Full Features of AI Vocal Removal - Music + Vocal • Unlimited • MDX-Net 95% clean</p>
+<h2>🎬 AI Video Generator</h2>
+<p>Turn your song into a music video.<br>Stay in KalaVox - no external site.</p>
+<label>Describe Your Video *</label>
+<textarea id="prompt" placeholder="Example: Cinematic music video, singer on beach at sunset, neon lights...">Cinematic music video, singer on beach at sunset, neon lights</textarea>
+<label>Video Style</label>
+<select id="style"><option>Music Video</option><option>Lyric Video</option><option>Animated</option><option>Cinematic</option><option>Performance</option></select>
+<button class="btn btn-purple" onclick="gen()">🎬 Generate AI Video</button>
+<div id="result" class="result"><p style="font-size:30px">🎬</p><p><b>Your AI Video is ready!</b></p><p style="opacity:.7;font-size:13px;margin-top:6px" id="rt">Demo preview - Full generation in KalaVox Pro</p><a class="btn btn-gold" href="/pro/" style="margin-top:12px">👑 Unlock Full AI Video in Pro</a></div>
+<p class="note">Free: 2 videos per day • Pro: Unlimited</p>
 </div>
-<div class="card">
-<h2 style="margin-bottom:12px">Choose Your Tool</h2>
-<a class="btn btn-purple" href="/ai-music/">🎵 AI Music - Create Music with AI</a>
-<a class="btn btn-purple" href="/vocal-remover/">🎤 Vocal Remover - Remove Vocal / Music</a>
-<a class="btn btn-purple" href="/song-cover/">🎙️ Song Cover - Create Your Cover</a>
-<a class="btn btn-purple" href="/ai-video/">🎬 AI Video - Create Music Video with AI</a>
-<a class="btn btn-outline" href="/pro/">👑 KalaVox Pro - View Pro</a>
-<a class="btn btn-outline" href="/contact/">📩 Contact Us - Enquiry Form</a>
+<div class="card"><h2>👑 Love AI Video?</h2><p>Upgrade to KalaVox Pro for Unlimited AI Video + Full Vocal Removal</p><div class="features">✅ Unlimited AI Video generations<br>✅ Full Features of AI Vocal Removal - Music + Vocal<br>✅ Unlimited Music + Vocal stems, MDX-Net 95% clean<br>✅ High-quality WAV, Full-length tracks<br>✅ No daily limit, Priority processing<br>✅ Stay in KalaVox - no external site</div><a class="btn btn-gold" href="/pro/">Get KalaVox Pro - RM9.90/month</a><a class="btn btn-outline" href="/contact/?type=KalaVox%20Pro%20-%20Full%20Features%20of%20AI%20Vocal%20Removal">📩 Get KalaVox Pro - Contact Us</a></div>
+<a class="btn btn-outline" href="/ai-music/">🎵 Go to AI Music</a>
+<a class="btn btn-outline" href="/vocal-remover/">🎤 Go to Vocal Remover</a>
+<a class="back" href="/pro/">👑 View KalaVox Pro →</a>
+<a class="back" href="/">← Back to KalaVox Home</a>
 </div>
-<div class="card">
-<h3>Why KalaVox?</h3>
-<p style="text-align:left;line-height:2;font-size:14px;margin-top:10px">
-✅ AI Music - Create original songs<br>
-✅ Vocal Remover - Music + Vocal stems<br>
-✅ Song Cover - Your voice, any song<br>
-✅ AI Video - Music video from your song<br>
-✅ Stay in KalaVox - no external site<br>
-✅ Pro: Unlimited, WAV, Priority
-</p>
-</div>
-<p class="note">Contact via Contact Us - Enquiry Form only.<br>No WhatsApp, no direct email.<br>No other programs sold in KalaVox - only KalaVox Pro.</p>
-</div>
+<script>function gen(){var p=document.getElementById('prompt').value;document.getElementById('rt').innerText='"'+p.substring(0,60)+'" • Demo preview - Full generation in KalaVox Pro';document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});}</script>
 </body>
 </html>
