@@ -3,95 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Song Cover - KalaVox</title>
+<title>Song Cover - Turn Any Song Into YOUR Cover | KalaVox</title>
+<link rel="icon" href="/logo.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#0a0a12;color:#fff;min-height:100vh;padding:0 20px 20px}
-.container{max-width:520px;margin:0 auto;text-align:center}
-.logo{font-size:28px;font-weight:900;margin:18px 0 4px}
-.logo span{color:#a855f7}
-.sub{opacity:.7;margin-bottom:20px}
-.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:20px;padding:24px;margin-bottom:14px;text-align:left}
-.card h2{text-align:center;margin-bottom:8px}
-.card p{text-align:center;opacity:.7;font-size:14px;margin-bottom:16px}
-label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
-input,select,textarea{width:100%;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:13px;color:#fff;font-size:15px;font-family:inherit}
-textarea{min-height:80px;resize:vertical}
-.btn{width:100%;background:#fff;color:#000;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;display:block;text-decoration:none;text-align:center}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh}
+.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
+.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:10px}
+.logo-text span{color:#a855f7}
+.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
+.wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
+.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
+.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px}
+h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{opacity:.75;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto}
+.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
+label{font-size:13px;font-weight:700;opacity:.8;display:block;margin:14px 0 6px}
+input,select{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:14px;border-radius:12px;font-size:15px;outline:none}
+.drop{border:2px dashed #a855f7;border-radius:16px;padding:24px;text-align:center;background:#0a0a15;cursor:pointer}
+.drop input{display:none}
+.subcat{font-size:12px;font-weight:800;letter-spacing:1px;color:#a855f7;margin:16px 0 8px;text-transform:uppercase}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#1a1a2e;border:1px solid #333;padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer}
+.chip.active{background:#a855f7;border-color:#a855f7}
+.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.btn-purple{background:#a855f7;color:#fff}
-.btn-outline{background:transparent;border:1px solid #333;color:#fff}
-.back{display:block;text-align:center;margin-top:20px;color:#a855f7;text-decoration:none}
-.note{font-size:12px;opacity:.6;margin-top:12px;line-height:1.6;text-align:center}
-.pro-banner{display:block;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;text-align:center;padding:12px 16px;font-weight:800;font-size:15px;text-decoration:none;margin:0 -20px 0 -20px}
-.features{text-align:left;line-height:2;font-size:14px}
-.result{display:none;background:#0a0a12;border:1px solid #333;border-radius:12px;padding:16px;margin-top:14px;text-align:center}
+.result{display:none;background:#0a0a15;border:1px solid #a855f755;border-radius:16px;padding:18px;margin-top:16px;text-align:center}
+audio{width:100%;margin-top:10px}
+.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 </style>
 </head>
 <body>
-<a href="/pro/" class="pro-banner">👑 KalaVox Pro - RM9.90/month - Unlock Full Features →</a>
-<div class="container">
-<div class="logo">Kala<span>Vox</span> 🎙️</div>
-<p class="sub">Song Cover - Create Your Cover</p>
-
-<div class="card">
-<h2>🎙️ Song Cover Generator</h2>
-<p>Upload a song, choose your voice style.<br>Stay in KalaVox - no external site.</p>
-
-<label>Song Title *</label>
-<input type="text" id="songTitle" placeholder="Example: Perfect - Ed Sheeran" value="Perfect - Ed Sheeran">
-
-<label>Your Voice Style</label>
-<select id="voice">
-<option value="Female Pop">Female Pop</option>
-<option value="Male Pop">Male Pop</option>
-<option value="Female R&B">Female R&B</option>
-<option value="Male R&B">Male R&B</option>
-<option value="Rap">Rap</option>
-<option value="Acoustic">Acoustic</option>
-</select>
-
-<label>Or Paste YouTube / Song Link (Optional)</label>
-<input type="text" id="songLink" placeholder="Paste song link here...">
-
-<button class="btn btn-purple" onclick="generateCover()">🎙️ Generate Song Cover</button>
-<div id="result" class="result">
-<p style="font-size:30px">🎙️</p>
-<p><b>Your Song Cover is ready!</b></p>
-<p style="opacity:.7;font-size:13px;margin-top:6px" id="resultText">Demo preview - Full generation in KalaVox Pro</p>
-<a class="btn btn-gold" href="/pro/" style="margin-top:12px">👑 Unlock Full Song Cover in Pro</a>
+<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:10px"><img src="/logo.png" class="logo-img" alt="KalaVox"> Kala<span>Vox</span></a></div><a href="/pro/">Go Pro</a></div>
+<div class="wrap">
+<img src="/icon-cover.png" class="hero-logo" alt="KalaVox Song Cover">
+<span class="pill">Song Cover • Make It YOURS</span>
+<h1>Sing Any Song.<br><em>In YOUR Voice Style.</em></h1>
+<p class="sub">Upload a song, pick a voice style. KalaVox turns it into YOUR cover. Free: 2 covers / day. Pro: Unlimited.</p>
+<div class="box">
+<label>Upload Original Song (MP3 / WAV - Max 10 mins)</label>
+<div class="drop" onclick="document.getElementById('file').click()">
+<div style="font-size:32px">🎙️</div>
+<div style="font-weight:700;margin-top:8px" id="fileName">Tap to choose song file</div>
+<div style="font-size:12px;opacity:.6;margin-top:4px">Only upload songs you own / have rights to use</div>
+<input type="file" id="file" accept="audio/*" onchange="document.getElementById('fileName').innerText=this.files[0].name">
 </div>
-<p class="note">Free: 2 covers per day • Pro: Unlimited</p>
+<label>Voice Style - Pick One</label>
+<div class="subcat">👩 Female Voices</div>
+<div class="chips">
+<span class="chip active" onclick="pick(this)">Female - Pop</span><span class="chip" onclick="pick(this)">Female - Soft & Sweet</span><span class="chip" onclick="pick(this)">Female - Powerful</span><span class="chip" onclick="pick(this)">Female - Malay</span>
 </div>
-
-<div class="card">
-<h2>👑 Love Song Cover?</h2>
-<p>Upgrade to KalaVox Pro for Unlimited Song Cover + Full Vocal Removal</p>
-<div class="features">
-✅ Unlimited Song Cover generations<br>
-✅ Full Features of AI Vocal Removal - Music + Vocal<br>
-✅ Unlimited Music + Vocal stems, MDX-Net 95% clean<br>
-✅ High-quality WAV, Full-length tracks<br>
-✅ No daily limit, Priority processing<br>
-✅ Stay in KalaVox - no external site
+<div class="subcat">👨 Male Voices</div>
+<div class="chips">
+<span class="chip" onclick="pick(this)">Male - Pop</span><span class="chip" onclick="pick(this)">Male - Deep</span><span class="chip" onclick="pick(this)">Male - Rock</span><span class="chip" onclick="pick(this)">Male - Malay</span>
 </div>
-<a class="btn btn-gold" href="/pro/">Get KalaVox Pro - RM9.90/month</a>
-<a class="btn btn-outline" href="/contact/?type=KalaVox%20Pro%20-%20Full%20Features%20of%20AI%20Vocal%20Removal">📩 Get KalaVox Pro - Contact Us</a>
+<div class="subcat">🎤 Special</div>
+<div class="chips">
+<span class="chip" onclick="pick(this)">Child</span><span class="chip" onclick="pick(this)">Duet</span><span class="chip" onclick="pick(this)">K-Pop Style</span><span class="chip" onclick="pick(this)">Anime</span>
 </div>
-
-<a class="btn btn-outline" href="/ai-music/">🎵 Go to AI Music</a>
-<a class="btn btn-outline" href="/vocal-remover/">🎤 Go to Vocal Remover</a>
-<a class="back" href="/pro/">👑 View KalaVox Pro →</a>
-<a class="back" href="/">← Back to KalaVox Home</a>
+<label>Pitch / Key</label>
+<select id="pitch"><option>Original Key - Keep Same</option><option>+1 - Higher</option><option>-1 - Lower</option><option>Auto - Best For Voice</option></select>
+<label>Tempo</label>
+<select id="tempo"><option>Original Tempo</option><option>Slower - Ballad Version</option><option>Faster - Upbeat Version</option></select>
+<button class="btn btn-gold" onclick="makeCover()">Make My Cover →</button>
+<div class="result" id="result">
+<div style="font-size:32px">🎶</div>
+<h3 style="margin:8px 0">Your Cover Is Ready!</h3>
+<p style="opacity:.7;font-size:14px" id="resultText"></p>
+<audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<p style="font-size:12px;opacity:.6;margin-top:10px">Demo audio - Connect cover AI API for real covers.</p>
+<a href="/pro/" class="btn btn-gold" style="margin-top:12px">Get Unlimited Covers - Pro RM9.90/mo</a>
 </div>
-
+<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px">Free: 2 covers / day • Pro: Unlimited • Only for songs you own / fair use. See <a href="/terms/" style="color:#a855f7">Terms</a>.</p>
+</div>
+</div>
+<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
-function generateCover(){
-  var title = document.getElementById('songTitle').value || 'Your Song';
-  var voice = document.getElementById('voice').value;
-  document.getElementById('resultText').innerText = '"' + title + '" • ' + voice + ' • Demo preview - Full generation in KalaVox Pro';
-  document.getElementById('result').style.display='block';
-  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+let voice='Female - Pop';
+function pick(el){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');voice=el.innerText;}
+function makeCover(){
+if(!document.getElementById('file').files[0]){alert('Please choose a song file first');return;}
+document.getElementById('resultText').innerText='Cover in style: '+voice+' • Pitch: '+document.getElementById('pitch').value+' • Tempo: '+document.getElementById('tempo').value;
+document.getElementById('result').style.display='block';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
 </script>
 </body>
