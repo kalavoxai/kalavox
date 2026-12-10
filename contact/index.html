@@ -48,6 +48,10 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 <option>KalaVox Pro - Vocal Remover Only</option>
 <option>KalaVox Pro - Song Cover Only</option>
 <option>KalaVox Pro - AI Video Only</option>
+<option>KalaVox Movie - Package 1 - Short - RM988</option>
+<option>KalaVox Movie - Package 2 - Standard - RM1,988</option>
+<option>KalaVox Movie - Package 3 - Premium - RM2,988</option>
+<option>KalaVox Movie - Custom Project</option>
 <option>General Question</option>
 <option>Bug / Problem</option>
 <option>Copyright / Takedown</option>
@@ -65,6 +69,25 @@ function fillMsg(){
 var v=document.getElementById('enquiry').value;
 document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. Please send me payment details. Thank you!';
 }
+// Auto-select from ?subject= link from Movie page
+(function(){
+  var subject = new URLSearchParams(location.search).get('subject');
+  if(!subject) return;
+  var sel = document.getElementById('enquiry');
+  var found = false;
+  for(var i=0;i<sel.options.length;i++){
+    if(sel.options[i].value === subject || sel.options[i].text === subject){
+      sel.selectedIndex = i; found = true; break;
+    }
+  }
+  if(!found){
+    if(subject.indexOf('Package 1') !== -1) sel.value = 'KalaVox Movie - Package 1 - Short - RM988';
+    else if(subject.indexOf('Package 2') !== -1) sel.value = 'KalaVox Movie - Package 2 - Standard - RM1,988';
+    else if(subject.indexOf('Package 3') !== -1) sel.value = 'KalaVox Movie - Package 3 - Premium - RM2,988';
+    else if(subject.indexOf('Movie') !== -1) sel.value = 'KalaVox Movie - Custom Project';
+  }
+  fillMsg();
+})();
 </script>
 </body>
 </html>
