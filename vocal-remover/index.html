@@ -37,9 +37,9 @@ audio{width:100%;margin-top:8px}
 <img src="/icon-vocal.png" class="hero-logo" alt="KalaVox Vocal Remover">
 <span class="pill">Vocal Remover • MDX-Net • 95% Clean</span>
 <h1>Remove Vocals.<br><em>Keep The Music.</em></h1>
-<p class="sub">Upload any song. Get Music Only + Vocal Only in seconds. Perfect for karaoke, covers, remixes & practice. Free: 3 / day. Pro: Unlimited.</p>
+<p class="sub">Upload any song. Get Music Only + Vocal Only in seconds. Perfect for karaoke, covers, remixes & practice. Free credits to welcome you. Coins: 20 Coins / 3 mins.</p>
 <div class="box">
-<label>Upload Song (MP3 / WAV / M4A - Max 10 mins Free, 30 mins Pro)</label>
+<label>Upload Song (MP3 / WAV / M4A - Max 10 mins)</label>
 <div class="drop" onclick="document.getElementById('file').click()">
 <div style="font-size:32px">🎤</div>
 <div style="font-weight:700;margin-top:8px" id="fileName">Tap to choose song file</div>
@@ -49,8 +49,8 @@ audio{width:100%;margin-top:8px}
 <label>What do you want?</label>
 <select id="mode"><option>Music Only (Karaoke) + Vocal Only - Both</option><option>Music Only (Karaoke)</option><option>Vocal Only (Acapella)</option></select>
 <label>Quality</label>
-<select id="quality"><option>High - MDX-Net (Recommended)</option><option>Fast - Quick Preview</option><option>Ultra - Pro Only (WAV)</option></select>
-<button class="btn btn-gold" onclick="separate()">Separate Now →</button>
+<select id="quality"><option>High - MDX-Net (Recommended)</option><option>Fast - Quick Preview</option><option>Ultra - WAV</option></select>
+<button class="btn btn-gold" onclick="separate()">Separate Now - 20 Coins →</button>
 <div class="result" id="result">
 <h3 style="margin-bottom:12px">Separated! ✅</h3>
 <p style="font-size:13px;opacity:.7;text-align:left">🎵 Music Only (Karaoke):</p>
@@ -58,12 +58,12 @@ audio{width:100%;margin-top:8px}
 <p style="font-size:13px;opacity:.7;text-align:left;margin-top:12px">🎤 Vocal Only (Acapella):</p>
 <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
 <p style="font-size:12px;opacity:.6;margin-top:10px">Demo audio - Connect vocal removal API for real separation.</p>
-<a href="/pro/" class="btn btn-gold" style="margin-top:12px">Get Unlimited - Pro RM9.90/mo</a>
+<a href="/coins/" class="btn btn-gold" style="margin-top:12px">Need Coins? Buy Coins - From RM10 →</a>
 </div>
-<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px">Free: 3 removals / day • Pro: Unlimited • Only upload songs you own / have rights to use. See <a href="/terms/" style="color:#a855f7">Terms</a>.</p>
+<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px">Free credits to welcome you • Coins: 20 Coins / 3 mins • 10 Coins = RM1.00 • Only upload songs you own / have rights to use. See <a href="/terms/" style="color:#a855f7">Terms</a>.</p>
 </div>
 </div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
+<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
 <script>
 function separate(){
 if(!document.getElementById('file').files[0]){alert('Please choose a song file first');return;}
