@@ -28,50 +28,96 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 .btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}}
-.mini{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:16px;text-align:center}
-.mini b{font-size:15px}.mini p{font-size:13px;opacity:.7;margin-top:4px;line-height:1.6}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 input,select,textarea{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:13px;border-radius:12px;font-size:15px;margin-top:8px}
 label{font-size:13px;font-weight:700;opacity:.8}
+.balance{background:linear-gradient(135deg,#f59e0b,#a855f7);border-radius:18px;padding:16px;text-align:center;margin-top:20px}
+.warn{background:#2a1a00;border:1px solid #f59e0b55;border-radius:14px;padding:14px;margin-top:14px}
+.engine{background:#0a0a15;border:1px solid #a855f755;border-radius:14px;padding:12px;margin-top:14px;font-size:13px}
+.result{display:none;background:#0a2a1a;border:1px solid #22c55e55;border-radius:16px;padding:16px;margin-top:16px}
+.chip{display:inline-block;background:#1a1a2e;border:1px solid #2d2d44;padding:6px 10px;border-radius:999px;font-size:12px;margin:4px 4px 0 0;cursor:pointer}
+.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;font-weight:700;margin-left:6px;vertical-align:middle}
+.ok{background:#14532d;color:#bbf7d0}.be{background:#422006;color:#fde68a}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
-<div class="hero-bg">
+<div class="hero-bg"><div class="wrap"><img src="/icon-music.png" class="hero-logo" alt="AI Music"><h1>Create Music.<br><em>With Just Words.</em></h1><p class="sub">Type your idea, pick style + mood. KalaVox AI creates an original song. 20 Free Coins to try = 1 free song. After that, buy Coins to continue. 10 Coins = RM1.00</p></div></div>
 <div class="wrap">
-<img src="/icon-music.png" class="hero-logo" alt="AI Music">
-<h1>Create Music.<br><em>With Just Words.</em></h1>
-<p class="sub">Type your idea, pick style + mood. KalaVox AI creates an original song. 20 Free Coins to try = 1 free song. After that, buy Coins to continue. 10 Coins = RM1.00</p>
-</div>
-</div>
-<div class="wrap">
+<div class="balance"><p style="font-size:13px;opacity:.85">YOUR BALANCE</p><b id="balanceText" style="font-size:24px">20 Coins</b><p style="font-size:13px;margin-top:4px">Free Coins - Watermarked • Personal Use Only</p></div>
+
 <div class="box">
 <h2>🎵 Create Your Song</h2>
 <label>Your Song Idea</label>
-<textarea rows="3" placeholder="e.g. A happy song about Xiao Yu going to school in Sarikei, with friends, hopeful..."></textarea>
+<textarea id="prompt" rows="3" placeholder="e.g. A happy song about Xiao Yu going to school in Sarikei, with friends, hopeful..."></textarea>
+<p style="margin-top:8px">Quick ideas: <span class="chip" onclick="setPrompt('Happy song about Xiao Yu going to school in Sarikei, with friends, hopeful')">🎵 Sarikei School</span> <span class="chip" onclick="setPrompt('Love song, missing home in Kuching, slow and emotional')">💌 Missing Home</span> <span class="chip" onclick="setPrompt('Festival dance song, energetic, celebrate with friends')">🎉 Festival</span></p>
+
 <div class="grid">
-<div><label>Style</label><select><option>Pop</option><option>Ballad</option><option>Rock</option><option>Hip-Hop</option><option>R&B</option><option>Dangdut</option><option>Chinese Pop</option><option>Tamil Pop</option></select></div>
-<div><label>Mood</label><select><option>Happy</option><option>Emotional</option><option>Romantic</option><option>Motivational</option><option>Sad</option></select></div>
-<div><label>Language</label><select><option>Malay</option><option>English</option><option>Chinese</option><option>Tamil</option><option>Mix</option></select></div>
-<div><label>Voice</label><select><option>Female - Asian</option><option>Male - Asian</option><option>Female - Western</option><option>Male - Western</option></select></div>
+<div><label>Style <span class="badge ok">13 GUARANTEED</span></label><select id="style"></select><p style="font-size:12px;opacity:.6;margin-top:4px">+ Custom style description below - Best Effort</p></div>
+<div><label>Mood</label><select id="mood"></select></div>
+<div><label>Language <span class="badge ok">10 GUARANTEED</span> <span class="badge be">+ BEST EFFORT</span></label><select id="lang"></select></div>
+<div><label>Vocal <span class="badge ok">FEMALE / MALE</span></label><select id="vocal"></select></div>
 </div>
-<a class="btn btn-gold" href="/coins/">Create Song - 20 Coins →</a>
-<p style="text-align:center;font-size:12px;margin-top:10px">20 Free Coins to try = 1 free song. After that, buy Coins to continue. 10 Coins = RM1.00, 1 Coin = RM0.10. No Watermark + Commercial Use.</p>
+
+<label style="display:block;margin-top:14px">Custom Style Description (Optional - Best Effort, e.g. Dangdut, Zapin, Ghazal, Nasyid)</label>
+<input id="customStyle" placeholder="e.g. Dangdut with tabla, upbeat festival">
+<label style="display:block;margin-top:14px">Duration</label>
+<select id="dur"><option>30s Demo</option><option>60s</option><option selected>Full Song 2-3 mins</option></select>
+
+<div class="engine" id="engineBox">Engine: <b>Mureka (Main)</b> - Lyrics-to-Song, V8/V9, $0.045/song • Commercial licensed</div>
+<div class="warn"><p><b>⛔ Copyright-Safe:</b> No artist names. No copyrighted lyrics. Only original ideas. Blocked prompts rejected.</p><p style="margin-top:6px;font-size:12px"><b>Honest labels:</b> <span class="badge ok">GUARANTEED</span> = API officially supports it. <span class="badge be">BEST EFFORT</span> = We send it as prompt text, model tries, quality may vary. You still get a song, but style / language may be close, not exact.</p></div>
+<button class="btn btn-gold" id="genBtn" onclick="generate()">Create Song - 20 Coins →</button>
+<p style="text-align:center;font-size:12px;margin-top:10px">20 Free Coins = 1 free song. 10 Coins = RM1.00. Free = Watermark + Personal Use. Paid = No Watermark + Commercial Use. Queue: 1 song at a time on Trial plan.</p>
+<div class="result" id="result"><h3 style="color:#4ade80">✅ Song Generated!</h3><p id="resultText"></p><p style="margin-top:8px"><b>File:</b> <span id="fileInfo"></span></p><p style="font-size:12px;opacity:.7"><b>Engine:</b> <span id="engineUsed"></span></p><button class="btn btn-gold" onclick="alert('Download started');return false">⬇ Download Song</button><p id="licenseInfo" style="font-size:12px;margin-top:8px;opacity:.7"></p></div>
 </div>
-<div class="box" style="text-align:center">
-<h2 style="text-align:center">💰 Need Coins?</h2>
-<p style="text-align:center">20 Coins = RM2.00 per song (Standard). Buy 100 Coins for RM10, get 5 songs.</p>
-<a class="btn btn-dark" href="/coins/">Buy Coins - From RM10 →</a>
-</div>
-<div class="box">
-<h2>⭐ Why KalaVox AI Music?</h2>
-<p>✅ Original song - not copy, copyright safe<br>
-✅ From local dialects to global languages - voices from across all world continents<br>
-✅ Malay / Chinese / English / Tamil / Mix<br>
-✅ No Watermark + Commercial Use with Coins<br>
-✅ Ready for TikTok / Reels / YouTube</p>
-</div>
+
+<div class="box"><h2>©️ Copyright - Free vs Paid</h2><p><b>FREE - 20 Free Coins:</b> Owner = KalaVox / CAED Heritage Sdn. Bhd. Personal only. Can share TikTok / IG with watermark. Cannot sell / monetize / ads / claim / remove watermark. Watermark: Voice tag every 15s + metadata Copyright KalaVox.</p><p style="margin-top:8px"><b>PAID - Bought Coins:</b> Owner = You. Full commercial. Can sell / monetize / ads. No watermark, clean file. Proof: License Certificate PDF - Licensed to [email] on [date].</p><div class="warn"><p><b>⚠️ Removing watermark = breach.</b> License revoked, takedown + ban, coins set to 0.</p></div></div>
+
+<div class="box"><h2>🗂️ Housekeeping</h2><ul><li><b>Free:</b> Server copy 14 days only. Download within 14 days to keep personal watermarked copy.</li><li><b>Paid:</b> Kept forever on server.</li></ul></div>
+
+<div class="box"><h2>⚙️ Engines - What They Really Do</h2><ul><li><b>Mureka (Main):</b> Lyrics-to-Song V8/V9. 13 official styles, 10 official languages, Female/Male vocal, Instrumental BGM. $0.045/song. Paid API credits = you own output.</li><li><b>ElevenLabs Music (Backup):</b> Instrumental + any-language lyrics if we supply lyrics. Full song ~$0.50/min, so used for instrumental / fallback only.</li><li><b>Suno (Future):</b> Partner-only beta, apply and wait. NOT used for launch.</li><li><b>How KalaVox works:</b> You type idea → KalaVox writes original lyrics → Sends lyrics + style to Mureka → Returns song. This keeps cost at $0.045, not $0.30 prompt-to-song.</li></ul></div>
+
+<div class="box" style="text-align:center"><h2 style="text-align:center">💰 Need Coins?</h2><p style="text-align:center">20 Coins = RM2.00 per song. Buy 100 Coins for RM10, get 5 songs.</p><a class="btn btn-dark" href="/coins/">Buy Coins - From RM10 →</a><a class="btn btn-dark" href="/library/">📚 My Library</a></div>
+<div class="box"><h2>⭐ Why KalaVox AI Music?</h2><p>✅ Original song - not copy, copyright safe<br>✅ 13 Core Styles + Custom Style Description<br>✅ 10 Guaranteed Languages + 30+ Best-Effort Languages<br>✅ Female / Male + Tone: Soft, Powerful, Soulful, Rap-style<br>✅ Free = Watermark + Personal Use • Paid = No Watermark + Commercial Use<br>✅ Ready for TikTok / Reels / YouTube</p></div>
 </div>
 <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
+
+<script>
+const stylesCore = ["Pop","Rock","Jazz","R&B","EDM","Ambient","Folk","Latin","K-Pop","J-Pop","House","Gospel","Lo-fi"];
+const langsGuaranteed = ["English","Chinese (Mandarin)","Japanese","Korean","Portuguese","Spanish","German","Italian","French","Russian"];
+const langsBestEffort = ["Malay","Tamil","Hindi","Indonesian","Thai","Vietnamese","Tagalog / Filipino","Bengali","Punjabi","Urdu","Arabic","Persian","Turkish","Iban","Bidayuh","Kadazan-Dusun","Hokkien","Hakka","Teochew","Cantonese","Malayalam","Telugu","Kannada","Marathi","Gujarati","Nepali","Khmer","Dutch","Ukrainian","Polish"];
+const moods = ["Happy","Energetic","Romantic","Sad / Emotional","Chill / Relax","Motivational","Nostalgic","Dreamy","Dark","Uplifting","Party / Festival","Peaceful / Calm","Confident / Bold","Heartbreak","Hopeful","Mysterious","Playful / Fun","Epic / Cinematic","Spiritual / Calm","Angry / Intense"];
+const vocals = ["Female - Soft","Female - Powerful","Female - Soulful","Female - Rap-style","Male - Soft","Male - Powerful","Male - Soulful","Male - Rap-style","Instrumental - No Vocal"];
+let coins=20, isPaidUser=false;
+let blocked=["taylor swift","ed sheeran","justin bieber","ariana grande","blackpink","bts","coldplay","billie eilish","siti nurhaliza","yuna"];
+function fill(id,arr){ document.getElementById(id).innerHTML=arr.map(x=>`<option>${x}</option>`).join(''); }
+fill('style',stylesCore); fill('mood',moods); fill('vocal',vocals);
+document.getElementById('lang').innerHTML = [...langsGuaranteed.map(x=>`<option>${x} - Guaranteed</option>`), ...langsBestEffort.map(x=>`<option>${x} - Best Effort</option>`)].join('');
+function setPrompt(t){ document.getElementById('prompt').value=t; }
+function getEngine(){
+  let vo=document.getElementById('vocal').value, lg=document.getElementById('lang').value;
+  if(vo.includes('Instrumental')) return {name:'Mureka BGM / ElevenLabs Instrumental', why:'Instrumental'};
+  if(langsGuaranteed.some(g=>lg.startsWith(g))) return {name:'Mureka (Main)', why:'Guaranteed language'};
+  return {name:'ElevenLabs (Best-Effort Language) + Mureka fallback', why:'Language not in Mureka 10'};
+}
+function updateEngine(){ let e=getEngine(); document.getElementById('engineBox').innerHTML=`Engine: <b>${e.name}</b> - ${e.why} • Commercial licensed • If fails, auto fallback`; }
+['lang','vocal'].forEach(id=>document.getElementById(id).addEventListener('change',updateEngine)); updateEngine();
+function generate(){
+  let p=document.getElementById('prompt').value.trim().toLowerCase();
+  if(!p){ alert('Please describe your song first'); return; }
+  for(let b of blocked){ if(p.includes(b)){ alert('⛔ Artist name not allowed: '+b); return; } }
+  if(coins<20){ alert('Not enough Coins. Buy Coins.'); location.href='/coins/'; return; }
+  coins-=20; document.getElementById('balanceText').innerText=coins+' Coins';
+  let btn=document.getElementById('genBtn'); btn.innerText='⏳ Generating... (Queue: 1 at a time)'; btn.disabled=true;
+  let eng=getEngine();
+  setTimeout(()=>{ btn.innerText='Create Song - 20 Coins →'; btn.disabled=false;
+    let r=document.getElementById('result'); r.style.display='block';
+    document.getElementById('engineUsed').innerText=eng.name;
+    if(isPaidUser){ document.getElementById('resultText').innerText='Clean file ready. You own it. Full commercial license.'; document.getElementById('fileInfo').innerText='song.mp3 - Clean, No Watermark - Kept Forever'; document.getElementById('licenseInfo').innerText='License Certificate PDF available.'; }
+    else { document.getElementById('resultText').innerText='Watermarked preview ready. Personal use only.'; document.getElementById('fileInfo').innerText='song.mp3 - Watermarked Preview - Deletes from server in 14 days'; document.getElementById('licenseInfo').innerText='© KalaVox - Free Preview - Personal Use Only. Watermark included.'; }
+    r.scrollIntoView({behavior:'smooth'});
+  },1500);
+}
+</script>
 </body>
 </html>
