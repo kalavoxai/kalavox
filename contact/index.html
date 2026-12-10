@@ -25,6 +25,7 @@ input,select,textarea{width:100%;background:#0a0a15;border:1px solid #2d2d44;col
 textarea{height:140px;resize:vertical;line-height:1.6}
 .btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
+.btn-outline{background:#0a0a15;border:1px solid #2d2d44;color:#fff}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 </style>
 </head>
@@ -36,7 +37,7 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 <h1>Contact Us.<br><em>We Are Here To Help.</em></h1>
 <p class="sub">Enquiry about Coins, AI Music, Vocal Remover, Song Cover, AI Video or Movie? Send us a message. We reply within 24 hours.</p>
 <div class="box">
-<form action="https://formspree.io/f/mnqedqpv" method="POST">
+<form action="https://formspree.io/f/xyejkvvp" method="POST">
 <label>Your Name *</label>
 <input type="text" name="name" placeholder="Your full name" required>
 <label>Your Email *</label>
@@ -59,6 +60,12 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 <textarea name="message" id="msg" required>Hi KalaVox team, I want: KalaVox Coins - 100 Coins - RM10. Please send me payment details. Thank you!</textarea>
 <button class="btn btn-gold" type="submit">📩 Send Enquiry →</button>
 </form>
+<div style="text-align:center;margin-top:22px;padding-top:18px;border-top:1px solid #23233a">
+<p style="font-size:14px;font-weight:700;margin-bottom:10px">Prefer email?</p>
+<p style="font-size:13px;opacity:.7;line-height:1.6;margin-bottom:14px">If the form doesn't work, email us directly - we reply within 24 hours.</p>
+<a href="mailto:hello@kalavox.app?subject=General%20Enquiry%20-%20KalaVox" class="btn btn-outline" style="margin-top:0">✉️ hello@kalavox.app - General</a>
+<a href="mailto:support@kalavox.app?subject=Support%20-%20KalaVox" class="btn btn-outline">🛟 support@kalavox.app - Support / Bug</a>
+</div>
 <p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px;line-height:1.6">By sending, you agree to be contacted via email about your enquiry.<br>Only KalaVox team will contact you. No other programs sold in KalaVox.</p>
 </div>
 </div>
@@ -68,7 +75,6 @@ function fillMsg(){
 var v=document.getElementById('enquiry').value;
 document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. Please send me payment details. Thank you!';
 }
-// Auto-select from ?subject= link from Movie / Coins page
 (function(){
   var subject = new URLSearchParams(location.search).get('subject');
   if(!subject) return;
