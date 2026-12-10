@@ -143,6 +143,10 @@ minis.forEach(function(m){
 (function(){
   var p = new URLSearchParams(location.search).get('product') || new URLSearchParams(location.search).get('subject') || new URLSearchParams(location.search).get('pack');
   if(!p) return;
+  if(p === '100') p = '100 Coins';
+  if(p === '300') p = '300 Coins';
+  if(p === '600') p = '600 Coins';
+  if(p === '1000') p = '1000 Coins';
   for(var i=0;i<minis.length;i++){
     if(minis[i].getAttribute('data-name').indexOf(p) !== -1 || p.indexOf(minis[i].getAttribute('data-name')) !== -1){ minis[i].click(); break; }
   }
