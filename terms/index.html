@@ -24,6 +24,8 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 .box h3{font-size:15px;margin:16px 0 6px;color:#fff}
 .box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
 .box ul{padding-left:18px;margin-top:6px}
+.warn{background:#2a1a00;border:1px solid #f59e0b55;border-radius:14px;padding:14px;margin-top:12px}
+.warn p,.warn li{opacity:.9}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 </style>
 </head>
@@ -81,7 +83,7 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 <div class="box">
 <h2>4. Free Credits & Fair Use</h2>
 <ul>
-<li>Free credits to welcome you - for new users to try KalaVox.</li>
+<li>Free credits to welcome you - for new users to try KalaVox. New users get <b>20 Free Coins</b>.</li>
 <li>Free credits are for personal trial only, limited per user / per device. Abuse, multiple accounts, or bots may result in suspension.</li>
 <li>Rewards for frequent users & awards for good creations are at KalaVox's discretion.</li>
 </ul>
@@ -105,8 +107,54 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 <li>Resell, share, or transfer your Coins / account to others.</li>
 </ul>
 <p style="margin-top:8px;">If you upload content you do not own, you are responsible for it. KalaVox may remove the content and suspend your account without refund of used Coins.</p>
+
+<h3>5A. Copyright Ownership - Free vs Paid (LOCKED)</h3>
+<p><b>FREE USER - 20 Free Coins:</b></p>
+<ul>
+<li><b>Owner:</b> KalaVox / CAED Heritage Sdn. Bhd. owns it, NOT user</li>
+<li><b>User gets:</b> Personal, non-commercial license only</li>
+<li><b>Can do:</b> Listen, share on TikTok / IG with watermark</li>
+<li><b>Cannot do:</b> Sell, monetize on YouTube / Spotify, use in ads, claim as theirs, remove watermark</li>
+<li><b>Watermark:</b> Audio voice tag every 15 secs + moving video watermark + center faint watermark + metadata `Copyright KalaVox`</li>
+</ul>
+<p style="margin-top:10px;"><b>PAID USER - Bought Coins:</b></p>
+<ul>
+<li><b>Owner:</b> User owns it after payment</li>
+<li><b>User gets:</b> Full commercial license</li>
+<li><b>Can do:</b> Sell, monetize, use in ads, claim as theirs</li>
+<li><b>Watermark:</b> No watermark, clean file</li>
+<li><b>Proof:</b> License Certificate PDF - Licensed to [email] on [date]</li>
+</ul>
+
+<div class="warn">
+<p><b>⚠️ Enforcement:</b></p>
+<ul>
+<li>Free generations remain property of KalaVox. Removing watermark is breach of Terms and revokes license.</li>
+<li>Proof of origin: Supabase `generations` table - created_at, user_email, prompt</li>
+<li>If removed: Takedown + ban account, coins set to 0</li>
+</ul>
+</div>
+
 <h3>Copyright / Takedown</h3>
 <p>If you believe your work was used without permission, contact us via Contact Us page with: (1) Your name, (2) Link to your original work, (3) Link to KalaVox content, (4) Proof of ownership. We will review within 7 working days and remove if confirmed.</p>
+</div>
+
+<div class="box">
+<h2>5B. Housekeeping - File Storage (LOCKED)</h2>
+<p><b>Free files are kept for 14 days. Download to keep forever.</b></p>
+<ul>
+<li><b>Free User - 20 Free Coins:</b> Files kept for 14 days only. After 14 days, auto-delete MP3 / MP4 file from Supabase Storage.</li>
+<li><b>What stays:</b> Log in `generations` table - who, when, prompt, coins used - kept for our records, file gone.</li>
+<li><b>User sees:</b> `Expired - Please regenerate` + button to re-create with Coins</li>
+<li><b>Warning on Library:</b> `Deletes in X days - Download now`</li>
+<li><b>Email reminder:</b> Day 12 - `Your free song will be deleted in 2 days`</li>
+</ul>
+<p style="margin-top:10px;"><b>Paid files are kept forever.</b></p>
+<ul>
+<li><b>Paid User - Bought Coins:</b> Files kept forever. They paid, deleting paid work = refund + angry customer.</li>
+<li><b>User sees:</b> No expiry, `Kept forever`</li>
+</ul>
+<p style="margin-top:10px;"><b>Legal notice shown before Generate:</b> `Free generations are deleted after 14 days`</p>
 </div>
 
 <div class="box">
