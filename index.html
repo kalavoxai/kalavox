@@ -1,94 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">f
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KalaVox - AI Music, AI Video & Movie | Pay With Coins</title>
-<link rel="icon" href="/logo.png">
+<title>KalaVox - AI Music, AI Video & Movie</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#08080f;z-index:100}
-.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
-.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
-.logo-text span{color:#a855f7}
-.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
-.hero-bg{background:linear-gradient(rgba(8,8,15,.65),rgba(8,8,15,.95)),url('/hero-bg.jpg') center/cover no-repeat;padding:20px 0 40px;border-radius:0 0 30px 30px}
-.wrap{max-width:900px;margin:0 auto;padding:10px 20px 30px;text-align:center}
-.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
-h1{font-size:38px;line-height:1.1;font-weight:900;margin:16px 0 10px;text-shadow:0 2px 20px rgba(0,0,0,.8)}
-h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{opacity:.9;font-size:16px;line-height:1.6;max-width:620px;margin:0 auto;text-shadow:0 1px 10px rgba(0,0,0,.8)}
-.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
-.box h2{font-size:19px;margin-bottom:10px;color:#d8b4fe}
-.box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
-.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
-.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
-.card{background:#0a0a15;border:1px solid #2d2d44;border-radius:20px;padding:20px;text-align:center}
-.card img{height:64px;width:64px;object-fit:cover;border-radius:14px;margin-bottom:10px}
-.card b{font-size:16px;display:block}
-.card p{font-size:13px;opacity:.7;margin:6px 0 12px;line-height:1.6}
-.card a{display:block;background:#1a1a2e;border:1px solid #2d2d44;color:#fff;text-decoration:none;padding:11px;border-radius:10px;font-weight:700;font-size:14px}
-.card a.gold{background:linear-gradient(135deg,#f59e0b,#a855f7);border:none;color:#fff}
-.mini{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:16px;text-align:center}
-.mini b{font-size:15px}.mini p{font-size:13px;opacity:.7;margin-top:4px;line-height:1.6}
-.mini .price{font-size:20px;font-weight:900;margin:8px 0}
-.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0b0f1e;color:#e6e9f2}
+a{color:#f5c542;text-decoration:none}
+header{max-width:1100px;margin:0 auto;padding:18px 16px;display:flex;align-items:center;justify-content:space-between}
+header img{height:52px;border-radius:12px}
+nav a{margin-left:16px;color:#fff;font-weight:bold;font-size:14px}
+.hero{max-width:1100px;margin:0 auto;padding:30px 16px 10px;text-align:center}
+.hero h1{font-size:42px;margin:10px 0 8px;line-height:1.1}
+.hero h1 span{color:#f5c542}
+.hero p{color:#aab0c5;font-size:17px;max-width:700px;margin:0 auto}
+.hero img{height:110px;border-radius:20px;margin-bottom:10px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card,.box{background:#141a2e;border:1px solid #26304d;border-radius:18px;padding:22px}
+.card img,.box .top-icon{height:64px;width:64px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 10px}
+.card h2,.box h2{text-align:center;margin:8px 0 10px;font-size:22px}
+.card p,.box p{text-align:center;color:#aab0c5;line-height:1.6;font-size:15px}
+.card b,.box b{color:#fff}
+.btn{display:inline-block;background:#f5c542;color:#000;font-weight:bold;padding:12px 20px;border-radius:999px;margin-top:12px}
+.btn2{display:inline-block;background:#fff;color:#000;font-weight:bold;padding:10px 18px;border-radius:999px;margin-top:8px;font-size:14px}
+.mini{background:#0b0f1e;border:1px solid #26304d;border-radius:14px;padding:16px;text-align:center}
+.mini b{font-size:19px;color:#fff}
+.mini div{color:#aab0c5;font-size:13px;margin-top:4px}
+.center{text-align:center}
+footer{max-width:1100px;margin:0 auto;padding:20px 16px 40px;text-align:center;color:#777;font-size:13px}
+@media(max-width:650px){
+.hero h1{font-size:32px}
+.grid{grid-template-columns:1fr !important}
+.box .grid{grid-template-columns:1fr 1fr !important}
+.box .grid .mini{padding:12px}
+nav a{margin-left:10px;font-size:13px}
+}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
 
-<div class="hero-bg">
-<div class="wrap">
-<img src="/logo.png" class="hero-logo" alt="KalaVox">
-<h1>Create Music.<br><em>Make Video. Build Movie.</em></h1>
-<p class="sub">Type your idea, KalaVox AI creates an original song, video, or full movie. From local dialects to global languages - voices from across all world continents. Free credits to welcome you - or pay with Coins. 10 Coins = RM1.00</p>
-<a class="btn btn-gold" href="/coins/" style="max-width:420px;margin:18px auto 0">Buy Coins - From RM10 →</a>
-</div>
+<header>
+<img src="/logo.png" alt="KalaVox">
+<nav>
+<a href="/">Home</a>
+<a href="/coins/">Coins</a>
+<a href="/pay/">Pay</a>
+</nav>
+</header>
+
+<div class="hero">
+<img src="/logo.png" alt="KalaVox">
+<h1>Make Music, Video <span>& Full Movies</span> with AI</h1>
+<p>No subscription. Just buy Coins and create. Simple, affordable, made for everyone.</p>
 </div>
 
 <div class="wrap">
 <div class="grid">
-<div class="card"><img src="/icon-ai-music.png" alt="AI Music"><b>🎵 AI Music</b><p>Original song from your idea. Style + Mood + Language.<br>Free credits to welcome you<br><b style="color:#fff">Coins: 20 Coins / song</b></p><a class="gold" href="/ai-music/">Create Song →</a></div>
-<div class="card"><img src="/icon-vocal.png" alt="Vocal Remover"><b>🎤 Vocal Remover</b><p>Remove vocal / keep vocal. Karaoke in seconds.<br>Free credits to welcome you<br><b style="color:#fff">Coins: 20 Coins / 3 mins</b></p><a class="gold" href="/vocal-remover/">Remove Vocal →</a></div>
-<div class="card"><img src="/icon-cover.png" alt="Song Cover"><b>🎙️ Song Cover</b><p>Sing any song in your voice or AI voice.<br>Free credits to welcome you<br><b style="color:#fff">Coins: 50 Coins / song</b></p><a class="gold" href="/song-cover/">Make Cover →</a></div>
-<div class="card"><img src="/icon-video.png" alt="AI Video"><b>🎬 AI Video</b><p>Template Video or True AI Video from your song.<br>Free credits to welcome you<br><b style="color:#fff">Coins: 50 Coins Template • 300 Coins True AI 15s (720p) • 500 Coins True AI 15s (1080p)</b></p><a class="gold" href="/ai-video/">Make Video →</a></div>
+
+<!-- AI MUSIC -->
+<div class="card">
+<img src="/icon-ai-music.png" alt="AI Music">
+<h2>🎵 AI Music</h2>
+<p>Create original songs from your lyrics or idea.<br>Free credits to welcome you<br><b style="color:#fff">Coins: 50 Coins per Song</b></p>
+<div class="center"><a class="btn" href="/pay/">Create Music →</a></div>
 </div>
 
-<div class="box" style="text-align:center">
-<img src="/icon-coins.png" style="height:64px;width:64px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 10px"> <h2 style="text-align:center">KalaVox Coins - Simple. No Subscription.</h2>"text-align:center">💰 KalaVox Coins - Simple. No Subscription.</h2>
-<p style="text-align:center">10 Coins = RM1.00, 1 Coin = RM0.10. Buy once, use anytime. No expiry trick, no monthly fee.</p>
-<div class="grid" style="grid-template-columns:1fr 1fr">
-<div class="mini"><b>100 Coins</b><div class="price">RM10</div><p>For 5 songs</p></div>
-<div class="mini" style="border:2px solid #a855f7"><b>300 Coins</b><div class="price">RM30</div><p>For 1 True AI Video</p></div>
-<div class="mini"><b>600 Coins</b><div class="price">RM60</div><p>For 30 songs</p></div>
-<div class="mini"><b>1000 Coins</b><div class="price">RM100</div><p>For 2 True AI Videos</p></div>
-</div>
-<a class="btn btn-gold" href="/coins/">See All Coins Packs →</a>
+<!-- AI VIDEO -->
+<div class="card">
+<img src="/icon-ai-video.png" alt="AI Video">
+<h2>🎬 AI Video</h2>
+<p>Template Video or True AI Video from your song.<br>Free credits to welcome you<br><b style="color:#fff">Coins: 50 Coins Template • 300 Coins True AI 15s (720p) • 500 Coins True AI 15s (1080p)</b></p>
+<div class="center"><a class="btn" href="/pay/">Create Video →</a></div>
 </div>
 
-<div class="box" style="text-align:center;background:linear-gradient(135deg,#1a1a2e,#2d1a4a)">
-<img src="/icon-coins.png" style="height:64px;width:64px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 10px"> <h2 style="text-align:center">KalaVox Coins - Simple. No Subscription.</h2>
-<p style="text-align:center">Like Xiao Yu Movie - 175 clips, 22 mins, full story. From script to final film.</p>
-<p style="text-align:center;font-size:26px;font-weight:900;color:#fff;margin:10px 0">From RM1,999 / movie</p>
-<p style="text-align:center">Project basis - price depends on duration, clips, quality, lip-sync & deadline. Private Meeting.</p>
-<a class="btn btn-gold" href="/movie/">See Movie Project →</a>
+</div>
 </div>
 
+<!-- COINS -->
+<div class="wrap">
 <div class="box">
-<h2>⭐ Why KalaVox?</h2>
-<p>✅ From local dialects to global languages - voices from across all world continents<br>
-✅ Add your own logo to the paid version<br>
-✅ True AI Video with varieties of styles - Ultra-realistic, Pixar, Ink Art, and many more<br>
-✅ No monthly subscription, No hidden fees - Pay only when you create<br>
-✅ Free credits to welcome you - rewards for frequent users & awards for good creations<br>
-✅ One-stop & user-friendly - AI Songs, Video, Movie making & Editors, plus upload songs from any AI platform</p>
+<img src="/icon-coins.png" class="top-icon" alt="Coins">
+<h2>KalaVox Coins - Simple. No Subscription.</h2>
+<p>Buy Coins once, use anytime. No expiry stress.<br><b>10 Coins = RM1.00, 1 Coin = RM0.10</b></p>
+
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="mini"><b>100 Coins</b><div>RM10</div><a class="btn2" href="/pay/">Buy →</a></div>
+<div class="mini"><b>300 Coins</b><div>RM30</div><a class="btn2" href="/pay/">Buy →</a></div>
+<div class="mini"><b>600 Coins</b><div>RM60</div><a class="btn2" href="/pay/">Buy →</a></div>
+<div class="mini"><b>1000 Coins</b><div>RM100</div><a class="btn2" href="/pay/">Buy →</a></div>
+</div>
+
+<div class="center" style="margin-top:14px"><a href="/coins/">View All Coin Packs →</a></div>
 </div>
 </div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
+
+<!-- MOVIE -->
+<div class="wrap">
+<div class="box">
+<img src="/icon-movie.png" class="top-icon" alt="Movie">
+<h2>KalaVox Movie - Full Movie Production</h2>
+<p>Turn your story into a full movie - script, scenes, music, voice & editing.<br>Free credits to welcome you<br><b>Coins: From 5000 Coins per Movie - Depends on length & quality</b></p>
+<div class="center"><a class="btn" href="/pay/">Start Your Movie →</a></div>
+</div>
+</div>
+
+<footer>
+© 2026 KalaVox • <a href="/coins/">Coins</a> • <a href="/pay/">Pay</a><br>
+Made with ❤️ in Malaysia
+</footer>
+
 </body>
 </html>
