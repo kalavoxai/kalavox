@@ -3,8 +3,9 @@
 <style>body{background:#111;color:#fff;font-family:system-ui;padding:20px}input,textarea{width:100%;background:#222;color:#fff;border:1px solid #444;padding:12px;border-radius:10px;margin-top:8px}button{background:#a855f7;color:#fff;border:none;padding:14px;width:100%;border-radius:10px;font-weight:800;margin-top:12px}pre{white-space:pre-wrap;background:#222;padding:12px;border-radius:10px;margin-top:12px}</style>
 </head><body>
 <h2>Mureka Test - Lyrics to Song</h2>
-<p>Paste your API Key from platform.mureka.ai - API Keys (it stays in your browser only)</p>
-<input id="key" placeholder="Mureka API Key - sk-...">
+<input id="key" placeholder="Mureka API Key - paste NEW key here, never screenshot">
+<label>Task ID (for Query)</label>
+<input id="taskid" value="176659238027265">
 <label>Lyrics</label>
 <textarea id="lyrics" rows="12">[Verse 1]
 教室门口人潮往前涌
@@ -78,6 +79,7 @@
 <textarea id="prompt" rows="4">Cinematic Chinese pop-rock ballad with an anthemic 1980s arrangement, measured piano-led opening, warm sustained orchestral strings, restrained rock drums entering gradually, broad melodic chorus with layered choir harmonies and gentle call-and-response, intimate expressive lead vocal, solemn yet reassuring communal lift, polished spacious mix and a resolved ending.</textarea>
 <label>Model</label>
 <input id="model" value="mureka-9">
+<button onclick="go()">Generate - $0.045</button>
 <button onclick="query()" style="background:#22c55e">Query Status - Free</button>
 <pre id="out">Result will show here...</pre>
 <audio id="audio" controls style="width:100%;margin-top:12px"></audio>
@@ -85,24 +87,23 @@
 async function go(){
  let key=document.getElementById('key').value.trim();
  if(!key){alert('Paste API Key first');return;}
- document.getElementById('out').innerText='Sending... wait 1-2 mins, do NOT click again (1 click = 1 charge)';
+ document.getElementById('out').innerText='Sending... wait 1-2 mins, do NOT click again';
  let res=await fetch('https://api.mureka.ai/v1/song/generate',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({lyrics:document.getElementById('lyrics').value, prompt:document.getElementById('prompt').value, model:document.getElementById('model').value})});
  let j=await res.json();
  document.getElementById('out').innerText=JSON.stringify(j,null,2);
- // Try to find audio url
- let url=j?.data?.[0]?.audio_url || j?.data?.audio_url || j?.audio_url || '';
- if(url){ document.getElementById('audio').src=url; alert('Song ready! Press Play'); }
- else if(j?.task_id || j?.data?.task_id){ alert('Got Task ID: '+(j.task_id||j.data.task_id)+'. Need to Query Task - tell me this ID'); }
+ if(j.id) document.getElementById('taskid').value=j.id;
 }
- async function query(){
+async function query(){
  let key=document.getElementById('key').value.trim();
- let id="176659238027265";
+ let id=document.getElementById('taskid').value.trim();
+ if(!key){alert('Paste API Key first');return;}
+ document.getElementById('out').innerText='Querying...';
  let res=await fetch('https://api.mureka.ai/v1/song/query?task_id='+id,{headers:{'Authorization':'Bearer '+key}});
  let j=await res.json();
  document.getElementById('out').innerText=JSON.stringify(j,null,2);
- let url=j?.data?.[0]?.audio_url || j?.data?.audio_url || j?.audio_url || '';
+ let url=j?.data?.[0]?.audio_url || j?.data?.audio_url || j?.audio_url || j?.choices?.[0]?.audio_url || '';
  if(url){ document.getElementById('audio').src=url; alert('Song ready! Press Play'); }
- else { alert('Still: '+ (j.status||j?.data?.status||'preparing') + ' - wait 1 min, query again'); }
+ else { alert('Status: '+(j.status||j?.data?.status||'still preparing')+' - wait 1 min, query again'); }
 }
 </script>
 </body></html>
