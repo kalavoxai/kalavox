@@ -29,12 +29,12 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/pro/">Buy Coins</a></div>
+<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
 <div class="wrap">
 <img src="/logo.png" class="hero-logo" alt="KalaVox">
 <span class="pill">Contact Us • Enquiry Form • Reply in 24 Hours</span>
 <h1>Contact Us.<br><em>We Are Here To Help.</em></h1>
-<p class="sub">Enquiry about Pro, AI Music, Vocal Remover, Song Cover or AI Video? Send us a message. We reply within 24 hours.</p>
+<p class="sub">Enquiry about Coins, AI Music, Vocal Remover, Song Cover, AI Video or Movie? Send us a message. We reply within 24 hours.</p>
 <div class="box">
 <form action="https://formspree.io/f/mnqedqpv" method="POST">
 <label>Your Name *</label>
@@ -43,11 +43,10 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 <input type="email" name="email" placeholder="you@example.com" required>
 <label>Enquiry About *</label>
 <select name="enquiry" id="enquiry" onchange="fillMsg()">
-<option>KalaVox Pro - All Features (RM9.90/month)</option>
-<option>KalaVox Pro - AI Music Only</option>
-<option>KalaVox Pro - Vocal Remover Only</option>
-<option>KalaVox Pro - Song Cover Only</option>
-<option>KalaVox Pro - AI Video Only</option>
+<option>KalaVox Coins - 100 Coins - RM10</option>
+<option>KalaVox Coins - 300 Coins - RM30</option>
+<option>KalaVox Coins - 600 Coins - RM60</option>
+<option>KalaVox Coins - 1000 Coins - RM100</option>
 <option>KalaVox Movie - Package 1 - Short - RM988</option>
 <option>KalaVox Movie - Package 2 - Standard - RM1,988</option>
 <option>KalaVox Movie - Package 3 - Premium - RM2,988</option>
@@ -57,19 +56,19 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 <option>Copyright / Takedown</option>
 </select>
 <label>Message *</label>
-<textarea name="message" id="msg" required>Hi KalaVox team, I want KalaVox Pro - Full Features (RM9.90/month). Please send me payment details. Thank you!</textarea>
+<textarea name="message" id="msg" required>Hi KalaVox team, I want: KalaVox Coins - 100 Coins - RM10. Please send me payment details. Thank you!</textarea>
 <button class="btn btn-gold" type="submit">📩 Send Enquiry →</button>
 </form>
 <p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px;line-height:1.6">By sending, you agree to be contacted via email about your enquiry.<br>Only KalaVox team will contact you. No other programs sold in KalaVox.</p>
 </div>
 </div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/pro/">Coins</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
+<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
 function fillMsg(){
 var v=document.getElementById('enquiry').value;
 document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. Please send me payment details. Thank you!';
 }
-// Auto-select from ?subject= link from Movie page
+// Auto-select from ?subject= link from Movie / Coins page
 (function(){
   var subject = new URLSearchParams(location.search).get('subject');
   if(!subject) return;
@@ -85,6 +84,10 @@ document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. Please sen
     else if(subject.indexOf('Package 2') !== -1) sel.value = 'KalaVox Movie - Package 2 - Standard - RM1,988';
     else if(subject.indexOf('Package 3') !== -1) sel.value = 'KalaVox Movie - Package 3 - Premium - RM2,988';
     else if(subject.indexOf('Movie') !== -1) sel.value = 'KalaVox Movie - Custom Project';
+    else if(subject.indexOf('100 Coins') !== -1) sel.value = 'KalaVox Coins - 100 Coins - RM10';
+    else if(subject.indexOf('300 Coins') !== -1) sel.value = 'KalaVox Coins - 300 Coins - RM30';
+    else if(subject.indexOf('600 Coins') !== -1) sel.value = 'KalaVox Coins - 600 Coins - RM60';
+    else if(subject.indexOf('1000 Coins') !== -1) sel.value = 'KalaVox Coins - 1000 Coins - RM100';
   }
   fillMsg();
 })();
