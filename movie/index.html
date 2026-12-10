@@ -41,12 +41,40 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 <h1>Your Story.<br><em>Now A Full Movie.</em></h1>
 <p class="sub">From script to final film - like Xiao Yu Movie. 175 clips, 22 minutes, full story. Project basis - price depends on your movie requirements.</p>
 <div class="box" style="text-align:center">
-<p style="font-size:13px;opacity:.6;letter-spacing:1px;font-weight:700">STARTING FROM</p>
-<div style="font-size:38px;font-weight:900;margin:6px 0">RM1,999 <span style="font-size:15px;opacity:.6;font-weight:400">/ movie</span></div>
-<p style="font-size:14px">Final price depends on duration, clips, quality, lip-sync & deadline.<br>Private meeting to finalise proposal.</p>
-<a class="btn btn-gold" href="/contact/">Book Private Meeting →</a>
+<p style="font-size:13px;opacity:.6;letter-spacing:1px;font-weight:700;text-align:center">CHOOSE YOUR PACKAGE</p>
+
+<!-- PKG 1 -->
+<div id="pkg-1" style="background:rgba(255,255,255,0.06);border:1px solid #333;border-radius:12px;padding:12px;margin:12px 0;text-align:left;">
+<b>Package 1 - Short - RM988</b>
+<p style="font-size:13px;line-height:1.6;">- Up to 5 mins<br>- Up to 40 clips<br>- 720p HD<br>- Script + Scenes + Music + Voice + Editing</p>
+<a class="btn btn-gold" href="/contact/?subject=KalaVox Movie - Package 1 RM988" style="display:block;text-align:center;">Book Package 1 - RM988 →</a>
+</div>
+
+<!-- PKG 2 -->
+<div id="pkg-2" style="background:rgba(255,255,255,0.06);border:2px solid #FFD700;border-radius:12px;padding:12px;margin:12px 0;text-align:left;">
+<b>Package 2 - Standard - RM1,988 ⭐ MOST POPULAR</b>
+<p style="font-size:13px;line-height:1.6;">- Up to 12 mins<br>- Up to 100 clips<br>- 720p HD<br>- Script + Scenes + Music + Voice + Editing + Lip-sync</p>
+<a class="btn btn-gold" href="/contact/?subject=KalaVox Movie - Package 2 RM1988" style="display:block;text-align:center;">Book Package 2 - RM1,988 →</a>
+</div>
+
+<!-- PKG 3 -->
+<div id="pkg-3" style="background:rgba(255,255,255,0.06);border:1px solid #333;border-radius:12px;padding:12px;margin:12px 0;text-align:left;">
+<b>Package 3 - Premium - RM2,988</b>
+<p style="font-size:13px;line-height:1.6;">- Up to 22 mins<br>- Up to 175 clips<br>- 1080p Full HD<br>- Script + Scenes + Music + Voice + Editing + Lip-sync Priority + Poster</p>
+<a class="btn btn-gold" href="/contact/?subject=KalaVox Movie - Package 3 RM2988" style="display:block;text-align:center;">Book Package 3 - RM2,988 →</a>
+</div>
+
+<p style="font-size:12px;opacity:.55;text-align:center;">Over duration: +RM136 / min for 720p, +RM182 / min for 1080p<br>Longer than 22 mins: Private Meeting.</p>
 <p style="font-size:12px;opacity:.55;margin-top:10px">Via Contact Us - Enquiry Form only. Select: KalaVox Movie - Custom Project</p>
 </div>
+
+<script>
+const pkg = new URLSearchParams(location.search).get('pkg');
+if(pkg){
+  const el = document.getElementById('pkg-'+pkg);
+  if(el){ el.style.border='3px solid #FFD700'; el.style.boxShadow='0 0 20px rgba(255,215,0,0.4)'; el.scrollIntoView({behavior:'smooth',block:'center'}); }
+}
+</script>
 <div class="box">
 <h2>🎬 What We Produce - Example: Xiao Yu Movie</h2>
 <ul><li>175 clips - CH01 to CH08 + Teaser - 1,356s = 22 mins 36s</li><li>Full story - school, teacher, family, festival, wedding</li><li>Lip-sync clips, character consistency, same face / same voice</li><li>Theme song + background scores - AI Music</li><li>Final export - 1080p Master + 60s Teaser for TikTok</li></ul>
