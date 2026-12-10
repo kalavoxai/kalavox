@@ -1,94 +1,36 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mureka Test</title>
-<style>body{background:#111;color:#fff;font-family:system-ui;padding:20px}input,textarea{width:100%;background:#222;color:#fff;border:1px solid #444;padding:12px;border-radius:10px;margin-top:8px}button{background:#a855f7;color:#fff;border:none;padding:14px;width:100%;border-radius:10px;font-weight:800;margin-top:12px}pre{white-space:pre-wrap;background:#222;padding:12px;border-radius:10px;margin-top:12px}</style>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KalaVox Test - Mureka</title>
+<style>body{background:#111;color:#fff;font-family:system-ui;padding:20px}input,textarea,select{width:100%;background:#222;color:#fff;border:1px solid #444;padding:12px;border-radius:10px;margin-top:8px}button{background:#a855f7;color:#fff;border:none;padding:14px;width:100%;border-radius:10px;font-weight:800;margin-top:12px}.opt{display:flex;gap:8px}.opt button{background:#333}.opt button.active{background:#a855f7}pre{white-space:pre-wrap;background:#222;padding:12px;border-radius:10px;margin-top:12px}</style>
 </head><body>
-<h2>Mureka Test - Lyrics to Song</h2>
-<input id="key" placeholder="Mureka API Key - paste NEW key here, never screenshot">
+<h2>KalaVox Test - Choose Quality</h2>
+<input id="key" placeholder="Mureka API Key - paste NEW key, never screenshot">
+<label>Quality - Choose 1</label>
+<div class="opt">
+<button id="b76" onclick="setModel('mureka-7.6','b76')">⚡ Fast V7.6<br><small>~1 min • $0.03</small></button>
+<button id="b8" onclick="setModel('mureka-8','b8')">🎵 Balanced V8<br><small>~2 mins • $0.045</small></button>
+<button id="b9" class="active" onclick="setModel('mureka-9','b9')">✨ Best V9<br><small>~3-5 mins • $0.045</small></button>
+</div>
+<input id="model" value="mureka-9" readonly>
 <label>Task ID (for Query)</label>
-<input id="taskid" value="176659238027265">
+<input id="taskid" value="176662149070849">
 <label>Lyrics</label>
-<textarea id="lyrics" rows="12">[Verse 1]
-教室门口人潮往前涌
-笑声落在走廊的风中
-你握着书包，慢慢跟在后头
-没有谁喊你的名字
-你低下眼睛，把脚步放轻
-像是多走一步也没有人会在意
-
-[Pre-Chorus]
-直到她停下脚步
-轻轻转过身
-把匆忙留在身后
-向你走来
-
-[Chorus]
+<textarea id="lyrics" rows="8">[Chorus]
 爱不会匆匆走过
-爱会停下来，看见你
-坐在你身旁，听你不说的话
-让孤单终于有了地方安放
-爱不会匆匆走过
-会把一个名字温柔记起
-你曾以为自己不重要
-可有人愿意为你停留
-
-[Verse 2]
-后来你看见窗边的孩子
-一个人坐着，手指绕着衣角
-那一刻你认出了从前的自己
-那些没被听见的心事
-那些等不到的回望
-你没有假装没看见
-把脚步放慢，转过身去
-
-[Pre-Chorus]
-你停在他的身旁
-轻轻叫他的名字
-把那份温柔递过去
-像有人曾为你做过
-
-[Chorus]
-爱不会匆匆走过
-爱会停下来，看见你
-坐在你身旁，听你不说的话
-让孤单终于有了地方安放
-爱不会匆匆走过
-会把一个名字温柔记起
-你曾以为自己不重要
-如今你也为别人停留
-
-[Bridge]
-一张椅子挨着一张椅子
-一句“我在这里”传得很远
-被看见的人学会看见
-被接住的心也伸出双手
-
-[Final Chorus - soft]
-爱不会匆匆走过
-爱会停下来，看见你
-如今你也为别人停留
-爱，就这样传下去
-
-[Outro]
-一张椅子挨着一张椅子
-爱，就这样传下去
-你不再是一个人
-我在这里，你也是
-爱不会匆匆走过
-爱，会留下来</textarea>
+爱会停下来，看见你</textarea>
 <label>Style Prompt</label>
 <textarea id="prompt" rows="4">Cinematic Chinese pop-rock ballad with an anthemic 1980s arrangement, measured piano-led opening, warm sustained orchestral strings, restrained rock drums entering gradually, broad melodic chorus with layered choir harmonies and gentle call-and-response, intimate expressive lead vocal, solemn yet reassuring communal lift, polished spacious mix and a resolved ending.</textarea>
-<label>Model</label>
-<input id="model" value="mureka-9">
-<button onclick="go()">Generate - $0.045</button>
+<button onclick="go()">Generate - 1 Song Only</button>
 <button onclick="query()" style="background:#22c55e">Query Status - Free</button>
 <pre id="out">Result will show here...</pre>
 <audio id="audio" controls style="width:100%;margin-top:12px"></audio>
 <script>
+let cur='b9';
+function setModel(m,id){document.getElementById('model').value=m;document.getElementById(cur).classList.remove('active');document.getElementById(id).classList.add('active');cur=id;}
 async function go(){
  let key=document.getElementById('key').value.trim();
  if(!key){alert('Paste API Key first');return;}
- document.getElementById('out').innerText='Sending... wait 1-2 mins, do NOT click again';
- let res=await fetch('https://api.mureka.ai/v1/song/generate',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({lyrics:document.getElementById('lyrics').value, prompt:document.getElementById('prompt').value, model:document.getElementById('model').value})});
+ document.getElementById('out').innerText='Sending... wait, do NOT click again';
+ let res=await fetch('https://api.mureka.ai/v1/song/generate',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({lyrics:document.getElementById('lyrics').value, prompt:document.getElementById('prompt').value, model:document.getElementById('model').value, n:1})});
  let j=await res.json();
  document.getElementById('out').innerText=JSON.stringify(j,null,2);
  if(j.id) document.getElementById('taskid').value=j.id;
@@ -101,9 +43,9 @@ async function query(){
  let res=await fetch('https://api.mureka.ai/v1/song/query?task_id='+id,{headers:{'Authorization':'Bearer '+key}});
  let j=await res.json();
  document.getElementById('out').innerText=JSON.stringify(j,null,2);
- let url=j?.data?.[0]?.audio_url || j?.data?.audio_url || j?.audio_url || j?.choices?.[0]?.audio_url || '';
+ let url=j?.data?.[0]?.audio_url || j?.data?.audio_url || j?.audio_url || '';
  if(url){ document.getElementById('audio').src=url; alert('Song ready! Press Play'); }
- else { alert('Status: '+(j.status||j?.data?.status||'still preparing')+' - wait 1 min, query again'); }
+ else { alert('Status: '+(j.status||j?.data?.status||'still preparing')); }
 }
 </script>
 </body></html>
