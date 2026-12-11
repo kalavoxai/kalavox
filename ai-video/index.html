@@ -44,6 +44,7 @@ td{opacity:.85}
 label{font-size:13px;opacity:.8;display:block;margin:14px 0 6px}
 input[type=text],textarea,select{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:12px;border-radius:12px;font-size:14px}
 textarea{min-height:80px;resize:vertical}
+input:disabled{opacity:.4;cursor:not-allowed}
 .upload{border:2px dashed #2d2d44;border-radius:14px;padding:16px;text-align:center;font-size:13px;cursor:pointer}
 .cost{background:#1a1a2e;border:1px solid #f59e0b;border-radius:14px;padding:14px;text-align:center;font-weight:800;margin-top:14px}
 .story{border:1px solid #2d2d44;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.7}
@@ -196,8 +197,13 @@ function fillStyles(g){document.getElementById("styleSel").innerHTML=styles[g].m
 fillStyles("realistic");
 function updateMagicLock(){
   const btn=document.getElementById("magicBtn"), msg=document.getElementById("magicLockedMsg");
-  if(!isPaidUser || !hasMagicAddon){ btn.disabled=true; btn.className="btn btn-locked"; btn.innerText="🔒 Magic Box Locked - Paid Add-On Only"; msg.style.display="block"; }
-  else { btn.disabled=false; btn.className="btn btn-gold"; btn.innerText="🪄 Apply Edit - 600 Coins (1 Try)"; msg.style.display="none"; }
+  const file=document.getElementById("magicFile"), prompt=document.getElementById("magicPrompt"), agree=document.getElementById("magicAgree");
+  const locked = !isPaidUser || !hasMagicAddon;
+  btn.disabled=locked; file.disabled=locked; prompt.disabled=locked; agree.disabled=locked;
+  file.style.opacity=locked?"0.4":"1"; prompt.style.opacity=locked?"0.4":"1";
+  prompt.placeholder=locked?"🔒 Locked - Buy Magic Box Add-On in Coins to unlock":"e.g. Change scene 2 to beach, keep same person...";
+  if(locked){ btn.className="btn btn-locked"; btn.innerText="🔒 Magic Box Locked - Paid Add-On Only"; msg.style.display="block"; }
+  else { btn.className="btn btn-gold"; btn.innerText="🪄 Apply Edit - 600 Coins (1 Try)"; msg.style.display="none"; }
 }
 updateMagicLock();
 function sel(el,row){if(el.classList.contains("locked"))return;document.querySelectorAll("#"+row+" .opt").forEach(p=>p.classList.remove("active"));el.classList.add("active");}
