@@ -94,21 +94,9 @@ textarea{height:110px;resize:vertical;line-height:1.6}
 <input type="email" name="email" placeholder="you@example.com" required>
 <label>WhatsApp Number *</label>
 <input type="text" name="whatsapp" placeholder="e.g. 60123456789" required>
-<label>Product You Paid For *</label>
-<select name="product" id="productSelect">
-<option>KalaVox Coins - 100 Coins - RM10</option>
-<option>KalaVox Coins - 300 Coins - RM30</option>
-<option>KalaVox Coins - 600 Coins - RM60</option>
-<option>KalaVox Coins - 1000 Coins - RM100</option>
-<option>KalaVox Coins - 3000 Coins - RM300</option>
-<option>Magic Box Add-On - 1 Edit - 600 Coins - RM60</option>
-<option>Magic Box Add-On - 5 Edits - 2700 Coins - RM270</option>
-<option>Magic Box Add-On - 10 Edits - 5000 Coins - RM500</option>
-<option>KalaVox Movie - Package 1 - Short - RM988</option>
-<option>KalaVox Movie - Package 2 - Standard - RM1,988</option>
-<option>KalaVox Movie - Package 3 - Premium - RM2,988</option>
-<option>KalaVox Movie - Custom Project</option>
-</select>
+<label>Product You Paid For * - Auto-checked from your selection above</label>
+<div id="productChecks" style="background:#0a0a15;border:1px solid #2d2d44;border-radius:12px;padding:12px"></div>
+<p style="font-size:12px;opacity:.6;margin-top:6px">Tap a card above, or tick / untick here - they stay in sync.</p>
 <label>Amount Paid (RM) *</label>
 <input type="text" name="amount" id="amountInput" placeholder="e.g. 30" required>
 <label>Bank Transaction Reference / Receipt No. *</label>
