@@ -26,6 +26,7 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 .btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
 .btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
+.btn-locked{background:#1a1a2e;border:1px solid #2d2d44;color:#888;cursor:not-allowed}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}}
 .mini{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:16px;text-align:center}
@@ -46,6 +47,7 @@ textarea{min-height:80px;resize:vertical}
 .upload{border:2px dashed #2d2d44;border-radius:14px;padding:16px;text-align:center;font-size:13px;cursor:pointer}
 .cost{background:#1a1a2e;border:1px solid #f59e0b;border-radius:14px;padding:14px;text-align:center;font-weight:800;margin-top:14px}
 .story{border:1px solid #2d2d44;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.7}
+.warn{background:#2a1a00;border:1px solid #f59e0b55;border-radius:14px;padding:14px;margin-top:14px}
 </style>
 </head>
 <body>
@@ -71,7 +73,7 @@ textarea{min-height:80px;resize:vertical}
 <button class="opt" onclick="setMode('talking',this)">🎤 Talking Photo</button>
 <button class="opt" onclick="setMode('song',this)">🎵 My Song</button>
 </div>
-<p id="modeHint" style="font-size:13px">Text-to-Video: Type prompt, AI invents scene.</p>
+<p id="modeHint" style="font-size:13px">Text-to-Video: Type prompt, KalaVox AI invents scene.</p>
 <div id="imgBox" style="display:none">
 <label>Start Image</label><div class="upload" onclick="document.getElementById('f1').click()">📤 Upload Start Image - Cover / Portrait</div><input type="file" id="f1" hidden accept="image/*">
 <label>End Image - Optional</label><div class="upload" onclick="document.getElementById('f2').click()">📤 Upload End Image (optional)</div><input type="file" id="f2" hidden accept="image/*">
@@ -121,7 +123,7 @@ textarea{min-height:80px;resize:vertical}
 <button class="opt" id="audioGen" onclick="sel(this,'audioRow')">🔊 Generate Audio</button>
 <button class="opt" id="audioSilent" onclick="sel(this,'audioRow')">🔇 Silent</button>
 </div>
-<p id="religiousNote" style="display:none;color:#f59e0b;font-size:13px;margin-top:6px">⚠️ Religious style: Audio locked to Use My Song. AI will not generate chanting / mantra / nasheed - to keep it respectful and correct.</p>
+<p id="religiousNote" style="display:none;color:#f59e0b;font-size:13px;margin-top:6px">⚠️ Religious style: Audio locked to Use My Song. KalaVox AI will not generate chanting / mantra / nasheed - to keep it respectful and correct.</p>
 <label>Captions</label>
 <div class="row" id="capRow">
 <button class="opt active" onclick="sel(this,'capRow')">Captions ON</button>
@@ -131,10 +133,24 @@ textarea{min-height:80px;resize:vertical}
 <button class="btn btn-gold" onclick="gen()">✨ Generate Video →</button>
 <p><b>Storyboard Preview - FREE Before Coins</b></p>
 <div class="story" id="storyBox"><b>Scene 1 (0-5s):</b> Singer in church, warm light, tracking shot<br><b>Scene 2 (5-10s):</b> Close-up, emotional singing<br><b>Scene 3 (10-15s):</b> Wide shot, congregation, golden light</div>
-<label>Magic Box - Edit after generate</label>
-<input type="text" placeholder="e.g. Make intro shorter, Change scene 2 to beach...">
-<button class="btn btn-dark" onclick="alert('Magic Box edit')">🪄 Apply Edit</button>
 </div>
+
+<div class="box" id="magicBox">
+<h2>🪄 Magic Box - Video Edit - Paid Add-On Only</h2>
+<p style="font-size:13px">Free users: Generate Video only. Magic Box locked.</p>
+<p style="font-size:13px;margin-top:6px"><b>1 Edit = 600 Coins (RM60) = 1 Try only.</b> Coins deducted before generate. No free re-try for taste. If no video is returned due to technical error, 1 technical retry only.</p>
+<label>Upload Your Video</label>
+<input type="file" id="magicFile" accept=".mp4,.mov,.mkv,.webm,.3gp,.ogg,.ogv" onchange="checkMagicFile(this)">
+<p style="font-size:12px;opacity:.7;margin-top:6px">Accepted: MP4, MOV, MKV, WebM, 3GP, Ogg (Subject to change). Max 16MB, 2-30 seconds, up to 1080p, 30 FPS. AVI / WMV / FLV not accepted.</p>
+<p id="magicError" style="display:none;color:#f87171;font-size:13px;margin-top:6px"></p>
+<label>Edit Instruction</label>
+<input type="text" id="magicPrompt" placeholder="e.g. Change scene 2 to beach, keep same person...">
+<div class="warn"><p><b>⚠️ Magic Box Disclaimer - Please read:</b></p><ul style="margin-top:8px"><li>Upload only your own video or a KalaVox-generated video. You must own the rights.</li><li>No copyrighted movie / TV / music video / other creator's video.</li><li>No private / family video of other people without permission.</li><li>Accepted only: MP4, MOV, MKV, WebM, 3GP, Ogg (Subject to change).</li><li>1 Edit = 1 Try, 600 Coins deducted upfront, no free re-try for taste.</li><li>File deleted after 24 hours. Download within 24 hours to keep it.</li><li>KalaVox is not liable for videos you upload without rights. Account may be banned for copyright upload.</li></ul></div>
+<label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:12px;line-height:1.6;cursor:pointer"><input type="checkbox" id="magicAgree" style="width:auto;margin-top:3px"><span>I confirm this is my own video or a KalaVox-generated video. I own the rights. I have read the disclaimer above.</span></label>
+<button class="btn btn-gold" id="magicBtn" onclick="applyMagic()">🪄 Apply Edit - 600 Coins (1 Try)</button>
+<p id="magicLockedMsg" style="display:none;text-align:center;font-size:13px;margin-top:10px">🔒 Magic Box - Paid Only. Buy the Magic Box Add-On in Coins to unlock.</p>
+</div>
+
 <div class="box">
 <h2>💰 True AI Video - Price List</h2>
 <table><tr><th>DURATION</th><th>QUALITY</th><th>COINS</th><th>RM</th></tr>
@@ -175,13 +191,20 @@ const stylePrompts={
 "Indian / Bollywood":"Cinematic film, Bollywood dance, Diwali lights, colourful celebration, slow tracking shot"
 };
 let curCost=300,curLabel="15s 720p";
+let isPaidUser=false, hasMagicAddon=false, magicTriesUsed=0;
 function fillStyles(g){document.getElementById("styleSel").innerHTML=styles[g].map(s=>`<option>${s}</option>`).join("");}
 fillStyles("realistic");
+function updateMagicLock(){
+  const btn=document.getElementById("magicBtn"), msg=document.getElementById("magicLockedMsg");
+  if(!isPaidUser || !hasMagicAddon){ btn.disabled=true; btn.className="btn btn-locked"; btn.innerText="🔒 Magic Box Locked - Paid Add-On Only"; msg.style.display="block"; }
+  else { btn.disabled=false; btn.className="btn btn-gold"; btn.innerText="🪄 Apply Edit - 600 Coins (1 Try)"; msg.style.display="none"; }
+}
+updateMagicLock();
 function sel(el,row){if(el.classList.contains("locked"))return;document.querySelectorAll("#"+row+" .opt").forEach(p=>p.classList.remove("active"));el.classList.add("active");}
 function selCost(el,row,c,l){sel(el,row);curCost=c;curLabel=l;updateCost();}
 function updateCost(){document.getElementById("costBox").innerHTML=`Cost: ${curCost} Coins • ${curLabel}<br><span style="font-weight:400;font-size:12px;opacity:.7">Shown BEFORE generate</span>`;}
 function setGroup(g,el){sel(el,"groupRow");fillStyles(g);checkReligious();}
-function setMode(m,el){sel(el,"modeRow");document.getElementById("imgBox").style.display=(m==="image"||m==="talking")?"block":"none";document.getElementById("songBox").style.display=m==="song"?"block":"none";document.getElementById("modeHint").innerText=m==="text"?"Text-to-Video: Type prompt, AI invents scene.":m==="image"?"Image-to-Video: Upload image, AI animates it.":m==="talking"?"Talking Photo: Upload portrait + song, lips sync to song.":"My Song: Video follows your song audio + lyrics.";if(m==="talking")document.getElementById("prompt").value="Talking portrait, lips sync to song, natural facial expression, warm light";}
+function setMode(m,el){sel(el,"modeRow");document.getElementById("imgBox").style.display=(m==="image"||m==="talking")?"block":"none";document.getElementById("songBox").style.display=m==="song"?"block":"none";document.getElementById("modeHint").innerText=m==="text"?"Text-to-Video: Type prompt, KalaVox AI invents scene.":m==="image"?"Image-to-Video: Upload image, KalaVox AI animates it.":m==="talking"?"Talking Photo: Upload portrait + song, lips sync to song.":"My Song: Video follows your song audio + lyrics.";if(m==="talking")document.getElementById("prompt").value="Talking portrait, lips sync to song, natural facial expression, warm light";}
 function isReligiousStyle(){const v=(document.getElementById("styleSel").value||"").toLowerCase();return v.includes("buddhism")||v.includes("hinduism")||v.includes("islamic")||v.includes("nasheed")||v.includes("bhajan")||v.includes("kirtan");}
 function checkReligious(){
   const gen=document.getElementById("audioGen"), song=document.getElementById("audioSong"), note=document.getElementById("religiousNote");
@@ -202,7 +225,27 @@ function gen(){
     const active=document.querySelector("#audioRow .opt.active");
     if(active && active.id==="audioGen"){alert("Locked: For Buddhism / Hinduism / Islamic, please use Use My Song. Generate Audio is disabled to keep chanting / mantra / nasheed respectful and correct.");return;}
   }
-  alert("Generate Video - "+curCost+" Coins - "+curLabel+"\nReal app: Deduct coins -> Call AI Video API -> Poll -> Show video.");
+  alert("Generate Video - "+curCost+" Coins - "+curLabel+"\nReal app: Deduct coins -> Generate with KalaVox AI -> Show video.");
+}
+function checkMagicFile(input){
+  const f=input.files[0]; const err=document.getElementById("magicError");
+  if(!f) return;
+  const allowed=["mp4","mov","mkv","webm","3gp","ogg","ogv"];
+  const ext=f.name.split(".").pop().toLowerCase();
+  if(!allowed.includes(ext)){ err.style.display="block"; err.innerText="⛔ Rejected: ."+ext+" not accepted. Only MP4, MOV, MKV, WebM, 3GP, Ogg allowed."; input.value=""; return; }
+  if(f.size>16*1024*1024){ err.style.display="block"; err.innerText="⛔ Rejected: File over 16MB. Compress / trim to under 16MB, 2-30 seconds."; input.value=""; return; }
+  err.style.display="none"; err.innerText="";
+  const v=document.createElement("video"); v.preload="metadata";
+  v.onloadedmetadata=function(){ if(v.duration<2||v.duration>30){ err.style.display="block"; err.innerText="⛔ Rejected: Duration "+v.duration.toFixed(1)+"s. Must be 2-30 seconds."; input.value=""; } };
+  v.src=URL.createObjectURL(f);
+}
+function applyMagic(){
+  if(!isPaidUser || !hasMagicAddon){ alert("🔒 Magic Box - Paid Add-On Only. Buy the Magic Box Add-On in Coins to unlock."); return; }
+  if(!document.getElementById("magicAgree").checked){ alert("Please tick the disclaimer first."); return; }
+  if(!document.getElementById("magicFile").files[0]){ alert("Please upload a video first - MP4 / MOV / MKV / WebM / 3GP / Ogg only."); return; }
+  if(!document.getElementById("magicPrompt").value.trim()){ alert("Please type your edit instruction first."); return; }
+  magicTriesUsed++;
+  alert("Magic Box: 600 Coins deducted - 1 Try started. Try "+magicTriesUsed+" used. No free re-try for taste.");
 }
 const styleMap={"traditional-chinese":"Traditional Chinese","japanese-korean":"Japanese / Korean","western-hollywood":"Western / Hollywood","fantasy-scifi":"Fantasy / Sci-Fi","southeast-asia":"South East Asia","indian-bollywood":"Indian / Bollywood","christian-worship":"Christian / Worship / Gospel","christian":"Christian / Worship / Gospel","buddhism":"Buddhism / Chanting / Mantra","hinduism":"Hinduism / Bhajan / Kirtan / Mantra","islamic-nasheed":"Islamic / Nasheed","islamic":"Islamic / Nasheed"};
 const p=new URLSearchParams(location.search);
