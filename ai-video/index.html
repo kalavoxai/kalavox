@@ -36,10 +36,10 @@ th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #23233a}
 th{color:#d8b4fe;font-size:12px;letter-spacing:1px}
 td{opacity:.85}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
-/* NEW - Generator */
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .opt{background:#1a1a2e;border:1px solid #2d2d44;color:#fff;padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
 .opt.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:none}
+.opt.locked{opacity:.3;pointer-events:none}
 label{font-size:13px;opacity:.8;display:block;margin:14px 0 6px}
 input[type=text],textarea,select{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:12px;border-radius:12px;font-size:14px}
 textarea{min-height:80px;resize:vertical}
@@ -55,7 +55,6 @@ textarea{min-height:80px;resize:vertical}
 <span class="pill">KalaVox AI Video • Template + True AI • Pay With Coins</span>
 <h1>Your Song.<br><em>Now A Movie.</em></h1>
 <p class="sub">Turn your song into a video. Template Video for TikTok / Reels - fast & cheap. True AI Video for cinematic clips - full AI generation. New user: 20 Free Coins total = 1 free song. After that, buy Coins to continue. Coins: Template 50 Coins, True AI from 300 Coins / 15s.</p>
-
 <div class="box">
 <h2>🎬 Two Types - Pick One</h2>
 <div class="grid">
@@ -63,8 +62,6 @@ textarea{min-height:80px;resize:vertical}
 <div class="mini" style="border:2px solid #a855f7"><b>⭐ True AI Video</b><div class="price">From 300 Coins</div><p>From RM30.00</p><p>Full AI Generation<br>Cinematic, Lip-sync<br>Ultra-realistic, Pixar, Ink Art & more</p></div>
 </div>
 </div>
-
-<!-- NEW: GENERATOR - ADDED TO YOUR FILE -->
 <div class="box">
 <h2>✨ Create Video - Generator</h2>
 <p><b>1. Mode - Start From</b></p>
@@ -82,10 +79,8 @@ textarea{min-height:80px;resize:vertical}
 <div id="songBox" style="display:none">
 <label>Pick Song</label><select><option>🎵 爱不会匆匆走过 - My Song</option><option>🎵 Create in AI Music →</option></select>
 </div>
-
 <label>Prompt - Describe scene, action, camera, light</label>
 <textarea id="prompt">Cinematic film, warm light, emotional singer in church, slow tracking shot</textarea>
-
 <p><b>2. Style - 38 Styles</b></p>
 <div class="row" id="groupRow">
 <button class="opt active" onclick="setGroup('realistic',this)">Realistic</button>
@@ -94,9 +89,8 @@ textarea{min-height:80px;resize:vertical}
 <button class="opt" onclick="setGroup('special',this)">Special</button>
 <button class="opt" onclick="setGroup('cultural',this)">Cultural</button>
 </div>
-<label>Style</label><select id="styleSel"></select>
+<label>Style</label><select id="styleSel" onchange="checkReligious()"></select>
 <p><a href="/ai-video-styles/" style="color:#a855f7;font-size:13px">View All 38 Styles →</a></p>
-
 <label>Camera - Like Kling.ai</label>
 <div class="row" id="camRow">
 <button class="opt active" onclick="sel(this,'camRow')">Tracking</button>
@@ -106,7 +100,6 @@ textarea{min-height:80px;resize:vertical}
 <button class="opt" onclick="sel(this,'camRow')">Crane</button>
 <button class="opt" onclick="sel(this,'camRow')">Static</button>
 </div>
-
 <label>Duration</label>
 <div class="row" id="durRow">
 <button class="opt" onclick="selCost(this,'durRow',50, 'Template')">5s - Template</button>
@@ -116,44 +109,38 @@ textarea{min-height:80px;resize:vertical}
 <button class="opt" onclick="selCost(this,'durRow',600,'30s 720p')">30s 720p</button>
 <button class="opt" onclick="selCost(this,'durRow',1000,'30s 1080p')">30s 1080p</button>
 </div>
-
 <label>Ratio</label>
 <div class="row" id="ratioRow">
 <button class="opt active" onclick="sel(this,'ratioRow')">9:16 TikTok</button>
 <button class="opt" onclick="sel(this,'ratioRow')">1:1</button>
 <button class="opt" onclick="sel(this,'ratioRow')">16:9 YouTube</button>
 </div>
-
 <label>Audio</label>
 <div class="row" id="audioRow">
-<button class="opt active" onclick="sel(this,'audioRow')">🎵 Use My Song</button>
-<button class="opt" onclick="sel(this,'audioRow')">🔊 Generate Audio</button>
-<button class="opt" onclick="sel(this,'audioRow')">🔇 Silent</button>
+<button class="opt active" id="audioSong" onclick="sel(this,'audioRow')">🎵 Use My Song</button>
+<button class="opt" id="audioGen" onclick="sel(this,'audioRow')">🔊 Generate Audio</button>
+<button class="opt" id="audioSilent" onclick="sel(this,'audioRow')">🔇 Silent</button>
 </div>
-
+<p id="religiousNote" style="display:none;color:#f59e0b;font-size:13px;margin-top:6px">⚠️ Religious style: Audio locked to Use My Song. AI will not generate chanting / mantra / nasheed - to keep it respectful and correct.</p>
 <label>Engine</label>
 <div class="row" id="engRow">
 <button class="opt active" onclick="selEng(this,'engRow','Kling 4.0')">Kling 4.0 - Main</button>
 <button class="opt" onclick="selEng(this,'engRow','Veo 3.1 Fast')">Veo 3.1 Fast - Realistic + Dialogue</button>
 <button class="opt" onclick="selEng(this,'engRow','Remotion Template')">Remotion - Template</button>
 </div>
-
 <label>Captions</label>
 <div class="row" id="capRow">
 <button class="opt active" onclick="sel(this,'capRow')">Captions ON</button>
 <button class="opt" onclick="sel(this,'capRow')">Captions OFF</button>
 </div>
-
 <div class="cost" id="costBox">Cost: 300 Coins • 15s 720p • Kling 4.0<br><span style="font-weight:400;font-size:12px;opacity:.7">Shown BEFORE generate - like Kling.ai</span></div>
 <button class="btn btn-gold" onclick="gen()">✨ Generate Video →</button>
-
 <p><b>Storyboard Preview - FREE Before Coins</b></p>
-<div class="story"><b>Scene 1 (0-5s):</b> Singer in church, warm light, tracking shot<br><b>Scene 2 (5-10s):</b> Close-up, emotional singing<br><b>Scene 3 (10-15s):</b> Wide shot, congregation, golden light</div>
+<div class="story" id="storyBox"><b>Scene 1 (0-5s):</b> Singer in church, warm light, tracking shot<br><b>Scene 2 (5-10s):</b> Close-up, emotional singing<br><b>Scene 3 (10-15s):</b> Wide shot, congregation, golden light</div>
 <label>Magic Box - Edit after generate</label>
 <input type="text" placeholder="e.g. Make intro shorter, Change scene 2 to beach...">
 <button class="btn btn-dark" onclick="alert('Magic Box edit - Runway / Kling Edit API')">🪄 Apply Edit</button>
 </div>
-
 <div class="box">
 <h2>💰 True AI Video - Price List</h2>
 <table><tr><th>DURATION</th><th>QUALITY</th><th>COINS</th><th>RM</th></tr>
@@ -182,20 +169,62 @@ textarea{min-height:80px;resize:vertical}
 </div>
 </div>
 <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
-
 <script>
-const styles={realistic:["Photorealistic","Cinematic","Documentary","Vlog / UGC Style","Talking Head / AI Avatar","Fashion / Commercial"],animation:["2D Cartoon","Anime / Japanese Anime","3D Pixar / Disney Style","Claymation / Stop Motion","Donghua / Chinese Anime","Motion Graphics","Whiteboard Animation"],artistic:["Watercolor Painting","Pixel Art","Oil Painting","Cyberpunk / Neon","Ink Painting / Chinese Ink","Retro / Vintage","Paper-Cut","Surreal / Dreamy"],special:["Lyric Video","Screen Recording / Demo","Music Video","ASMR / Satisfying","Explainer Video","Time-Lapse / Hyperlapse","Slow Motion"],cultural:["Traditional Chinese","Japanese / Korean","Western / Hollywood","Fantasy / Sci-Fi","Horror / Thriller","Malaysian - Malay / Raya","Malaysian - Iban / Sarawak","Christian / Worship","Christmas / Holiday","Islamic / Nasheed"]};
+const styles={realistic:["Photorealistic","Cinematic","Documentary","Vlog / UGC Style","Talking Head / AI Avatar","Fashion / Commercial"],animation:["2D Cartoon","Anime / Japanese Anime","3D Pixar / Disney Style","Claymation / Stop Motion","Donghua / Chinese Anime","Motion Graphics","Whiteboard Animation"],artistic:["Watercolor Painting","Pixel Art","Oil Painting","Cyberpunk / Neon","Ink Painting / Chinese Ink","Retro / Vintage","Paper-Cut","Surreal / Dreamy"],special:["Lyric Video","Screen Recording / Demo","Music Video","ASMR / Satisfying","Explainer Video","Time-Lapse / Hyperlapse","Slow Motion"],cultural:["Traditional Chinese","Japanese / Korean","Western / Hollywood","Fantasy / Sci-Fi","South East Asia","Indian / Bollywood","Christian / Worship / Gospel","Buddhism / Chanting / Mantra","Hinduism / Bhajan / Kirtan / Mantra","Islamic / Nasheed"]};
+const stylePrompts={
+"Buddhism / Chanting / Mantra":"Cinematic film, peaceful temple, monk chanting calmly, incense smoke, lotus, warm golden light, slow tracking shot",
+"Hinduism / Bhajan / Kirtan / Mantra":"Cinematic film, Hindu temple, diya lights, devotional bhajan, marigold, warm light, slow tracking shot",
+"Islamic / Nasheed":"Cinematic film, peaceful mosque, Islamic geometric pattern, crescent moon, calm light, slow tracking shot",
+"Christian / Worship / Gospel":"Cinematic film, warm light, emotional singer in church, slow tracking shot",
+"South East Asia":"Cinematic film, Iban longhouse, hornbill, batik, tropical light, slow tracking shot",
+"Indian / Bollywood":"Cinematic film, Bollywood dance, Diwali lights, colourful celebration, slow tracking shot"
+};
 let curCost=300,curLabel="15s 720p",curEng="Kling 4.0";
 function fillStyles(g){document.getElementById("styleSel").innerHTML=styles[g].map(s=>`<option>${s}</option>`).join("");}
 fillStyles("realistic");
-function sel(el,row){document.querySelectorAll("#"+row+" .opt").forEach(p=>p.classList.remove("active"));el.classList.add("active");}
+function sel(el,row){if(el.classList.contains("locked"))return;document.querySelectorAll("#"+row+" .opt").forEach(p=>p.classList.remove("active"));el.classList.add("active");}
 function selCost(el,row,c,l){sel(el,row);curCost=c;curLabel=l;updateCost();}
 function selEng(el,row,e){sel(el,row);curEng=e;if(e.includes("Remotion")){curCost=50;curLabel="Template";}else if(curCost===50){curCost=300;curLabel="15s 720p";}updateCost();}
 function updateCost(){document.getElementById("costBox").innerHTML=`Cost: ${curCost} Coins • ${curLabel} • ${curEng}<br><span style="font-weight:400;font-size:12px;opacity:.7">Shown BEFORE generate - like Kling.ai</span>`;}
-function setGroup(g,el){sel(el,"groupRow");fillStyles(g);}
+function setGroup(g,el){sel(el,"groupRow");fillStyles(g);checkReligious();}
 function setMode(m,el){sel(el,"modeRow");document.getElementById("imgBox").style.display=(m==="image"||m==="talking")?"block":"none";document.getElementById("songBox").style.display=m==="song"?"block":"none";document.getElementById("modeHint").innerText=m==="text"?"Text-to-Video: Type prompt, Kling invents scene.":m==="image"?"Image-to-Video: Upload image, Kling animates it.":m==="talking"?"Talking Photo: Upload portrait + song, lips sync to song.":"My Song: Video follows your song audio + lyrics.";if(m==="talking")document.getElementById("prompt").value="Talking portrait, lips sync to song, natural facial expression, warm light";}
-function gen(){alert("Generate Video - "+curCost+" Coins - "+curLabel+" - "+curEng+"\nReal app: Deduct coins -> Call Kling 4.0 / Veo API -> Poll -> Show video.");}
-const p=new URLSearchParams(location.search);if(p.get("style")){document.getElementById("prompt").value=p.get("style")+" style, "+document.getElementById("prompt").value;}
+function isReligiousStyle(){const v=(document.getElementById("styleSel").value||"").toLowerCase();return v.includes("buddhism")||v.includes("hinduism")||v.includes("islamic")||v.includes("nasheed")||v.includes("bhajan")||v.includes("kirtan");}
+function checkReligious(){
+  const gen=document.getElementById("audioGen"), song=document.getElementById("audioSong"), note=document.getElementById("religiousNote");
+  const style=document.getElementById("styleSel").value||"";
+  if(stylePrompts[style]) document.getElementById("prompt").value=stylePrompts[style];
+  if(isReligiousStyle()){
+    document.querySelectorAll("#audioRow .opt").forEach(b=>b.classList.remove("active"));
+    song.classList.add("active");
+    gen.classList.add("locked"); gen.innerText="🔊 Generate Audio - Locked";
+    note.style.display="block";
+  } else {
+    gen.classList.remove("locked"); gen.innerText="🔊 Generate Audio";
+    note.style.display="none";
+  }
+}
+function gen(){
+  if(isReligiousStyle()){
+    const active=document.querySelector("#audioRow .opt.active");
+    if(active && active.id==="audioGen"){alert("Locked: For Buddhism / Hinduism / Islamic, please use Use My Song. Generate Audio is disabled to keep chanting / mantra / nasheed respectful and correct.");return;}
+  }
+  alert("Generate Video - "+curCost+" Coins - "+curLabel+" - "+curEng+"\nReal app: Deduct coins -> Call Kling 4.0 / Veo API -> Poll -> Show video.");
+}
+// URL ?style= handling - maps slug to real style name
+const styleMap={"traditional-chinese":"Traditional Chinese","japanese-korean":"Japanese / Korean","western-hollywood":"Western / Hollywood","fantasy-scifi":"Fantasy / Sci-Fi","southeast-asia":"South East Asia","indian-bollywood":"Indian / Bollywood","christian-worship":"Christian / Worship / Gospel","christian":"Christian / Worship / Gospel","buddhism":"Buddhism / Chanting / Mantra","hinduism":"Hinduism / Bhajan / Kirtan / Mantra","islamic-nasheed":"Islamic / Nasheed","islamic":"Islamic / Nasheed"};
+const p=new URLSearchParams(location.search);
+if(p.get("style")){
+  const slug=p.get("style").toLowerCase();
+  const real=styleMap[slug];
+  if(real){
+    // Find which group contains it
+    for(const g in styles){ if(styles[g].includes(real)){ setGroup(g, document.querySelectorAll("#groupRow .opt")[Object.keys(styles).indexOf(g)]); break; } }
+    document.getElementById("styleSel").value=real;
+    checkReligious();
+  } else {
+    document.getElementById("prompt").value=p.get("style")+" style, "+document.getElementById("prompt").value;
+  }
+}
 </script>
 </body>
 </html>
