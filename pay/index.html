@@ -1,3 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - KalaVox | Coins & Movie</title>
+<link rel="icon" href="/logo.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh}
+.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
+.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
+.logo-text span{color:#a855f7}
+.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
+.wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
+.hero-logo{display:block;height:80px;width:80px;object-fit:cover;border-radius:18px;margin:10px auto 12px;box-shadow:0 10px 30px #a855f755}
+.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:34px;line-height:1.1;font-weight:900;margin:14px 0 8px}
+h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{opacity:.75;font-size:15px;line-height:1.6;max-width:600px;margin:0 auto}
+.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:22px;margin-top:20px;text-align:left}
+.box h2{font-size:18px;margin-bottom:10px;color:#d8b4fe}
+.box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
+label{font-size:13px;font-weight:700;opacity:.8;display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:14px;border-radius:12px;font-size:15px;outline:none}
+textarea{height:110px;resize:vertical;line-height:1.6}
+.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
+.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+.mini{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:14px;text-align:center;cursor:pointer}
+.mini.selected{border:2px solid #FFD700}
+.mini b{font-size:14px}.mini .price{font-size:20px;font-weight:900;margin:6px 0}.mini p{font-size:12px;opacity:.7}
+.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
+.paybox{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:16px;margin-top:14px}
+.qr{width:200px;height:200px;object-fit:contain;background:#fff;border-radius:12px;display:block;margin:10px auto}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
+<div class="wrap">
+<img src="/logo.png" class="hero-logo" alt="KalaVox">
+<span class="pill">Payment • Secure • Manual Confirmation</span>
+<h1>Pay With<br><em>Bank In / QR.</em></h1>
+<p class="sub">Choose Coins or Movie, pay to CAED xxx Sdn. Bhd, then send receipt. We confirm within 24 hours and add Coins / start Movie.</p>
+
+<div class="box">
+<h2>1. Choose Product</h2>
+<p>Tap to select - you can select multiple. Tap again to remove. Total adds up automatically. 1 Coin = RM0.10, 10 Coins = RM1.00. No subscription, no hidden fees.</p>
+<div class="grid" id="products">
+<div class="mini" data-name="KalaVox Coins - 100 Coins - RM10" data-price="RM10"><b>100 Coins</b><div class="price">RM10</div><p>For 5 AI Songs</p></div>
+<div class="mini" data-name="KalaVox Coins - 300 Coins - RM30" data-price="RM30"><b>300 Coins</b><div class="price">RM30</div><p>For 1 True AI Video 15s</p></div>
+<div class="mini" data-name="KalaVox Coins - 600 Coins - RM60" data-price="RM60"><b>600 Coins</b><div class="price">RM60</div><p>For 30 AI Songs</p></div>
+<div class="mini" data-name="KalaVox Coins - 1000 Coins - RM100" data-price="RM100"><b>1000 Coins</b><div class="price">RM100</div><p>For 2 True AI Videos</p></div>
+<div class="mini" data-name="KalaVox Coins - 3000 Coins - RM300" data-price="RM300"><b>3000 Coins</b><div class="price">RM300</div><p>For serious creators / studios</p></div>
+<div class="mini" data-name="Magic Box Add-On - 1 Edit - 600 Coins - RM60" data-price="RM60"><b>🪄 Magic Box - 1 Edit</b><div class="price">RM60</div><p>1 Edit = 1 Try only</p></div>
+<div class="mini" data-name="Magic Box Add-On - 5 Edits - 2700 Coins - RM270" data-price="RM270"><b>🪄 Magic Box - 5 Edits ⭐</b><div class="price">RM270</div><p>RM54 / edit • Save RM30</p></div>
+<div class="mini" data-name="Magic Box Add-On - 10 Edits - 5000 Coins - RM500" data-price="RM500"><b>🪄 Magic Box - 10 Edits</b><div class="price">RM500</div><p>RM50 / edit • Save RM100</p></div>
+<div class="mini" data-name="KalaVox Movie - Package 1 - Short - RM988" data-price="RM988"><b>Movie Pkg 1 - Short</b><div class="price">RM988</div><p>5 mins, 40 clips, 720p</p></div>
+<div class="mini" data-name="KalaVox Movie - Package 2 - Standard - RM1,988" data-price="RM1,988"><b>Movie Pkg 2 - Standard ⭐</b><div class="price">RM1,988</div><p>12 mins, 100 clips, 720p</p></div>
+<div class="mini" data-name="KalaVox Movie - Package 3 - Premium - RM2,988" data-price="RM2,988"><b>Movie Pkg 3 - Premium</b><div class="price">RM2,988</div><p>22 mins, 175 clips, 1080p</p></div>
+<div class="mini" data-name="KalaVox Movie - Custom Project" data-price="To be quoted"><b>Movie - Custom</b><div class="price">Custom</div><p>Longer than 22 mins</p></div>
+</div>
+<p style="margin-top:12px;font-size:13px;">Selected: <b id="selectedProduct">Please tap a product above</b></p>
+<p style="font-size:12px;opacity:.7;margin-top:6px">🪄 Magic Box: Paid Add-On only. 1 Edit = 1 Try, no free re-try for taste. Accepted: MP4, MOV, MKV, WebM, 3GP, Ogg (Subject to change).</p>
+</div>
+
+<div class="box">
+<h2>2. Pay - Online Bank In / QR</h2>
+<div class="paybox">
+<p><b>Bank:</b> CIMB Bank</p>
+<p><b>Account Name:</b> CAED xxx Sdn. Bhd</p>
+<p><b>Account Number:</b> XXXX - <!-- REPLACE XXXX WITH FULL NUMBER IN YOUR FILE ONLY, DO NOT SHARE IN CHAT --></p>
+<p><b>Amount:</b> <span id="payAmount">--</span> - Pay exact amount. Reference: Your Name + Product</p>
+<p style="font-size:12px;opacity:.6;margin-top:6px;">Example Reference: ALI - 300 Coins RM30 / ALI - Magic Box 1 Edit RM60</p>
+</div>
+<div class="paybox" style="text-align:center;">
+<p><b>Scan QR - DuitNow / CIMB QR</b></p>
+<img src="/qr-duitnow.png" class="qr" alt="CAED xxx Sdn Bhd - CIMB QR">
+<p style="font-size:12px;opacity:.6;">Pay to: CAED xxx Sdn. Bhd<br>If QR does not load, use Bank In details above.</p>
+</div>
+<p style="font-size:12px;opacity:.6;margin-top:10px;">⚠️ Only pay to CAED xxx Sdn. Bhd, CIMB Account shown above. KalaVox will never ask you to pay to a personal account.</p>
+</div>
+
+<div class="box">
+<h2>3. Send Receipt</h2>
+<p>After you pay, fill this form. We will check payment and confirm via Email / WhatsApp within 24 hours.</p>
+<form action="https://formspree.io/f/mnqedqpv" method="POST">
+<label>Your Name *</label>
+<input type="text" name="name" placeholder="Your full name - same as bank reference" required>
+<label>Your Email *</label>
+<input type="email" name="email" placeholder="you@example.com" required>
+<label>WhatsApp Number *</label>
+<input type="text" name="whatsapp" placeholder="e.g. 60123456789" required>
+<label>Product You Paid For *</label>
+<select name="product" id="productSelect">
+<option>KalaVox Coins - 100 Coins - RM10</option>
+<option>KalaVox Coins - 300 Coins - RM30</option>
+<option>KalaVox Coins - 600 Coins - RM60</option>
+<option>KalaVox Coins - 1000 Coins - RM100</option>
+<option>KalaVox Coins - 3000 Coins - RM300</option>
+<option>Magic Box Add-On - 1 Edit - 600 Coins - RM60</option>
+<option>Magic Box Add-On - 5 Edits - 2700 Coins - RM270</option>
+<option>Magic Box Add-On - 10 Edits - 5000 Coins - RM500</option>
+<option>KalaVox Movie - Package 1 - Short - RM988</option>
+<option>KalaVox Movie - Package 2 - Standard - RM1,988</option>
+<option>KalaVox Movie - Package 3 - Premium - RM2,988</option>
+<option>KalaVox Movie - Custom Project</option>
+</select>
+<label>Amount Paid (RM) *</label>
+<input type="text" name="amount" id="amountInput" placeholder="e.g. 30" required>
+<label>Bank Transaction Reference / Receipt No. *</label>
+<input type="text" name="transaction_ref" placeholder="e.g. 1234567890 / DuitNow Ref" required>
+<label>Payment Method *</label>
+<select name="payment_method"><option>Online Bank In - CIMB</option><option>QR - DuitNow / CIMB QR</option><option>ATM / CDM</option></select>
+<label>Message (Optional)</label>
+<textarea name="message" id="msg">Hi KalaVox team, I have paid. Please confirm my payment. Thank you!</textarea>
+<input type="hidden" name="_subject" value="KalaVox Payment - Receipt Submitted">
+<button class="btn btn-gold" type="submit">📩 I Have Paid - Send Receipt Details →</button>
+</form>
+<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px;line-height:1.6;">Please also WhatsApp your bank receipt screenshot to KalaVox for faster confirmation.<br>Do NOT share your bank password / OTP with anyone.</p>
+<a class="btn btn-dark" href="/contact/">Need Help? Contact Us →</a>
+</div>
+</div>
+<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
 var minis = document.querySelectorAll('#products .mini');
 var sel = document.getElementById('productSelect');
@@ -25,11 +152,9 @@ function updateTotal(){
   var label = chosen.join(' + ');
   selProd.textContent = label + ' - RM' + total;
   payAmt.textContent = 'RM' + total;
-  // Keep dropdown in sync - if 1 item, select it, if many, use first + note
   sel.value = chosen[0];
   amt.value = total;
   document.getElementById('msg').value = 'Hi KalaVox team, I have paid for: ' + label + ' - RM' + total + '. Transaction Ref: [PLEASE FILL]. Please confirm. Thank you!';
-  // Add a hidden combined field for Formspree
   var hidden = document.getElementById('combinedProducts');
   if(!hidden){
     hidden = document.createElement('input');
@@ -41,12 +166,11 @@ function updateTotal(){
 
 minis.forEach(function(m){
   m.addEventListener('click', function(){
-    m.classList.toggle('selected'); // tap again = remove
+    m.classList.toggle('selected');
     updateTotal();
   });
 });
 
-// Auto-select from ?pack= - FIXED: exact match, no more 300 -> 100 bug
 (function(){
   var p = new URLSearchParams(location.search).get('product') || new URLSearchParams(location.search).get('subject') || new URLSearchParams(location.search).get('pack');
   if(!p) return;
@@ -60,3 +184,5 @@ minis.forEach(function(m){
   updateTotal();
 })();
 </script>
+</body>
+</html>
