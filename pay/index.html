@@ -115,13 +115,19 @@ textarea{height:110px;resize:vertical;line-height:1.6}
 <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
 var minis = document.querySelectorAll('#products .mini');
-var sel = document.getElementById('productSelect');
 var amt = document.getElementById('amountInput');
 var selProd = document.getElementById('selectedProduct');
 var payAmt = document.getElementById('payAmount');
-
+var checksBox = document.getElementById('productChecks');
+minis.forEach(function(m, idx){
+  var name = m.getAttribute('data-name');
+  var label = document.createElement('label');
+  label.style.cssText = 'display:flex;gap:8px;align-items:center;margin:6px 0;font-weight:400;cursor:pointer';
+  label.innerHTML = '<input type="checkbox" name="product" value="' + name + '" data-idx="' + idx + '" style="width:auto;margin:0"> <span style="font-size:14px">' + name + '</span>';
+  checksBox.appendChild(label);
+});
+var checks = checksBox.querySelectorAll('input[type="checkbox"]');
 function parsePrice(p){ return parseFloat(String(p).replace('RM','').replace(',','')) || 0; }
-
 function updateTotal(){
   var chosen = [];
   var total = 0;
@@ -131,6 +137,7 @@ function updateTotal(){
       total += parsePrice(m.getAttribute('data-price'));
     }
   });
+  checks.forEach(function(c, i){ c.checked = minis[i].classList.contains('selected'); });
   if(chosen.length === 0){
     selProd.textContent = 'Please tap a product above';
     payAmt.textContent = '--';
@@ -140,34 +147,35 @@ function updateTotal(){
   var label = chosen.join(' + ');
   selProd.textContent = label + ' - RM' + total;
   payAmt.textContent = 'RM' + total;
-  sel.value = chosen[0];
   amt.value = total;
   document.getElementById('msg').value = 'Hi KalaVox team, I have paid for: ' + label + ' - RM' + total + '. Transaction Ref: [PLEASE FILL]. Please confirm. Thank you!';
   var hidden = document.getElementById('combinedProducts');
   if(!hidden){
     hidden = document.createElement('input');
     hidden.type = 'hidden'; hidden.name = 'products_combined'; hidden.id = 'combinedProducts';
-    sel.parentNode.appendChild(hidden);
+    checksBox.parentNode.appendChild(hidden);
   }
   hidden.value = label + ' - RM' + total;
 }
-
 minis.forEach(function(m){
   m.addEventListener('click', function(){
     m.classList.toggle('selected');
     updateTotal();
   });
 });
-
+checks.forEach(function(c, i){
+  c.addEventListener('change', function(){
+    minis[i].classList.toggle('selected', c.checked);
+    updateTotal();
+  });
+});
 (function(){
   var p = new URLSearchParams(location.search).get('product') || new URLSearchParams(location.search).get('subject') || new URLSearchParams(location.search).get('pack');
   if(!p) return;
   var map = {'100':'KalaVox Coins - 100 Coins - RM10','300':'KalaVox Coins - 300 Coins - RM30','600':'KalaVox Coins - 600 Coins - RM60','1000':'KalaVox Coins - 1000 Coins - RM100','3000':'KalaVox Coins - 3000 Coins - RM300','magic-1':'Magic Box Add-On - 1 Edit - 600 Coins - RM60','magic-5':'Magic Box Add-On - 5 Edits - 2700 Coins - RM270','magic-10':'Magic Box Add-On - 10 Edits - 5000 Coins - RM500'};
   if(map[p]) p = map[p];
   minis.forEach(function(m){
-    if(m.getAttribute('data-name') === p){
-      m.classList.add('selected');
-    }
+    if(m.getAttribute('data-name') === p){ m.classList.add('selected'); }
   });
   updateTotal();
 })();
