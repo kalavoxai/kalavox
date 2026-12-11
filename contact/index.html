@@ -35,7 +35,7 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 <img src="/logo.png" class="hero-logo" alt="KalaVox">
 <span class="pill">Contact Us • Enquiry Form • Reply in 24 Hours</span>
 <h1>Contact Us.<br><em>We Are Here To Help.</em></h1>
-<p class="sub">Enquiry about Coins, AI Music, Vocal Remover, Song Cover, AI Video or Movie? Send us a message. We reply within 24 hours.</p>
+<p class="sub">Enquiry about Coins, AI Music, Vocal Remover, Song Cover, AI Video, Magic Box or Movie? Send us a message. We reply within 24 hours.</p>
 <div class="box">
 <form action="https://formspree.io/f/xyejkvvp" method="POST">
 <label>Your Name *</label>
@@ -48,6 +48,10 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 <option>KalaVox Coins - 300 Coins - RM30</option>
 <option>KalaVox Coins - 600 Coins - RM60</option>
 <option>KalaVox Coins - 1000 Coins - RM100</option>
+<option>KalaVox Coins - 3000 Coins - RM300</option>
+<option>Magic Box Add-On - 1 Edit - 600 Coins - RM60</option>
+<option>Magic Box Add-On - 5 Edits - 2700 Coins - RM270</option>
+<option>Magic Box Add-On - 10 Edits - 5000 Coins - RM500</option>
 <option>KalaVox Movie - Package 1 - Short - RM988</option>
 <option>KalaVox Movie - Package 2 - Standard - RM1,988</option>
 <option>KalaVox Movie - Package 3 - Premium - RM2,988</option>
@@ -73,12 +77,24 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 <script>
 function fillMsg(){
 var v=document.getElementById('enquiry').value;
-document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. Please send me payment details. Thank you!';
+if(v==='General Question'){
+  document.getElementById('msg').value='Hi KalaVox team, I have a general question: [PLEASE WRITE YOUR QUESTION]. Thank you!';
+} else if(v==='Bug / Problem'){
+  document.getElementById('msg').value='Hi KalaVox team, I have a problem: [WHAT HAPPENED, WHICH PAGE, SCREENSHOT IF ANY]. My email: [YOUR EMAIL]. Thank you!';
+} else if(v==='Copyright / Takedown'){
+  document.getElementById('msg').value='Hi KalaVox team, Copyright / Takedown request:\n\n1. My name:\n2. Link to my original work:\n3. Link to KalaVox content:\n4. Proof of ownership:\n\nPlease review. Thank you!';
+} else if(v.indexOf('Magic Box')!==-1){
+  document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. 1 Edit = 1 Try, no free re-try for taste. Please send me payment details. Thank you!';
+} else {
+  document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. Please send me payment details. Thank you!';
+}
 }
 (function(){
-  var subject = new URLSearchParams(location.search).get('subject');
+  var subject = new URLSearchParams(location.search).get('subject') || new URLSearchParams(location.search).get('product') || new URLSearchParams(location.search).get('pack');
   if(!subject) return;
   var sel = document.getElementById('enquiry');
+  var map = {'100':'KalaVox Coins - 100 Coins - RM10','300':'KalaVox Coins - 300 Coins - RM30','600':'KalaVox Coins - 600 Coins - RM60','1000':'KalaVox Coins - 1000 Coins - RM100','3000':'KalaVox Coins - 3000 Coins - RM300','magic-1':'Magic Box Add-On - 1 Edit - 600 Coins - RM60','magic-5':'Magic Box Add-On - 5 Edits - 2700 Coins - RM270','magic-10':'Magic Box Add-On - 10 Edits - 5000 Coins - RM500'};
+  if(map[subject]) subject = map[subject];
   var found = false;
   for(var i=0;i<sel.options.length;i++){
     if(sel.options[i].value === subject || sel.options[i].text === subject){
@@ -86,14 +102,20 @@ document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. Please sen
     }
   }
   if(!found){
-    if(subject.indexOf('Package 1') !== -1) sel.value = 'KalaVox Movie - Package 1 - Short - RM988';
+    if(subject.indexOf('Magic Box')!==-1 && subject.indexOf('5 Edits')!==-1) sel.value = 'Magic Box Add-On - 5 Edits - 2700 Coins - RM270';
+    else if(subject.indexOf('Magic Box')!==-1 && subject.indexOf('10 Edits')!==-1) sel.value = 'Magic Box Add-On - 10 Edits - 5000 Coins - RM500';
+    else if(subject.indexOf('Magic Box')!==-1) sel.value = 'Magic Box Add-On - 1 Edit - 600 Coins - RM60';
+    else if(subject.indexOf('Package 1') !== -1) sel.value = 'KalaVox Movie - Package 1 - Short - RM988';
     else if(subject.indexOf('Package 2') !== -1) sel.value = 'KalaVox Movie - Package 2 - Standard - RM1,988';
     else if(subject.indexOf('Package 3') !== -1) sel.value = 'KalaVox Movie - Package 3 - Premium - RM2,988';
     else if(subject.indexOf('Movie') !== -1) sel.value = 'KalaVox Movie - Custom Project';
+    else if(subject.indexOf('3000 Coins') !== -1) sel.value = 'KalaVox Coins - 3000 Coins - RM300';
     else if(subject.indexOf('100 Coins') !== -1) sel.value = 'KalaVox Coins - 100 Coins - RM10';
     else if(subject.indexOf('300 Coins') !== -1) sel.value = 'KalaVox Coins - 300 Coins - RM30';
     else if(subject.indexOf('600 Coins') !== -1) sel.value = 'KalaVox Coins - 600 Coins - RM60';
     else if(subject.indexOf('1000 Coins') !== -1) sel.value = 'KalaVox Coins - 1000 Coins - RM100';
+    else if(subject.indexOf('Copyright') !== -1 || subject.indexOf('Takedown') !== -1) sel.value = 'Copyright / Takedown';
+    else if(subject.indexOf('Bug') !== -1) sel.value = 'Bug / Problem';
   }
   fillMsg();
 })();
