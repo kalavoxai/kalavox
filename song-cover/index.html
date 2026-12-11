@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Song Cover - Turn Any Song Into YOUR Cover | KalaVox</title>
+<title>Song Cover - Cover Art for Your Song | KalaVox</title>
 <link rel="icon" href="/logo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#08080f;z-index:100}
 .logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
-.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0px}
+.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
 .logo-text span{color:#a855f7}
 .topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
 .wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
@@ -20,104 +20,118 @@ h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px}
 h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .sub{opacity:.75;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto}
 .box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
+.box h2{font-size:19px;margin-bottom:10px;color:#d8b4fe}
+.box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
+.box ul{padding-left:18px;margin:8px 0}
 label{font-size:13px;font-weight:700;opacity:.8;display:block;margin:14px 0 6px}
-input,select{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:14px;border-radius:12px;font-size:15px;outline:none}
-.drop{border:2px dashed #a855f7;border-radius:16px;padding:24px;text-align:center;background:#0a0a15;cursor:pointer}
-.drop input{display:none}
-.subcat{font-size:12px;font-weight:800;letter-spacing:1px;color:#a855f7;margin:16px 0 8px;text-transform:uppercase}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:#1a1a2e;border:1px solid #333;padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer}
-.chip.active{background:#a855f7;border-color:#a855f7}
+input,select,textarea{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:13px;border-radius:12px;font-size:15px}
+textarea{min-height:70px;resize:vertical}
 .btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
+.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.opt{background:#1a1a2e;border:1px solid #2d2d44;color:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
+.opt.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:none}
+.chip{display:inline-block;background:#1a1a2e;border:1px solid #2d2d44;padding:6px 10px;border-radius:999px;font-size:12px;margin:4px 4px 0 0;cursor:pointer}
+.warn{background:#2a1a00;border:1px solid #f59e0b55;border-radius:14px;padding:14px;margin-top:14px}
 .result{display:none;background:#0a0a15;border:1px solid #a855f755;border-radius:16px;padding:18px;margin-top:16px;text-align:center}
-audio{width:100%;margin-top:10px}
+.cover-preview{width:100%;max-width:320px;border-radius:16px;margin:12px auto;display:block}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
+.balance{background:linear-gradient(135deg,#f59e0b,#a855f7);border-radius:18px;padding:16px;text-align:center;margin-top:20px}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
 <div class="wrap">
-<img src="/icon-cover.png" class="hero-logo" alt="KalaVox Song Cover">
-<span class="pill">Song Cover • Make It YOURS</span>
-<h1>Sing Any Song.<br><em>In YOUR Voice Style.</em></h1>
-<p class="sub">Upload a song, pick voice, pitch & tempo. KalaVox turns it into YOUR cover. 20 Free Coins to try = 1 free song. After that, buy Coins to continue. Coins: 50 Coins / song.</p>
+<img src="/icon-cover.png" class="hero-logo" alt="Song Cover">
+<span class="pill">Song Cover • Cover Art • For Every Song</span>
+<h1>Your Song Deserves<br><em>A Cover That Stops The Scroll.</em></h1>
+<p class="sub">Made your song in KalaVox? Or in Mureka / Suno / other AI Song App? Upload it here - or just type the title - KalaVox makes Cover Art for TikTok, Spotify, YouTube. First Cover FREE. After that 10 Coins = RM1.00 per cover, all 4 ratios included.</p>
+
+<div class="balance"><p style="font-size:13px;opacity:.85">YOUR BALANCE</p><b id="balanceText" style="font-size:24px">20 Coins</b><p style="font-size:13px;margin-top:4px">First Cover FREE (1 time) • After that 10 Coins / cover</p></div>
+
 <div class="box">
-<label>Upload Original Song (MP3 / WAV - Max 10 mins)</label>
-<div class="drop" onclick="document.getElementById('file').click()">
-<div style="font-size:32px">🎙️</div>
-<div style="font-weight:700;margin-top:8px" id="fileName">Tap to choose song file</div>
-<div style="font-size:12px;opacity:.6;margin-top:4px">Only upload songs you own / have rights to use</div>
-<input type="file" id="file" accept="audio/*" onchange="document.getElementById('fileName').innerText=this.files[0].name">
+<h2>🎨 Create Cover Art</h2>
+<label>1. Your Song - Optional</label>
+<p style="font-size:12px;opacity:.6">Upload your song to auto-fill title, or skip and type title below. We do NOT re-sing your song. We only make the Cover Art image.</p>
+<input type="file" id="songFile" accept="audio/*" onchange="document.getElementById('fileName').innerText=this.files[0].name">
+<p id="fileName" style="font-size:12px;opacity:.6;margin-top:6px">No file chosen - typing title is enough</p>
+
+<label>2. Song Title *</label>
+<input id="title" placeholder="e.g. Xiao Yu Goes To School">
+<label>Artist Name *</label>
+<input id="artist" placeholder="e.g. Xiao Yu">
+<label>3. Cover Style - Pick One</label>
+<div class="row" id="styleRow">
+<button class="opt active" onclick="sel(this,'styleRow')">Cinematic / Realistic</button>
+<button class="opt" onclick="sel(this,'styleRow')">Anime / Cartoon</button>
+<button class="opt" onclick="sel(this,'styleRow')">3D Pixar Style</button>
+<button class="opt" onclick="sel(this,'styleRow')">Watercolor / Painting</button>
+<button class="opt" onclick="sel(this,'styleRow')">Minimal / Typography</button>
+<button class="opt" onclick="sel(this,'styleRow')">Retro / Vintage</button>
+<button class="opt" onclick="sel(this,'styleRow')">Neon / Cyberpunk</button>
+<button class="opt" onclick="sel(this,'styleRow')">Cultural / Traditional</button>
 </div>
-<label>Voice Style - Pick One</label>
-<div class="subcat">👩 Female Voices</div>
-<div class="chips">
-<span class="chip active" onclick="pick(this)">Female - Pop</span><span class="chip" onclick="pick(this)">Female - Soft & Sweet</span><span class="chip" onclick="pick(this)">Female - Powerful</span><span class="chip" onclick="pick(this)">Female - Malay</span>
+
+<label>4. Describe Your Cover (Optional)</label>
+<textarea id="prompt" placeholder="e.g. A happy 11 year old girl with old backpack walking to school in Sarikei, morning light, hopeful, warm colours..."></textarea>
+<p style="margin-top:8px">Quick ideas: <span class="chip" onclick="setPrompt('Happy girl walking to school in Sarikei, morning light, hopeful, warm colours')">🎵 Sarikei School</span> <span class="chip" onclick="setPrompt('Emotional singer in church, warm golden light, peaceful')">💌 Church</span> <span class="chip" onclick="setPrompt('Festival dance, colourful, energetic, celebrate with friends')">🎉 Festival</span></p>
+
+<label>5. Ratios - All 4 Included In 1 Price</label>
+<div style="background:#0a0a15;border:1px solid #2d2d44;border-radius:12px;padding:12px;font-size:13px;line-height:1.8">
+✅ <b>1:1</b> - Spotify / Apple Music / Instagram Post<br>
+✅ <b>3:4</b> - Spotify Canvas / Poster<br>
+✅ <b>9:16</b> - TikTok / Reels / Shorts / Story<br>
+✅ <b>16:9</b> - YouTube Thumbnail<br>
+<span style="opacity:.6;font-size:12px">You get all 4 sizes in one generation. No extra charge per size.</span>
 </div>
-<div class="subcat">👨 Male Voices</div>
-<div class="chips">
-<span class="chip" onclick="pick(this)">Male - Pop</span><span class="chip" onclick="pick(this)">Male - Deep</span><span class="chip" onclick="pick(this)">Male - Rock</span><span class="chip" onclick="pick(this)">Male - Malay</span>
-</div>
-<div class="subcat">🎤 Special</div>
-<div class="chips">
-<span class="chip" onclick="pick(this)">Child</span><span class="chip" onclick="pick(this)">Duet</span><span class="chip" onclick="pick(this)">K-Pop Style</span><span class="chip" onclick="pick(this)">Anime</span>
-</div>
-<label>🎼 Pitch / Key - 15 Options</label>
-<select id="pitch">
-<option>Original Key - Keep Same</option>
-<option>Auto - Best For Voice (Recommended)</option>
-<option>+1 Semitone - Slightly Higher</option>
-<option>+2 Semitones - Higher</option>
-<option>+3 Semitones</option>
-<option>+4 Semitones</option>
-<option>+5 Semitones</option>
-<option>+6 Semitones - Much Higher</option>
-<option>-1 Semitone - Slightly Lower</option>
-<option>-2 Semitones - Lower</option>
-<option>-3 Semitones</option>
-<option>-4 Semitones</option>
-<option>-5 Semitones</option>
-<option>-6 Semitones - Much Lower</option>
-<option>Female to Male Key - Auto Shift Down</option>
-<option>Male to Female Key - Auto Shift Up</option>
-</select>
-<label>⏱️ Tempo / Speed - 11 Options</label>
-<select id="tempo">
-<option>Original Tempo - Keep Same</option>
-<option>0.75x - Very Slow / Ballad / Emotional</option>
-<option>0.85x - Slow / Chill</option>
-<option>0.90x - Slightly Slower</option>
-<option>0.95x - Almost Original</option>
-<option>1.05x - Slightly Faster</option>
-<option>1.10x - Faster / Upbeat</option>
-<option>1.25x - Fast / Dance</option>
-<option>1.50x - Very Fast / Chipmunk Fun</option>
-<option>Slower - Ballad Version (Auto)</option>
-<option>Faster - Upbeat Version (Auto)</option>
-<option>Keep Pitch - Change Tempo Only</option>
-</select>
-<button class="btn btn-gold" onclick="makeCover()">Make My Cover - 50 Coins →</button>
+
+<div class="warn"><p><b>⛔ Copyright-Safe:</b> No artist names of famous singers. No copyrighted logos / brands. Only your own song title + your artist name. KalaVox makes original Cover Art, not a copy.</p></div>
+<button class="btn btn-gold" id="genBtn" onclick="generate()">Generate Cover Art - First Cover FREE →</button>
+<p style="text-align:center;font-size:12px;margin-top:10px">First Cover FREE (1 time). After that 10 Coins = RM1.00 / cover. 10 Coins = RM1.00. Free = Watermark + Personal Use. Paid = No Watermark + Commercial Use.</p>
+
 <div class="result" id="result">
-<div style="font-size:32px">🎶</div>
-<h3 style="margin:8px 0">Your Cover Is Ready!</h3>
-<p style="opacity:.7;font-size:14px" id="resultText"></p>
-<audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
-<p style="font-size:12px;opacity:.6;margin-top:10px">Demo audio - Connect cover AI API for real covers.</p>
-<a href="/coins/" class="btn btn-gold" style="margin-top:12px">Need Coins? Buy Coins - From RM10 →</a>
+<h3 style="color:#4ade80">✅ Cover Art Ready!</h3>
+<p id="resultText" style="font-size:14px;opacity:.8;margin-top:6px"></p>
+<img src="/cover-demo.jpg" class="cover-preview" alt="Cover Art Preview">
+<p style="font-size:12px;opacity:.6">Preview - Real app: Shows your 4 ratios here</p>
+<button class="btn btn-gold" onclick="alert('Download started - All 4 ratios');return false">⬇ Download All 4 Ratios</button>
+<div style="background:#0a0a15;border:1px solid #2d2d44;border-radius:12px;padding:12px;margin-top:12px;text-align:left"><p style="font-size:13px"><b>💾 Keep Forever - Save to Your Own Storage:</b></p><p style="font-size:12px;opacity:.8;margin-top:6px;line-height:1.7">1. Tap Download above<br>2. Open Google Drive / Dropbox / iCloud<br>3. Upload to folder `KalaVox Covers`<br>4. Done - yours forever, even after KalaVox deletes its copy in 14 days</p></div>
+<p id="licenseInfo" style="font-size:12px;margin-top:8px;opacity:.7"></p>
 </div>
-<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px">20 Free Coins to try = 1 free song • Coins: 50 Coins / song • 10 Coins = RM1.00 • Only for songs you own / fair use. See <a href="/terms/" style="color:#a855f7">Terms</a>.</p>
 </div>
+
+<div class="box"><h2>©️ Copyright - Free vs Paid</h2><p><b>FREE - First Cover FREE:</b> Owner = KalaVox / CAED Heritage Sdn. Bhd. Personal only. Can share TikTok / IG with watermark. Cannot sell / monetize / ads / claim / remove watermark. Watermark: Small KalaVox logo corner + metadata Copyright KalaVox.</p><p style="margin-top:8px"><b>PAID - Bought Coins (10 Coins):</b> Owner = You. Full commercial. Can sell / monetize / ads / release on Spotify / DistroKid. No watermark, clean file. Proof: License Certificate PDF - Licensed to [email] on [date].</p><div class="warn"><p><b>⚠️ Removing watermark = breach.</b> License revoked, takedown + ban, coins set to 0.</p></div></div>
+
+<div class="box"><h2>🗂️ Housekeeping</h2><ul><li><b>Free:</b> Download personal copy within 14 days with KalaVox watermark.</li><li><b>Paid:</b> Download personal copy within 14 days with your personal logo.</li></ul><p style="margin-top:10px;font-size:13px"><b>Want to keep forever?</b> Save it to your own Google Drive / Dropbox / iCloud, or buy Extra Storage Add-On. After 14 days, KalaVox copy is deleted.</p></div>
+
+<div class="box"><h2>💰 Need Coins?</h2><p style="text-align:center">10 Coins = RM1.00 per cover. Buy 100 Coins for RM10, get 10 covers.</p><a class="btn btn-dark" href="/coins/">Buy Coins - From RM10 →</a><a class="btn btn-dark" href="/library/">📚 My Library</a></div>
+<div class="box"><h2>⭐ Why KalaVox Song Cover?</h2><p>✅ Works for KalaVox songs + Mureka / Suno / other AI songs<br>✅ All 4 ratios in 1 price - 1:1, 3:4, 9:16, 16:9<br>✅ No copyright risk - Original art, no re-singing<br>✅ Title + Artist Name on cover, ready for Spotify / TikTok<br>✅ Free = Watermark + Personal Use • Paid = No Watermark + Commercial Use<br>✅ Cheaper than others - RM1.00 vs $10/mo subscription</p></div>
 </div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
+<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
+
 <script>
-let voice='Female - Pop';
-function pick(el){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');voice=el.innerText;}
-function makeCover(){
-if(!document.getElementById('file').files[0]){alert('Please choose a song file first');return;}
-document.getElementById('resultText').innerText='Cover in style: '+voice+' • Pitch: '+document.getElementById('pitch').value+' • Tempo: '+document.getElementById('tempo').value;
-document.getElementById('result').style.display='block';
-document.getElementById('result').scrollIntoView({behavior:'smooth'});
+let coins=20, firstFreeUsed=false, isPaidUser=false;
+let blocked=["taylor swift","ed sheeran","justin bieber","ariana grande","blackpink","bts","coldplay","billie eilish","siti nurhaliza","yuna"];
+function sel(el,row){document.querySelectorAll("#"+row+" .opt").forEach(p=>p.classList.remove("active"));el.classList.add("active");}
+function setPrompt(t){document.getElementById('prompt').value=t;}
+function generate(){
+  let title=document.getElementById('title').value.trim();
+  let artist=document.getElementById('artist').value.trim();
+  if(!title||!artist){alert('Please type Song Title + Artist Name');return;}
+  let check=(title+' '+artist).toLowerCase();
+  for(let b of blocked){ if(check.includes(b)){ alert('⛔ Artist name not allowed: '+b); return; } }
+  let isFree = !firstFreeUsed;
+  if(!isFree && coins<10){ alert('Not enough Coins. Buy Coins.'); location.href='/coins/'; return; }
+  if(isFree){ firstFreeUsed=true; document.getElementById('genBtn').innerText='Generate Cover Art - 10 Coins →'; }
+  else { coins-=10; document.getElementById('balanceText').innerText=coins+' Coins'; isPaidUser=true; }
+  let btn=document.getElementById('genBtn'); btn.innerText='⏳ Generating...'; btn.disabled=true;
+  setTimeout(()=>{ btn.innerText= firstFreeUsed && !isPaidUser ? 'Generate Cover Art - 10 Coins →' : 'Generate Cover Art - 10 Coins →'; btn.disabled=false;
+    let r=document.getElementById('result'); r.style.display='block';
+    if(isPaidUser){ document.getElementById('resultText').innerText='"'+title+'" by '+artist+' - Clean files ready. You own it. All 4 ratios.'; document.getElementById('licenseInfo').innerText='License Certificate PDF available. Download within 14 days to keep.'; }
+    else { document.getElementById('resultText').innerText='"'+title+'" by '+artist+' - Watermarked preview. Personal use only. All 4 ratios.'; document.getElementById('licenseInfo').innerText='© KalaVox - Free Preview - Personal Use Only. Watermark included.'; }
+    r.scrollIntoView({behavior:'smooth'});
+  },1200);
 }
 </script>
 </body>
