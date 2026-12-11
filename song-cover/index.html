@@ -43,6 +43,9 @@ textarea{min-height:70px;resize:vertical}
 .ex-card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
 .ex-card p{padding:10px;font-size:13px;font-weight:700}
 .ex-card span{font-size:11px;opacity:.6;font-weight:400;display:block;margin-top:2px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+td,th{padding:10px;border-bottom:1px solid #23233a;text-align:left}
+th{color:#d8b4fe;font-size:13px}
 </style>
 </head>
 <body>
@@ -51,9 +54,9 @@ textarea{min-height:70px;resize:vertical}
 <img src="/icon-cover.png" class="hero-logo" alt="Song Cover">
 <span class="pill">Song Cover • Cover Art • For Every Song</span>
 <h1>Your Song Deserves<br><em>A Cover That Stops The Scroll.</em></h1>
-<p class="sub">Made your song in KalaVox? Or in Mureka / Suno / other AI Song App? Upload it here - or just type the title - KalaVox makes Cover Art for TikTok, Spotify, YouTube. First Cover FREE. After that 10 Coins = RM1.00 per cover, 1 image, 1 ratio.</p>
+<p class="sub">Made your song in KalaVox? Or in another AI Song App? Upload it here - or just type the title - KalaVox makes Cover Art for TikTok, Spotify, YouTube. First Cover FREE. After that 10 Coins = RM1.00 per cover, 1 image, 1 ratio.</p>
 
-<div class="balance"><p style="font-size:13px;opacity:.85">YOUR BALANCE</p><b id="balanceText" style="font-size:24px">20 Coins</b><p style="font-size:13px;margin-top:4px">First Cover FREE (1 time) • After that 10 Coins / cover</p></div>
+<div class="balance"><p style="font-size:13px;opacity:.85">YOUR BALANCE</p><b id="balanceText" style="font-size:24px">20 Coins</b><p style="font-size:13px;margin-top:4px">20 Coins = RM2.00 value • Enough for 2 Covers / 2 Songs</p></div>
 
 <div class="box">
 <h2>🎨 Create Cover Art</h2>
@@ -80,7 +83,7 @@ textarea{min-height:70px;resize:vertical}
 
 <label>4. Describe Your Cover (Optional)</label>
 <textarea id="prompt" placeholder="e.g. A happy girl walking to school in the morning, hopeful, warm colours..."></textarea>
-<p style="margin-top:8px">Quick ideas: <span class="chip" onclick="setPrompt('Sunset love song, warm orange sky, peaceful, hopeful')">🌅 Sunset Love</span> <span class="chip" onclick="setPrompt('Ocean waves, calm, dreamy, peaceful')">🌊 Ocean Calm</span> <span class="chip" onclick="setPrompt('City lights at night, energetic, fun with friends')">🌃 City Lights</span></p>
+<p style="margin-top:8px">Quick ideas: <span class="chip" onclick="setPrompt('Sunset love song in New Zealand, Lake Tekapo, Southern Alps, warm orange sky, peaceful, hopeful')">🌅 Sunset Love - New Zealand</span> <span class="chip" onclick="setPrompt('Ocean waves, calm, dreamy, peaceful')">🌊 Ocean Calm</span> <span class="chip" onclick="setPrompt('City lights at night, 6 diverse friends laughing together, energetic, fun, no alcohol, no bar')">🌃 City Lights - 6 People</span></p>
 
 <label>5. Ratio - Pick 1 - Default 9:16 Vertical</label>
 <div class="row" id="ratioRow">
@@ -110,18 +113,29 @@ textarea{min-height:70px;resize:vertical}
 <h2>✨ Examples - Tap To Use This Style</h2>
 <p style="font-size:13px">These are samples, not your files. Tap one to fill the form above, then change Title + Artist to yours and Generate.</p>
 <div class="ex-grid">
-<div class="ex-card" onclick="useExample('Sunset Love','Sunset love song, warm orange sky, peaceful, hopeful','Cinematic / Realistic')"><img src="/cover-sample-sunset.jpg" alt="Sunset Love"><p>Sunset Love<span>Cinematic / Realistic • 9:16</span></p></div>
+<div class="ex-card" onclick="useExample('Sunset Love','Sunset love song in New Zealand, Lake Tekapo, Southern Alps, warm orange sky, peaceful, hopeful','Cinematic / Realistic')"><img src="/cover-sample-sunset.jpg" alt="Sunset Love"><p>Sunset Love<span>New Zealand • Cinematic / Realistic • 9:16</span></p></div>
 <div class="ex-card" onclick="useExample('Ocean Calm','Ocean waves, calm, dreamy, peaceful','Watercolor / Painting')"><img src="/cover-sample-ocean.jpg" alt="Ocean Calm"><p>Ocean Calm<span>Watercolor / Painting • 9:16</span></p></div>
-<div class="ex-card" onclick="useExample('City Lights','City lights at night, energetic, fun with friends','Neon / Cyberpunk')"><img src="/cover-sample-city.jpg" alt="City Lights"><p>City Lights<span>Neon / Cyberpunk • 9:16</span></p></div>
+<div class="ex-card" onclick="useExample('City Lights','City lights at night, 6 diverse friends laughing together, energetic, fun, no alcohol, no bar','Neon / Cyberpunk')"><img src="/cover-sample-city.jpg" alt="City Lights"><p>City Lights<span>6 People • Neon / Cyberpunk • 9:16</span></p></div>
 <div class="ex-card" onclick="useExample('My First Song','A happy girl walking to school in the morning, hopeful, warm colours','Cinematic / Realistic')"><img src="/cover-sample-school.jpg" alt="My First Song"><p>My First Song<span>Cinematic / Realistic • 9:16</span></p></div>
 </div>
 <p style="font-size:12px;opacity:.6;margin-top:10px">Samples are for style preview only. They are NOT saved in My Library.</p>
 </div>
 
+<div class="box"><h2>💰 What Can Coins Do?</h2>
+<table>
+<tr><th>What</th><th>Coins</th><th>RM</th></tr>
+<tr><td>🎵 AI Music - 1 Song</td><td>10 Coins</td><td>RM1.00</td></tr>
+<tr><td>🎨 Song Cover - 1 Cover</td><td>10 Coins</td><td>RM1.00</td></tr>
+<tr><td>🎬 AI Video - 1 Video (15s)</td><td>30 Coins</td><td>RM3.00</td></tr>
+<tr><td>🎬 AI Video - 1 Video (30s)</td><td>50 Coins</td><td>RM5.00</td></tr>
+<tr><td>🎞️ Movie - 1 Scene</td><td>100 Coins</td><td>RM10.00</td></tr>
+</table>
+<p style="font-size:12px;margin-top:10px">First Song FREE (1 time) • First Cover FREE (1 time) • First Video FREE (1 time). After that, Coins apply.</p></div>
+
 <div class="box"><h2>🗂️ Housekeeping</h2><ul><li><b>Free:</b> Download personal copy within 14 days with KalaVox watermark.</li><li><b>Paid:</b> Download personal copy within 14 days with your personal logo.</li></ul><p style="margin-top:10px;font-size:13px"><b>Want to keep forever?</b> Save it to your own Google Drive / Dropbox / iCloud, or buy Extra Storage Add-On. After 14 days, KalaVox copy is deleted.</p></div>
 
 <div class="box"><h2>💰 Need Coins?</h2><p style="text-align:center">10 Coins = RM1.00 per cover. Buy 100 Coins for RM10, get 10 covers.</p><a class="btn btn-dark" href="/coins/">Buy Coins - From RM10 →</a><a class="btn btn-dark" href="/library/">📚 My Library - Your Files Only</a><p style="font-size:12px;opacity:.6;text-align:center;margin-top:8px">My Library shows only files YOU generated. Samples are NOT in My Library.</p></div>
-<div class="box"><h2>⭐ Why KalaVox Song Cover?</h2><p>✅ Works for KalaVox songs + Mureka / Suno / other AI songs<br>✅ Pick 1 ratio - 9:16 Vertical default for handphone, or 1:1, 3:4, 16:9<br>✅ No copyright risk - Original art, no re-singing<br>✅ Title + Artist Name on cover, ready for Spotify / TikTok<br>✅ Free = Watermark + Personal Use • Paid = No Watermark + Commercial Use<br>✅ Cheaper than others - RM1.00 vs $10/mo subscription<br>✅ You crop yourself - No KalaVox cropping, full control</p></div>
+<div class="box"><h2>⭐ Why KalaVox Song Cover?</h2><p>✅ Works for KalaVox songs + songs from any other AI Song App<br>✅ Pick 1 ratio - 9:16 Vertical default for handphone, or 1:1, 3:4, 16:9<br>✅ No copyright risk - Original art, no re-singing<br>✅ Title + Artist Name on cover, ready for Spotify / TikTok<br>✅ Free = Watermark + Personal Use • Paid = No Watermark + Commercial Use<br>✅ Cheaper than monthly subscriptions - pay RM1.00 per cover, not RM45 / month<br>✅ You crop yourself - No KalaVox cropping, full control</p></div>
 </div>
 <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
 
