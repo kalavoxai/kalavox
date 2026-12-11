@@ -46,7 +46,7 @@ textarea{min-height:70px;resize:vertical}
 <img src="/icon-cover.png" class="hero-logo" alt="Song Cover">
 <span class="pill">Song Cover • Cover Art • For Every Song</span>
 <h1>Your Song Deserves<br><em>A Cover That Stops The Scroll.</em></h1>
-<p class="sub">Made your song in KalaVox? Or in Mureka / Suno / other AI Song App? Upload it here - or just type the title - KalaVox makes Cover Art for TikTok, Spotify, YouTube. First Cover FREE. After that 10 Coins = RM1.00 per cover, all 4 ratios included.</p>
+<p class="sub">Made your song in KalaVox? Or in Mureka / Suno / other AI Song App? Upload it here - or just type the title - KalaVox makes Cover Art for TikTok, Spotify, YouTube. First Cover FREE. After that 10 Coins = RM1.00 per cover, 1 image, 1 ratio.</p>
 
 <div class="balance"><p style="font-size:13px;opacity:.85">YOUR BALANCE</p><b id="balanceText" style="font-size:24px">20 Coins</b><p style="font-size:13px;margin-top:4px">First Cover FREE (1 time) • After that 10 Coins / cover</p></div>
 
@@ -77,25 +77,25 @@ textarea{min-height:70px;resize:vertical}
 <textarea id="prompt" placeholder="e.g. A happy girl walking to school in the morning, hopeful, warm colours..."></textarea>
 <p style="margin-top:8px">Quick ideas: <span class="chip" onclick="setPrompt('Sunset love song, warm orange sky, peaceful, hopeful')">🌅 Sunset Love</span> <span class="chip" onclick="setPrompt('Ocean waves, calm, dreamy, peaceful')">🌊 Ocean Calm</span> <span class="chip" onclick="setPrompt('City lights at night, energetic, fun with friends')">🌃 City Lights</span></p>
 
-<label>5. Ratios - All 4 Included In 1 Price</label>
-<div style="background:#0a0a15;border:1px solid #2d2d44;border-radius:12px;padding:12px;font-size:13px;line-height:1.8">
-✅ <b>1:1</b> - Spotify / Apple Music / Instagram Post<br>
-✅ <b>3:4</b> - Spotify Canvas / Poster<br>
-✅ <b>9:16</b> - TikTok / Reels / Shorts / Story<br>
-✅ <b>16:9</b> - YouTube Thumbnail<br>
-<span style="opacity:.6;font-size:12px">You get all 4 sizes in one generation. No extra charge per size.</span>
+<label>5. Ratio - Pick 1 - Default 9:16 Vertical</label>
+<div class="row" id="ratioRow">
+<button class="opt active" onclick="sel(this,'ratioRow')">9:16 - TikTok / Reels / Shorts / Story</button>
+<button class="opt" onclick="sel(this,'ratioRow')">1:1 - Spotify / Apple Music / Instagram Post</button>
+<button class="opt" onclick="sel(this,'ratioRow')">3:4 - Spotify Canvas / Poster</button>
+<button class="opt" onclick="sel(this,'ratioRow')">16:9 - YouTube Thumbnail</button>
 </div>
+<p style="font-size:12px;opacity:.7;margin-top:8px">1 generation = 1 image in the ratio you picked. KalaVox does NOT crop. Download and crop it yourself in Photos / Canva / CapCut if you need another size. Want another ratio? Generate again (10 Coins).</p>
 
 <div class="warn"><p><b>⛔ Copyright-Safe:</b> No artist names of famous singers. No copyrighted logos / brands. Only your own song title + your artist name. KalaVox makes original Cover Art, not a copy.</p></div>
 <button class="btn btn-gold" id="genBtn" onclick="generate()">Generate Cover Art - First Cover FREE →</button>
-<p style="text-align:center;font-size:12px;margin-top:10px">First Cover FREE (1 time). After that 10 Coins = RM1.00 / cover. 10 Coins = RM1.00. Free = Watermark + Personal Use. Paid = No Watermark + Commercial Use.</p>
+<p style="text-align:center;font-size:12px;margin-top:10px">First Cover FREE (1 time). After that 10 Coins = RM1.00 / cover. 1 image, 1 ratio. Free = Watermark + Personal Use. Paid = No Watermark + Commercial Use.</p>
 
 <div class="result" id="result">
 <h3 style="color:#4ade80">✅ Cover Art Ready!</h3>
 <p id="resultText" style="font-size:14px;opacity:.8;margin-top:6px"></p>
 <img src="/cover-demo.jpg" class="cover-preview" alt="Cover Art Preview">
-<p style="font-size:12px;opacity:.6">Preview - Real app: Shows your 4 ratios here</p>
-<button class="btn btn-gold" onclick="alert('Download started - All 4 ratios');return false">⬇ Download All 4 Ratios</button>
+<p style="font-size:12px;opacity:.6">Preview - Real app: Shows your image in the ratio you picked</p>
+<button class="btn btn-gold" onclick="alert('Download started');return false">⬇ Download Cover Art</button>
 <div style="background:#0a0a15;border:1px solid #2d2d44;border-radius:12px;padding:12px;margin-top:12px;text-align:left"><p style="font-size:13px"><b>💾 Keep Forever - Save to Your Own Storage:</b></p><p style="font-size:12px;opacity:.8;margin-top:6px;line-height:1.7">1. Tap Download above<br>2. Open Google Drive / Dropbox / iCloud<br>3. Upload to folder `KalaVox Covers`<br>4. Done - yours forever, even after KalaVox deletes its copy in 14 days</p></div>
 <p id="licenseInfo" style="font-size:12px;margin-top:8px;opacity:.7"></p>
 </div>
@@ -104,14 +104,15 @@ textarea{min-height:70px;resize:vertical}
 <div class="box"><h2>🗂️ Housekeeping</h2><ul><li><b>Free:</b> Download personal copy within 14 days with KalaVox watermark.</li><li><b>Paid:</b> Download personal copy within 14 days with your personal logo.</li></ul><p style="margin-top:10px;font-size:13px"><b>Want to keep forever?</b> Save it to your own Google Drive / Dropbox / iCloud, or buy Extra Storage Add-On. After 14 days, KalaVox copy is deleted.</p></div>
 
 <div class="box"><h2>💰 Need Coins?</h2><p style="text-align:center">10 Coins = RM1.00 per cover. Buy 100 Coins for RM10, get 10 covers.</p><a class="btn btn-dark" href="/coins/">Buy Coins - From RM10 →</a><a class="btn btn-dark" href="/library/">📚 My Library</a></div>
-<div class="box"><h2>⭐ Why KalaVox Song Cover?</h2><p>✅ Works for KalaVox songs + Mureka / Suno / other AI songs<br>✅ All 4 ratios in 1 price - 1:1, 3:4, 9:16, 16:9<br>✅ No copyright risk - Original art, no re-singing<br>✅ Title + Artist Name on cover, ready for Spotify / TikTok<br>✅ Free = Watermark + Personal Use • Paid = No Watermark + Commercial Use<br>✅ Cheaper than others - RM1.00 vs $10/mo subscription</p></div>
+<div class="box"><h2>⭐ Why KalaVox Song Cover?</h2><p>✅ Works for KalaVox songs + Mureka / Suno / other AI songs<br>✅ Pick 1 ratio - 9:16 Vertical default for handphone, or 1:1, 3:4, 16:9<br>✅ No copyright risk - Original art, no re-singing<br>✅ Title + Artist Name on cover, ready for Spotify / TikTok<br>✅ Free = Watermark + Personal Use • Paid = No Watermark + Commercial Use<br>✅ Cheaper than others - RM1.00 vs $10/mo subscription<br>✅ You crop yourself - No KalaVox cropping, full control</p></div>
 </div>
 <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
 
 <script>
 let coins=20, firstFreeUsed=false, isPaidUser=false;
 let blocked=["taylor swift","ed sheeran","justin bieber","ariana grande","blackpink","bts","coldplay","billie eilish","siti nurhaliza","yuna"];
-function sel(el,row){document.querySelectorAll("#"+row+" .opt").forEach(p=>p.classList.remove("active"));el.classList.add("active");}
+let curRatio="9:16 - TikTok / Reels / Shorts / Story";
+function sel(el,row){document.querySelectorAll("#"+row+" .opt").forEach(p=>p.classList.remove("active"));el.classList.add("active");if(row==="ratioRow")curRatio=el.innerText;}
 function setPrompt(t){document.getElementById('prompt').value=t;}
 function generate(){
   let title=document.getElementById('title').value.trim();
@@ -126,8 +127,8 @@ function generate(){
   let btn=document.getElementById('genBtn'); btn.innerText='⏳ Generating...'; btn.disabled=true;
   setTimeout(()=>{ btn.innerText='Generate Cover Art - 10 Coins →'; btn.disabled=false;
     let r=document.getElementById('result'); r.style.display='block';
-    if(isPaidUser){ document.getElementById('resultText').innerText='"'+title+'" by '+artist+' - Clean files ready. You own it. All 4 ratios.'; document.getElementById('licenseInfo').innerText='License Certificate PDF available. Download within 14 days to keep.'; }
-    else { document.getElementById('resultText').innerText='"'+title+'" by '+artist+' - Watermarked preview. Personal use only. All 4 ratios.'; document.getElementById('licenseInfo').innerText='© KalaVox - Free Preview - Personal Use Only. Watermark included.'; }
+    if(isPaidUser){ document.getElementById('resultText').innerText='"'+title+'" by '+artist+' - '+curRatio+' - Clean file ready. You own it.'; document.getElementById('licenseInfo').innerText='License Certificate PDF available. Download within 14 days to keep.'; }
+    else { document.getElementById('resultText').innerText='"'+title+'" by '+artist+' - '+curRatio+' - Watermarked preview. Personal use only.'; document.getElementById('licenseInfo').innerText='© KalaVox - Free Preview - Personal Use Only. Watermark included.'; }
     r.scrollIntoView({behavior:'smooth'});
   },1200);
 }
