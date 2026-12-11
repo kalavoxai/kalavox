@@ -63,15 +63,15 @@ label{font-size:13px;font-weight:700;opacity:.8}
 <label style="display:block;margin-top:14px">Duration</label>
 <select id="dur"><option>30s Demo</option><option>60s</option><option selected>Full Song 2-3 mins</option></select>
 
-<div class="warn"><p><b>⛔ Copyright-Safe:</b> No artist names. No copyrighted lyrics. Only original ideas. Blocked prompts rejected.</p><p style="margin-top:6px;font-size:12px"><b>Honest labels:</b> <span class="badge ok">GUARANTEED</span> = KalaVox AI fully supports it. <span class="badge be">BEST EFFORT</span> = We send it as prompt text, KalaVox AI tries, quality may vary. You still get a song, but style / language may be close, not exact.</p></div>
+<div class="warn"><p><b>⛔ Copyright-Safe:</b> No artist names. No copyrighted lyrics. Only original ideas. Blocked prompts rejected.</p><p style="margin-top:6px;font-size:12px"><b>Honest labels:</b> <span class="badge ok">GUARANTEED</span> = API officially supports it. <span class="badge be">BEST EFFORT</span> = We send it as prompt text, model tries, quality may vary. You still get a song, but style / language may be close, not exact.</p></div>
 <button class="btn btn-gold" id="genBtn" onclick="generate()">Create Song - 20 Coins →</button>
-<p style="text-align:center;font-size:12px;margin-top:10px">20 Free Coins = 1 free song. 10 Coins = RM1.00. Free = Watermark + Personal Use. Paid = No Watermark + Commercial Use. Queue: 1 song at a time.</p>
+<p style="text-align:center;font-size:12px;margin-top:10px">20 Free Coins = 1 free song. 10 Coins = RM1.00. Free = Watermark + Personal Use. Paid = No Watermark + Commercial Use. Queue: 1 song at a time on Trial plan.</p>
 <div class="result" id="result"><h3 style="color:#4ade80">✅ Song Generated!</h3><p id="resultText"></p><p style="margin-top:8px"><b>File:</b> <span id="fileInfo"></span></p><button class="btn btn-gold" onclick="alert('Download started');return false">⬇ Download Song</button><p id="licenseInfo" style="font-size:12px;margin-top:8px;opacity:.7"></p></div>
 </div>
 
 <div class="box"><h2>©️ Copyright - Free vs Paid</h2><p><b>FREE - 20 Free Coins:</b> Owner = KalaVox / CAED Heritage Sdn. Bhd. Personal only. Can share TikTok / IG with watermark. Cannot sell / monetize / ads / claim / remove watermark. Watermark: Voice tag every 15s + metadata Copyright KalaVox.</p><p style="margin-top:8px"><b>PAID - Bought Coins:</b> Owner = You. Full commercial. Can sell / monetize / ads. No watermark, clean file. Proof: License Certificate PDF - Licensed to [email] on [date].</p><div class="warn"><p><b>⚠️ Removing watermark = breach.</b> License revoked, takedown + ban, coins set to 0.</p></div></div>
 
-<div class="box"><h2>🗂️ Housekeeping</h2><ul><li><b>Free:</b> Download within 14 days with KalaVox watermarked. After 14 days, server copy deleted.</li><li><b>Paid:</b> Kept forever on server. Download anytime, clean file, no watermark.</li></ul></div>
+<div class="box"><h2>🗂️ Housekeeping</h2><ul><li><b>Free:</b> Download within 14 days with KalaVox watermarked.</li><li><b>Paid:</b> Download within 30 days with your personal logo (optional).</li></ul></div>
 
 <div class="box"><h2>💰 Need Coins?</h2><p style="text-align:center">20 Coins = RM2.00 per song. Buy 100 Coins for RM10, get 5 songs.</p><a class="btn btn-dark" href="/coins/">Buy Coins - From RM10 →</a><a class="btn btn-dark" href="/library/">📚 My Library</a></div>
 <div class="box"><h2>⭐ Why KalaVox AI Music?</h2><p>✅ Original song - not copy, copyright safe<br>✅ 13 Core Styles + Custom Style Description<br>✅ 10 Guaranteed Languages + 30+ Best-Effort Languages<br>✅ Female / Male + Tone: Soft, Powerful, Soulful, Rap-style<br>✅ Free = Watermark + Personal Use • Paid = No Watermark + Commercial Use<br>✅ Ready for TikTok / Reels / YouTube</p></div>
@@ -99,7 +99,7 @@ function generate(){
   let btn=document.getElementById('genBtn'); btn.innerText='⏳ Generating... (Queue: 1 at a time)'; btn.disabled=true;
   setTimeout(()=>{ btn.innerText='Create Song - 20 Coins →'; btn.disabled=false;
     let r=document.getElementById('result'); r.style.display='block';
-    if(isPaidUser){ document.getElementById('resultText').innerText='Clean file ready. You own it. Full commercial license.'; document.getElementById('fileInfo').innerText='song.mp3 - Clean, No Watermark - Kept forever, download to keep'; document.getElementById('licenseInfo').innerText='License Certificate PDF available.'; }
+    if(isPaidUser){ document.getElementById('resultText').innerText='Clean file ready. You own it. Full commercial license.'; document.getElementById('fileInfo').innerText='song.mp3 - Clean, No Watermark - Link kept 30 days, download to keep'; document.getElementById('licenseInfo').innerText='License Certificate PDF available.'; }
     else { document.getElementById('resultText').innerText='Watermarked preview ready. Personal use only.'; document.getElementById('fileInfo').innerText='song.mp3 - Watermarked Preview - Link kept 14 days, download to keep'; document.getElementById('licenseInfo').innerText='© KalaVox - Free Preview - Personal Use Only. Watermark included.'; }
     r.scrollIntoView({behavior:'smooth'});
   },1500);
