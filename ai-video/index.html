@@ -36,6 +36,16 @@ th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #23233a}
 th{color:#d8b4fe;font-size:12px;letter-spacing:1px}
 td{opacity:.85}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
+/* NEW - Generator */
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.opt{background:#1a1a2e;border:1px solid #2d2d44;color:#fff;padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
+.opt.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:none}
+label{font-size:13px;opacity:.8;display:block;margin:14px 0 6px}
+input[type=text],textarea,select{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:12px;border-radius:12px;font-size:14px}
+textarea{min-height:80px;resize:vertical}
+.upload{border:2px dashed #2d2d44;border-radius:14px;padding:16px;text-align:center;font-size:13px;cursor:pointer}
+.cost{background:#1a1a2e;border:1px solid #f59e0b;border-radius:14px;padding:14px;text-align:center;font-weight:800;margin-top:14px}
+.story{border:1px solid #2d2d44;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -44,7 +54,8 @@ td{opacity:.85}
 <img src="/icon-video.png" class="hero-logo" alt="AI Video">
 <span class="pill">KalaVox AI Video • Template + True AI • Pay With Coins</span>
 <h1>Your Song.<br><em>Now A Movie.</em></h1>
-<p class="sub">Turn your song into a video. Template Video for TikTok / Reels - fast & cheap. True AI Video for cinematic clips - full AI generation. 20 Free Coins to try = 1 free song. After that, buy Coins to continue. Coins: Template 50 Coins, True AI from 300 Coins / 15s.</p>
+<p class="sub">Turn your song into a video. Template Video for TikTok / Reels - fast & cheap. True AI Video for cinematic clips - full AI generation. New user: 20 Free Coins total = 1 free song. After that, buy Coins to continue. Coins: Template 50 Coins, True AI from 300 Coins / 15s.</p>
+
 <div class="box">
 <h2>🎬 Two Types - Pick One</h2>
 <div class="grid">
@@ -52,6 +63,97 @@ td{opacity:.85}
 <div class="mini" style="border:2px solid #a855f7"><b>⭐ True AI Video</b><div class="price">From 300 Coins</div><p>From RM30.00</p><p>Full AI Generation<br>Cinematic, Lip-sync<br>Ultra-realistic, Pixar, Ink Art & more</p></div>
 </div>
 </div>
+
+<!-- NEW: GENERATOR - ADDED TO YOUR FILE -->
+<div class="box">
+<h2>✨ Create Video - Generator</h2>
+<p><b>1. Mode - Start From</b></p>
+<div class="row" id="modeRow">
+<button class="opt active" onclick="setMode('text',this)">📝 Text-to-Video</button>
+<button class="opt" onclick="setMode('image',this)">🖼️ Image-to-Video</button>
+<button class="opt" onclick="setMode('talking',this)">🎤 Talking Photo</button>
+<button class="opt" onclick="setMode('song',this)">🎵 My Song</button>
+</div>
+<p id="modeHint" style="font-size:13px">Text-to-Video: Type prompt, Kling invents scene.</p>
+<div id="imgBox" style="display:none">
+<label>Start Image</label><div class="upload" onclick="document.getElementById('f1').click()">📤 Upload Start Image - Cover / Portrait</div><input type="file" id="f1" hidden accept="image/*">
+<label>End Image - Optional</label><div class="upload" onclick="document.getElementById('f2').click()">📤 Upload End Image (optional)</div><input type="file" id="f2" hidden accept="image/*">
+</div>
+<div id="songBox" style="display:none">
+<label>Pick Song</label><select><option>🎵 爱不会匆匆走过 - My Song</option><option>🎵 Create in AI Music →</option></select>
+</div>
+
+<label>Prompt - Describe scene, action, camera, light</label>
+<textarea id="prompt">Cinematic film, warm light, emotional singer in church, slow tracking shot</textarea>
+
+<p><b>2. Style - 38 Styles</b></p>
+<div class="row" id="groupRow">
+<button class="opt active" onclick="setGroup('realistic',this)">Realistic</button>
+<button class="opt" onclick="setGroup('animation',this)">Animation</button>
+<button class="opt" onclick="setGroup('artistic',this)">Artistic</button>
+<button class="opt" onclick="setGroup('special',this)">Special</button>
+<button class="opt" onclick="setGroup('cultural',this)">Cultural</button>
+</div>
+<label>Style</label><select id="styleSel"></select>
+<p><a href="/ai-video-styles/" style="color:#a855f7;font-size:13px">View All 38 Styles →</a></p>
+
+<label>Camera - Like Kling.ai</label>
+<div class="row" id="camRow">
+<button class="opt active" onclick="sel(this,'camRow')">Tracking</button>
+<button class="opt" onclick="sel(this,'camRow')">Orbit</button>
+<button class="opt" onclick="sel(this,'camRow')">Zoom In</button>
+<button class="opt" onclick="sel(this,'camRow')">Pan Left</button>
+<button class="opt" onclick="sel(this,'camRow')">Crane</button>
+<button class="opt" onclick="sel(this,'camRow')">Static</button>
+</div>
+
+<label>Duration</label>
+<div class="row" id="durRow">
+<button class="opt" onclick="selCost(this,'durRow',50, 'Template')">5s - Template</button>
+<button class="opt" onclick="selCost(this,'durRow',150,'10s')">10s</button>
+<button class="opt active" onclick="selCost(this,'durRow',300,'15s 720p')">15s 720p</button>
+<button class="opt" onclick="selCost(this,'durRow',500,'15s 1080p')">15s 1080p</button>
+<button class="opt" onclick="selCost(this,'durRow',600,'30s 720p')">30s 720p</button>
+<button class="opt" onclick="selCost(this,'durRow',1000,'30s 1080p')">30s 1080p</button>
+</div>
+
+<label>Ratio</label>
+<div class="row" id="ratioRow">
+<button class="opt active" onclick="sel(this,'ratioRow')">9:16 TikTok</button>
+<button class="opt" onclick="sel(this,'ratioRow')">1:1</button>
+<button class="opt" onclick="sel(this,'ratioRow')">16:9 YouTube</button>
+</div>
+
+<label>Audio</label>
+<div class="row" id="audioRow">
+<button class="opt active" onclick="sel(this,'audioRow')">🎵 Use My Song</button>
+<button class="opt" onclick="sel(this,'audioRow')">🔊 Generate Audio</button>
+<button class="opt" onclick="sel(this,'audioRow')">🔇 Silent</button>
+</div>
+
+<label>Engine</label>
+<div class="row" id="engRow">
+<button class="opt active" onclick="selEng(this,'engRow','Kling 4.0')">Kling 4.0 - Main</button>
+<button class="opt" onclick="selEng(this,'engRow','Veo 3.1 Fast')">Veo 3.1 Fast - Realistic + Dialogue</button>
+<button class="opt" onclick="selEng(this,'engRow','Remotion Template')">Remotion - Template</button>
+</div>
+
+<label>Captions</label>
+<div class="row" id="capRow">
+<button class="opt active" onclick="sel(this,'capRow')">Captions ON</button>
+<button class="opt" onclick="sel(this,'capRow')">Captions OFF</button>
+</div>
+
+<div class="cost" id="costBox">Cost: 300 Coins • 15s 720p • Kling 4.0<br><span style="font-weight:400;font-size:12px;opacity:.7">Shown BEFORE generate - like Kling.ai</span></div>
+<button class="btn btn-gold" onclick="gen()">✨ Generate Video →</button>
+
+<p><b>Storyboard Preview - FREE Before Coins</b></p>
+<div class="story"><b>Scene 1 (0-5s):</b> Singer in church, warm light, tracking shot<br><b>Scene 2 (5-10s):</b> Close-up, emotional singing<br><b>Scene 3 (10-15s):</b> Wide shot, congregation, golden light</div>
+<label>Magic Box - Edit after generate</label>
+<input type="text" placeholder="e.g. Make intro shorter, Change scene 2 to beach...">
+<button class="btn btn-dark" onclick="alert('Magic Box edit - Runway / Kling Edit API')">🪄 Apply Edit</button>
+</div>
+
 <div class="box">
 <h2>💰 True AI Video - Price List</h2>
 <table><tr><th>DURATION</th><th>QUALITY</th><th>COINS</th><th>RM</th></tr>
@@ -80,5 +182,20 @@ td{opacity:.85}
 </div>
 </div>
 <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
+
+<script>
+const styles={realistic:["Photorealistic","Cinematic","Documentary","Vlog / UGC Style","Talking Head / AI Avatar","Fashion / Commercial"],animation:["2D Cartoon","Anime / Japanese Anime","3D Pixar / Disney Style","Claymation / Stop Motion","Donghua / Chinese Anime","Motion Graphics","Whiteboard Animation"],artistic:["Watercolor Painting","Pixel Art","Oil Painting","Cyberpunk / Neon","Ink Painting / Chinese Ink","Retro / Vintage","Paper-Cut","Surreal / Dreamy"],special:["Lyric Video","Screen Recording / Demo","Music Video","ASMR / Satisfying","Explainer Video","Time-Lapse / Hyperlapse","Slow Motion"],cultural:["Traditional Chinese","Japanese / Korean","Western / Hollywood","Fantasy / Sci-Fi","Horror / Thriller","Malaysian - Malay / Raya","Malaysian - Iban / Sarawak","Christian / Worship","Christmas / Holiday","Islamic / Nasheed"]};
+let curCost=300,curLabel="15s 720p",curEng="Kling 4.0";
+function fillStyles(g){document.getElementById("styleSel").innerHTML=styles[g].map(s=>`<option>${s}</option>`).join("");}
+fillStyles("realistic");
+function sel(el,row){document.querySelectorAll("#"+row+" .opt").forEach(p=>p.classList.remove("active"));el.classList.add("active");}
+function selCost(el,row,c,l){sel(el,row);curCost=c;curLabel=l;updateCost();}
+function selEng(el,row,e){sel(el,row);curEng=e;if(e.includes("Remotion")){curCost=50;curLabel="Template";}else if(curCost===50){curCost=300;curLabel="15s 720p";}updateCost();}
+function updateCost(){document.getElementById("costBox").innerHTML=`Cost: ${curCost} Coins • ${curLabel} • ${curEng}<br><span style="font-weight:400;font-size:12px;opacity:.7">Shown BEFORE generate - like Kling.ai</span>`;}
+function setGroup(g,el){sel(el,"groupRow");fillStyles(g);}
+function setMode(m,el){sel(el,"modeRow");document.getElementById("imgBox").style.display=(m==="image"||m==="talking")?"block":"none";document.getElementById("songBox").style.display=m==="song"?"block":"none";document.getElementById("modeHint").innerText=m==="text"?"Text-to-Video: Type prompt, Kling invents scene.":m==="image"?"Image-to-Video: Upload image, Kling animates it.":m==="talking"?"Talking Photo: Upload portrait + song, lips sync to song.":"My Song: Video follows your song audio + lyrics.";if(m==="talking")document.getElementById("prompt").value="Talking portrait, lips sync to song, natural facial expression, warm light";}
+function gen(){alert("Generate Video - "+curCost+" Coins - "+curLabel+" - "+curEng+"\nReal app: Deduct coins -> Call Kling 4.0 / Veo API -> Poll -> Show video.");}
+const p=new URLSearchParams(location.search);if(p.get("style")){document.getElementById("prompt").value=p.get("style")+" style, "+document.getElementById("prompt").value;}
+</script>
 </body>
 </html>
