@@ -58,9 +58,9 @@ textarea{min-height:70px;resize:vertical}
 <p id="fileName" style="font-size:12px;opacity:.6;margin-top:6px">No file chosen - typing title is enough</p>
 
 <label>2. Song Title *</label>
-<input id="title" placeholder="e.g. Xiao Yu Goes To School">
+<input id="title" placeholder="e.g. My First Song">
 <label>Artist Name *</label>
-<input id="artist" placeholder="e.g. Xiao Yu">
+<input id="artist" placeholder="e.g. Your Name">
 <label>3. Cover Style - Pick One</label>
 <div class="row" id="styleRow">
 <button class="opt active" onclick="sel(this,'styleRow')">Cinematic / Realistic</button>
@@ -74,8 +74,8 @@ textarea{min-height:70px;resize:vertical}
 </div>
 
 <label>4. Describe Your Cover (Optional)</label>
-<textarea id="prompt" placeholder="e.g. A happy 11 year old girl with old backpack walking to school in Sarikei, morning light, hopeful, warm colours..."></textarea>
-<p style="margin-top:8px">Quick ideas: <span class="chip" onclick="setPrompt('Happy girl walking to school in Sarikei, morning light, hopeful, warm colours')">🎵 Sarikei School</span> <span class="chip" onclick="setPrompt('Emotional singer in church, warm golden light, peaceful')">💌 Church</span> <span class="chip" onclick="setPrompt('Festival dance, colourful, energetic, celebrate with friends')">🎉 Festival</span></p>
+<textarea id="prompt" placeholder="e.g. A happy girl walking to school in the morning, hopeful, warm colours..."></textarea>
+<p style="margin-top:8px">Quick ideas: <span class="chip" onclick="setPrompt('Sunset love song, warm orange sky, peaceful, hopeful')">🌅 Sunset Love</span> <span class="chip" onclick="setPrompt('Ocean waves, calm, dreamy, peaceful')">🌊 Ocean Calm</span> <span class="chip" onclick="setPrompt('City lights at night, energetic, fun with friends')">🌃 City Lights</span></p>
 
 <label>5. Ratios - All 4 Included In 1 Price</label>
 <div style="background:#0a0a15;border:1px solid #2d2d44;border-radius:12px;padding:12px;font-size:13px;line-height:1.8">
@@ -126,7 +126,7 @@ function generate(){
   if(isFree){ firstFreeUsed=true; document.getElementById('genBtn').innerText='Generate Cover Art - 10 Coins →'; }
   else { coins-=10; document.getElementById('balanceText').innerText=coins+' Coins'; isPaidUser=true; }
   let btn=document.getElementById('genBtn'); btn.innerText='⏳ Generating...'; btn.disabled=true;
-  setTimeout(()=>{ btn.innerText= firstFreeUsed && !isPaidUser ? 'Generate Cover Art - 10 Coins →' : 'Generate Cover Art - 10 Coins →'; btn.disabled=false;
+  setTimeout(()=>{ btn.innerText='Generate Cover Art - 10 Coins →'; btn.disabled=false;
     let r=document.getElementById('result'); r.style.display='block';
     if(isPaidUser){ document.getElementById('resultText').innerText='"'+title+'" by '+artist+' - Clean files ready. You own it. All 4 ratios.'; document.getElementById('licenseInfo').innerText='License Certificate PDF available. Download within 14 days to keep.'; }
     else { document.getElementById('resultText').innerText='"'+title+'" by '+artist+' - Watermarked preview. Personal use only. All 4 ratios.'; document.getElementById('licenseInfo').innerText='© KalaVox - Free Preview - Personal Use Only. Watermark included.'; }
