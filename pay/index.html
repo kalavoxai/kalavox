@@ -46,7 +46,6 @@ textarea{height:110px;resize:vertical;line-height:1.6}
 <h1>Pay With<br><em>Bank In / QR.</em></h1>
 <p class="sub">Choose Coins or Movie, pay to CAED xxx Sdn. Bhd, then send receipt. We confirm within 24 hours and add Coins / start Movie.</p>
 
-<!-- STEP 1 - CHOOSE PRODUCT -->
 <div class="box">
 <h2>1. Choose Product</h2>
 <p>Tap to select. 1 Coin = RM0.10, 10 Coins = RM1.00. No subscription, no hidden fees.</p>
@@ -55,15 +54,19 @@ textarea{height:110px;resize:vertical;line-height:1.6}
 <div class="mini" data-name="KalaVox Coins - 300 Coins - RM30" data-price="RM30"><b>300 Coins</b><div class="price">RM30</div><p>For 1 True AI Video 15s</p></div>
 <div class="mini" data-name="KalaVox Coins - 600 Coins - RM60" data-price="RM60"><b>600 Coins</b><div class="price">RM60</div><p>For 30 AI Songs</p></div>
 <div class="mini" data-name="KalaVox Coins - 1000 Coins - RM100" data-price="RM100"><b>1000 Coins</b><div class="price">RM100</div><p>For 2 True AI Videos</p></div>
+<div class="mini" data-name="KalaVox Coins - 3000 Coins - RM300" data-price="RM300"><b>3000 Coins</b><div class="price">RM300</div><p>For serious creators / studios</p></div>
+<div class="mini" data-name="Magic Box Add-On - 1 Edit - 600 Coins - RM60" data-price="RM60"><b>🪄 Magic Box - 1 Edit</b><div class="price">RM60</div><p>1 Edit = 1 Try only</p></div>
+<div class="mini" data-name="Magic Box Add-On - 5 Edits - 2700 Coins - RM270" data-price="RM270"><b>🪄 Magic Box - 5 Edits ⭐</b><div class="price">RM270</div><p>RM54 / edit • Save RM30</p></div>
+<div class="mini" data-name="Magic Box Add-On - 10 Edits - 5000 Coins - RM500" data-price="RM500"><b>🪄 Magic Box - 10 Edits</b><div class="price">RM500</div><p>RM50 / edit • Save RM100</p></div>
 <div class="mini" data-name="KalaVox Movie - Package 1 - Short - RM988" data-price="RM988"><b>Movie Pkg 1 - Short</b><div class="price">RM988</div><p>5 mins, 40 clips, 720p</p></div>
 <div class="mini" data-name="KalaVox Movie - Package 2 - Standard - RM1,988" data-price="RM1,988"><b>Movie Pkg 2 - Standard ⭐</b><div class="price">RM1,988</div><p>12 mins, 100 clips, 720p</p></div>
 <div class="mini" data-name="KalaVox Movie - Package 3 - Premium - RM2,988" data-price="RM2,988"><b>Movie Pkg 3 - Premium</b><div class="price">RM2,988</div><p>22 mins, 175 clips, 1080p</p></div>
 <div class="mini" data-name="KalaVox Movie - Custom Project" data-price="To be quoted"><b>Movie - Custom</b><div class="price">Custom</div><p>Longer than 22 mins</p></div>
 </div>
 <p style="margin-top:12px;font-size:13px;">Selected: <b id="selectedProduct">Please tap a product above</b></p>
+<p style="font-size:12px;opacity:.7;margin-top:6px">🪄 Magic Box: Paid Add-On only. 1 Edit = 1 Try, no free re-try for taste. Accepted: MP4, MOV, MKV, WebM, 3GP, Ogg (Subject to change).</p>
 </div>
 
-<!-- STEP 2 - PAY -->
 <div class="box">
 <h2>2. Pay - Online Bank In / QR</h2>
 <div class="paybox">
@@ -71,7 +74,7 @@ textarea{height:110px;resize:vertical;line-height:1.6}
 <p><b>Account Name:</b> CAED xxx Sdn. Bhd</p>
 <p><b>Account Number:</b> XXXX - <!-- REPLACE XXXX WITH FULL NUMBER IN YOUR FILE ONLY, DO NOT SHARE IN CHAT --></p>
 <p><b>Amount:</b> <span id="payAmount">--</span> - Pay exact amount. Reference: Your Name + Product</p>
-<p style="font-size:12px;opacity:.6;margin-top:6px;">Example Reference: ALI - 300 Coins RM30</p>
+<p style="font-size:12px;opacity:.6;margin-top:6px;">Example Reference: ALI - 300 Coins RM30 / ALI - Magic Box 1 Edit RM60</p>
 </div>
 <div class="paybox" style="text-align:center;">
 <p><b>Scan QR - DuitNow / CIMB QR</b></p>
@@ -81,7 +84,6 @@ textarea{height:110px;resize:vertical;line-height:1.6}
 <p style="font-size:12px;opacity:.6;margin-top:10px;">⚠️ Only pay to CAED xxx Sdn. Bhd, CIMB Account shown above. KalaVox will never ask you to pay to a personal account.</p>
 </div>
 
-<!-- STEP 3 - SEND RECEIPT -->
 <div class="box">
 <h2>3. Send Receipt</h2>
 <p>After you pay, fill this form. We will check payment and confirm via Email / WhatsApp within 24 hours.</p>
@@ -98,6 +100,10 @@ textarea{height:110px;resize:vertical;line-height:1.6}
 <option>KalaVox Coins - 300 Coins - RM30</option>
 <option>KalaVox Coins - 600 Coins - RM60</option>
 <option>KalaVox Coins - 1000 Coins - RM100</option>
+<option>KalaVox Coins - 3000 Coins - RM300</option>
+<option>Magic Box Add-On - 1 Edit - 600 Coins - RM60</option>
+<option>Magic Box Add-On - 5 Edits - 2700 Coins - RM270</option>
+<option>Magic Box Add-On - 10 Edits - 5000 Coins - RM500</option>
 <option>KalaVox Movie - Package 1 - Short - RM988</option>
 <option>KalaVox Movie - Package 2 - Standard - RM1,988</option>
 <option>KalaVox Movie - Package 3 - Premium - RM2,988</option>
@@ -120,7 +126,6 @@ textarea{height:110px;resize:vertical;line-height:1.6}
 </div>
 <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
-// Tap product to auto-fill form + amount
 var minis = document.querySelectorAll('#products .mini');
 var sel = document.getElementById('productSelect');
 var amt = document.getElementById('amountInput');
@@ -139,7 +144,6 @@ minis.forEach(function(m){
     document.getElementById('msg').value = 'Hi KalaVox team, I have paid for: ' + name + ' - ' + price + '. Transaction Ref: [PLEASE FILL]. Please confirm. Thank you!';
   });
 });
-// Auto-select from ?product= or ?subject=
 (function(){
   var p = new URLSearchParams(location.search).get('product') || new URLSearchParams(location.search).get('subject') || new URLSearchParams(location.search).get('pack');
   if(!p) return;
@@ -147,6 +151,10 @@ minis.forEach(function(m){
   if(p === '300') p = '300 Coins';
   if(p === '600') p = '600 Coins';
   if(p === '1000') p = '1000 Coins';
+  if(p === '3000') p = '3000 Coins';
+  if(p === 'magic-1') p = 'Magic Box Add-On - 1 Edit';
+  if(p === 'magic-5') p = 'Magic Box Add-On - 5 Edits';
+  if(p === 'magic-10') p = 'Magic Box Add-On - 10 Edits';
   for(var i=0;i<minis.length;i++){
     if(minis[i].getAttribute('data-name').indexOf(p) !== -1 || p.indexOf(minis[i].getAttribute('data-name')) !== -1){ minis[i].click(); break; }
   }
