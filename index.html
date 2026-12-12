@@ -3,64 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KalaVox - Create Music. Make Video. Build Movie.</title>
+<title>KalaVox - AI Music, AI Video & Movie | Pay With Coins</title>
+<link rel="icon" href="/logo.png">
 <style>
-body{font-family:system-ui,sans-serif;background:#0a0a0f;color:#fff;margin:0;text-align:center}
-.hero{padding:64px 20px;background:linear-gradient(180deg,#1a0a2e,#0a0a0f)}
-.hero h1{font-size:38px;line-height:1.15;margin:10px 0}
-.hero p{opacity:.85;max-width:640px;margin:0 auto 22px;font-size:17px}
-.btn{display:inline-block;padding:14px 28px;border-radius:999px;background:#a855f7;color:#fff;text-decoration:none;font-weight:700;margin:6px}
-.btn2{background:#fff;color:#000}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1000px;margin:30px auto;padding:0 20px}
-.card{background:#15151f;border:1px solid #2a2a3a;border-radius:16px;padding:22px;text-align:left}
-.card h3{margin:0 0 8px}
-.card p{opacity:.75;font-size:14px}
-.card a{color:#c084fc;font-weight:700;text-decoration:none}
-.footer{opacity:.6;font-size:13px;padding:30px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh}
+.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#08080f;z-index:100}
+.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
+.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
+.logo-text span{color:#a855f7}
+.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
+.hero-bg{background:linear-gradient(rgba(8,8,15,.65),rgba(8,8,15,.95)),url('/hero-bg.jpg') center/cover no-repeat;padding:20px 0 40px;border-radius:0 0 30px 30px}
+.wrap{max-width:900px;margin:0 auto;padding:10px 20px 30px;text-align:center}
+.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
+h1{font-size:38px;line-height:1.1;font-weight:900;margin:16px 0 10px;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{opacity:.9;font-size:16px;line-height:1.6;max-width:620px;margin:0 auto;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
+.box h2{font-size:19px;margin-bottom:10px;color:#d8b4fe}
+.box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
+.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
+.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:32px}.box .grid{grid-template-columns:1fr 1fr !important}.box .grid .mini{padding:12px 8px}}
+.card{background:#0a0a15;border:1px solid #2d2d44;border-radius:20px;padding:20px;text-align:center}
+.card img{height:64px;width:64px;object-fit:cover;border-radius:14px;margin-bottom:10px}
+.card b{font-size:16px;display:block}
+.card p{font-size:13px;opacity:.7;margin:6px 0 12px;line-height:1.6}
+.card a{display:block;background:#1a1a2e;border:1px solid #2d2d44;color:#fff;text-decoration:none;padding:11px;border-radius:10px;font-weight:700;font-size:14px}
+.card a.gold{background:linear-gradient(135deg,#f59e0b,#a855f7);border:none;color:#fff}
+.card a.link{border:none;background:none;color:#a855f7;padding:6px}
+.mini{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:16px;text-align:center}
+.mini b{font-size:15px}.mini p{font-size:13px;opacity:.7;margin-top:4px;line-height:1.6}
+.mini .price{font-size:20px;font-weight:900;margin:8px 0}
+.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
+.box-icon{height:64px;width:64px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 12px}
+.style-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.style-pill{background:#0a0a15;border:1px solid #2d2d44;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;text-decoration:none}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+td,th{padding:10px;border-bottom:1px solid #23233a;text-align:left}
+th{color:#d8b4fe;font-size:13px}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
 
-<div class="hero">
-  <div style="font-size:13px;letter-spacing:2px;opacity:.7">KALAVOX.APP</div>
-  <h1>Create Music. Make Video.<br>Build Movie.</h1>
-  <p>AI Music, Cover, Video & Movie - Over 40 Languages - Commercial License</p>
-  <a class="btn" href="/ai-music/">🎵 Create Song - 20 Coins</a>
-  <a class="btn btn2" href="/movie/">🎬 Build Movie</a>
-  <p style="margin-top:14px;font-size:13px;opacity:.7">Mureka V9 + ElevenLabs • Veo 3.1 + Kling + Runway</p>
+<div class="hero-bg">
+<div class="wrap">
+<img src="/logo.png" class="hero-logo" alt="KalaVox">
+<h1>Create Music.<br><em>Make Video. Build Movie.</em></h1>
+<p class="sub">AI Music, Cover, Video &amp; Movie - Over 40 Languages - Commercial License<br><br>First Song FREE • First Cover FREE • First Video FREE. After that, buy Coins to continue. 10 Coins = RM1.00</p>
+<a class="btn btn-gold" href="/coins/" style="max-width:420px;margin:18px auto 0">Buy Coins - From RM10 →</a>
+</div>
 </div>
 
+<div class="wrap">
 <div class="grid">
-  <div class="card" style="border-color:#a855f7">
-    <h3>🎵 AI Music</h3>
-    <p>Create full songs in over 40 languages. Mureka V9 Main + ElevenLabs Backup. Commercial License.</p>
-    <a href="/ai-music/">Create Song →</a>
-  </div>
-  <div class="card">
-    <h3>🖼️ Cover Page</h3>
-    <p>Poster / Album Cover for your song. Lock your character face for video.</p>
-    <a href="/cover/">Create Cover →</a>
-  </div>
-  <div class="card">
-    <h3>🎥 AI Video</h3>
-    <p>Music Video / Trailer from your song + cover. Veo 3.1 + Kling.</p>
-    <a href="/ai-video/">Create Video →</a>
-  </div>
-  <div class="card">
-    <h3>🎬 AI Movie</h3>
-    <p>Build full movie from scenes. Stitch clips → Scene → Movie. Runway edit.</p>
-    <a href="/movie/">Build Movie →</a>
-  </div>
+<div class="card"><img src="/icon-ai-music.png" alt="AI Music"><b>AI Music</b><p>Original song from your idea. Style + Mood + Language.<br><b style="color:#fff">Coins: 10 Coins / song</b></p><a class="gold" href="/ai-music/">Create Song →</a></div>
+<div class="card"><img src="/icon-cover.png" alt="Song Cover"><b>Song Cover</b><p>Cover Art for your song - for Spotify &amp; TikTok.<br><b style="color:#fff">Coins: 10 Coins / cover</b></p><a class="gold" href="/song-cover/">Make Cover →</a></div>
+<div class="card"><img src="/icon-video.png" alt="AI Video"><b>AI Video</b><p>Template Video or True AI Video from your song.<br><b style="color:#fff">Coins: 30 Coins / 15s • 50 Coins / 30s</b></p><a class="gold" href="/ai-video/">Make Video →</a><a class="link" href="/ai-video-styles/">View All 38 Styles →</a></div>
+<div class="card"><img src="/icon-movie.png" alt="AI Movie"><b>AI Movie</b><p>From script to final film. Full movie production.<br><b style="color:#fff">From RM988</b></p><a class="gold" href="/movie/">Build Movie →</a></div>
 </div>
 
-<div style="padding:0 20px 10px">
-  <a class="btn" href="/coins/" style="background:#222">🪙 Buy Coins</a>
-  <a class="btn" href="/pro/" style="background:#222">⭐ Pro</a>
+<div class="box" style="text-align:center">
+<h2 style="text-align:center">🎬 AI Video Styles - 38 Styles</h2>
+<p style="text-align:center">Pick a style, KalaVox generates with True AI Video. Template Video included.</p>
+<div class="style-row">
+<a class="style-pill" href="/ai-video-styles/">🔵 Realistic - 6</a>
+<a class="style-pill" href="/ai-video-styles/">🟢 Animation - 7</a>
+<a class="style-pill" href="/ai-video-styles/">🟣 Artistic - 8</a>
+<a class="style-pill" href="/ai-video-styles/">🟠 Special - 7</a>
+<a class="style-pill" href="/ai-video-styles/">🌸 Cultural - 10</a>
+</div>
+<p style="text-align:center;margin-top:12px;font-size:13px">Cinematic • Anime • 3D Pixar • Lyric Video • Iban / Sarawak • Worship • + 32 more</p>
+<a class="btn btn-gold" href="/ai-video-styles/">Browse All 38 Styles →</a>
 </div>
 
-<div class="footer">
-  KalaVox.app • AI Music • Cover • AI Video • AI Movie
+<div class="box" style="text-align:center">
+<img src="/icon-coins.png" class="box-icon" alt="KalaVox Coins">
+<h2 style="text-align:center">KalaVox Coins - Simple. No Subscription.</h2>
+<p style="text-align:center">10 Coins = RM1.00, 1 Coin = RM0.10. Buy once, use anytime. No expiry, no monthly fee.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="mini"><b>100 Coins</b><div class="price">RM10</div><p>For 10 songs / covers</p></div>
+<div class="mini" style="border:2px solid #a855f7"><b>500 Coins</b><div class="price">RM45</div><p>Most Popular • Save RM5</p></div>
+<div class="mini"><b>1,000 Coins</b><div class="price">RM80</div><p>Best Value • Save RM20</p></div>
+<div class="mini"><b>2,500 Coins</b><div class="price">RM180</div><p>Studio • Save RM70</p></div>
+</div>
+<a class="btn btn-gold" href="/coins/">See All Coins Packs →</a>
 </div>
 
+<div class="box"><h2>💰 What Can Coins Do?</h2>
+<table>
+<tr><th>What</th><th>Coins</th><th>RM</th></tr>
+<tr><td>🎵 AI Music - 1 Song</td><td>10 Coins</td><td>RM1.00</td></tr>
+<tr><td>🎨 Song Cover - 1 Cover</td><td>10 Coins</td><td>RM1.00</td></tr>
+<tr><td>🎬 AI Video - 1 Video (15s)</td><td>30 Coins</td><td>RM3.00</td></tr>
+<tr><td>🎬 AI Video - 1 Video (30s)</td><td>50 Coins</td><td>RM5.00</td></tr>
+<tr><td>🎞️ Movie - 1 Scene</td><td>100 Coins</td><td>RM10.00</td></tr>
+</table>
+<p style="font-size:12px;margin-top:10px">First Song FREE (1 time) • First Cover FREE (1 time) • First Video FREE (1 time). After that, Coins apply.</p></div>
+
+<div class="box" style="text-align:center;background:linear-gradient(135deg,#1a1a2e,#2d1a4a)">
+<img src="/icon-movie.png" class="box-icon" alt="KalaVox Movie" style="width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 8px;">
+<h2 style="text-align:center">KalaVox Movie - Full Movie Production</h2>
+<p style="text-align:center">From script to final film. Choose your package.</p>
+<div style="background:rgba(255,255,255,0.06);border:1px solid #333;border-radius:12px;padding:12px;margin:12px 0;text-align:left;">
+<b>Package 1 - Short - RM988</b>
+<p style="font-size:13px;line-height:1.6;margin:6px 0;">- Up to 5 mins<br>- Up to 40 clips<br>- 720p HD<br>- Script + Scenes + Music + Voice + Editing</p>
+<a class="btn btn-gold" href="/movie/?pkg=1" style="display:block;text-align:center;">Choose Package 1 - RM988</a>
+</div>
+<div style="background:rgba(255,255,255,0.06);border:2px solid #FFD700;border-radius:12px;padding:12px;margin:12px 0;text-align:left;">
+<b>Package 2 - Standard - RM1,988 ⭐ MOST POPULAR</b>
+<p style="font-size:13px;line-height:1.6;margin:6px 0;">- Up to 12 mins<br>- Up to 100 clips<br>- 720p HD<br>- Script + Scenes + Music + Voice + Editing + Lip-sync</p>
+<a class="btn btn-gold" href="/movie/?pkg=2" style="display:block;text-align:center;">Choose Package 2 - RM1,988</a>
+</div>
+<div style="background:rgba(255,255,255,0.06);border:1px solid #333;border-radius:12px;padding:12px;margin:12px 0;text-align:left;">
+<b>Package 3 - Premium - RM2,988</b>
+<p style="font-size:13px;line-height:1.6;margin:6px 0;">- Up to 22 mins<br>- Up to 175 clips<br>- 1080p Full HD<br>- Script + Scenes + Music + Voice + Editing + Lip-sync Priority + Poster</p>
+<a class="btn btn-gold" href="/movie/?pkg=3" style="display:block;text-align:center;">Choose Package 3 - RM2,988</a>
+</div>
+<p style="text-align:center;font-size:12px;color:#aaa;">Over duration: +RM136 / min for 720p, +RM182 / min for 1080p<br>Longer than 22 mins: Private Meeting.</p>
+<a class="btn btn-gold" href="/movie/">See Movie Project →</a>
+</div>
+
+<div class="box">
+<h2>⭐ Why KalaVox?</h2>
+<p>✅ AI Music, Cover, Video &amp; Movie - Over 40 Languages - Commercial License</p>
+<p>✅ Add your own logo to the paid version</p>
+<p>✅ True AI Video with varieties of styles - Realistic/Live-Action, Animation, Artistic/Creative, Special/Trending, Cultural/Themed and many more</p>
+<p>✅ No monthly subscription, No hidden fees - Pay only when you create</p>
+<p>✅ First Song FREE • First Cover FREE • First Video FREE</p>
+<p>✅ One-stop &amp; user-friendly - AI Songs, Video, Movie making &amp; Editors, plus upload songs from any AI platform</p>
+</div>
+</div>
+ <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
 </body>
 </html>
