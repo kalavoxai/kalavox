@@ -30,6 +30,7 @@ export default async function handler(req, res) {
     });
     const rows = await r.json();
     if (!r.ok) {
+      console.error('SUPABASE SIGNUP ERROR', JSON.stringify(rows));
       const m = JSON.stringify(rows);
       if (m.includes('username')) return res.status(400).json({ error: 'User Name already taken' });
       if (m.includes('phone')) return res.status(400).json({ error: 'Phone already registered' });
