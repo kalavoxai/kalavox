@@ -1,52 +1,117 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sign & Share - KalaVox</title><link rel="icon" href="/logo.png">
+<title>Signup - KalaVox</title><link rel="icon" href="/logo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#08080f;color:#fff;min-height:100vh;padding:24px 16px}
-.wrap{max-width:460px;margin:0 auto;text-align:center}
-.logo{height:84px;width:84px;border-radius:18px;object-fit:cover}
-h1{font-size:32px;margin:16px 0 8px}h1 span{color:#a855f7}
-p{opacity:.8;line-height:1.6;font-size:14px}
-.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:22px;margin-top:20px;text-align:left}
+body{background:#08080f;color:#fff;min-height:100vh;padding:20px 16px}
+.wrap{max-width:680px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
+.logo img{height:44px;width:44px;border-radius:12px;object-fit:cover}.logo span{color:#a855f7}
+.pill{background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+h1{font-size:34px;margin:24px 0 8px;text-align:center}h1 span{color:#a855f7}
+.sub{text-align:center;opacity:.75;line-height:1.7;font-size:14px}
+.box{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:20px;margin-top:18px}
+.step{border:1px solid #2d2d44;border-radius:16px;padding:16px;margin-top:14px}
+.step h2{font-size:17px;color:#d8b4fe;line-height:1.5}
 label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
 input{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
-button{width:100%;padding:16px;border:0;border-radius:14px;margin-top:20px;font-weight:900;font-size:16px;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
-#msg{margin-top:14px;text-align:center;font-weight:700;line-height:1.6}
-a{color:#a855f7}
+button{width:100%;padding:15px;border:0;border-radius:12px;margin-top:14px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
+.btn-dark{background:#1a1a2e;border:1px solid #2d2d44}
+.btn-fb{background:#1877f2}
+#msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
+.note{font-size:13px;opacity:.7;line-height:1.7;margin-top:10px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.6}
+.check input{width:auto;margin-top:4px}
+.footer{text-align:center;opacity:.55;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
 </style></head><body>
 <div class="wrap">
-<a href="/"><img src="/logo.png" class="logo"></a>
-<h1>SIGN <span>&amp; SHARE</span></h1>
-<p>Sign up free. Share with friends.<br>Earn <b>1 Coin per friend</b> who signs up, max 10 Coins.</p>
-<div class="box">
-<form id="f">
-<label>User Name *</label><input name="username" required placeholder="e.g. ali123" autocomplete="username">
-<label>Full Name *</label><input name="full_name" required placeholder="Your full name" autocomplete="name">
-<label>Phone (WhatsApp) *</label><input name="phone" required placeholder="+60123456789" autocomplete="tel">
-<label>Email *</label><input name="email" type="email" required placeholder="you@email.com" autocomplete="email">
-<label>Password *</label><input name="password" type="password" required minlength="8" placeholder="Min. 8 characters" autocomplete="new-password">
-<button id="btn">SIGN UP FREE →</button>
+<div class="top">
+<a class="logo" href="/"><img src="/logo.png" alt="KalaVox">Kala<span>Vox</span></a>
+<a class="pill" href="/login/">Login</a>
+</div>
+<h1>GET 20 <span>FREE COINS</span></h1>
+<p class="sub">Complete all 3 mandatory steps. No duplicate Email, WhatsApp or Facebook.<br>20 Free Coins credited only after 1 + 2 + 3 complete.</p>
+<form class="box" id="signupForm">
+<label>Full Name</label><input name="full_name" required>
+<label>Username</label><input name="username" required placeholder="Choose username for login">
+<label>Password, minimum 10 characters, letter + number</label>
+<input name="password" type="password" required minlength="10" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{10,}" title="Minimum 10 characters, letter + number">
+<label>Referral Code, Optional</label><input name="ref" id="ref" placeholder="Friend referral code">
+<div class="step">
+<h2>1️⃣ Email Verification</h2>
+<label>Email</label><input name="email" type="email" required placeholder="you@email.com">
+<button type="button" class="btn-dark" onclick="sendCode('email')">Send Email Code</button>
+<label>Email Code</label><input name="email_code" inputmode="numeric" placeholder="Enter code from email">
+</div>
+<div class="step">
+<h2>2️⃣ WhatsApp OTP</h2>
+<label>WhatsApp Number</label><input name="phone" required placeholder="+60123456789">
+<button type="button" class="btn-dark" onclick="sendCode('whatsapp')">Send WhatsApp OTP</button>
+<label>WhatsApp OTP</label><input name="whatsapp_code" inputmode="numeric" placeholder="Enter OTP from WhatsApp">
+</div>
+<div class="step">
+<h2>3️⃣ Connect Facebook</h2>
+<p class="note">Facebook is identity check and permanent anchor, not main login. One Facebook per account.</p>
+<button type="button" class="btn-fb" onclick="connectFacebook()">Connect Facebook</button>
+<p class="note" id="fbStatus">❌ Facebook not connected yet</p>
+</div>
+<div class="step">
+<h2>Optional, Follow KalaVox</h2>
+<p class="note">Follow is optional, does not block coins. We cannot auto-follow for you.</p>
+<p class="note"><a href="https://www.facebook.com/kalavox.app" target="_blank" style="color:#a855f7">Facebook →</a> &nbsp; <a href="https://www.tiktok.com/@kalavox.app" target="_blank" style="color:#a855f7">TikTok →</a></p>
+</div>
+<label class="check"><input type="checkbox" required><span>I agree to <a href="/terms/" style="color:#a855f7">Terms</a> and <a href="/privacy/" style="color:#a855f7">Privacy</a>. Personal creations watermarked, Commercial requires Paid Coins.</span></label>
+<button id="submitBtn">Complete Signup, Claim 20 Free Coins</button>
 <div id="msg"></div>
 </form>
-</div>
-<p style="margin-top:16px"><a href="/">← Back to Home</a></p>
+<div class="footer">Already have account? <a href="/login/">Login →</a><br>© 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd.</div>
 </div>
 <script>
-const ref=new URLSearchParams(location.search).get('ref')||'';
-document.getElementById('f').onsubmit=async e=>{
-e.preventDefault();
-const btn=document.getElementById('btn'),msg=document.getElementById('msg');
-btn.disabled=true;btn.textContent='Please wait...';msg.textContent='';
-const data=Object.fromEntries(new FormData(e.target));data.ref=ref;
+let facebookConnected=false;
+const msg=document.getElementById('msg');
+const params=new URLSearchParams(location.search);
+if(params.get('ref'))document.getElementById('ref').value=params.get('ref');
+if(params.get('facebook')==='connected'){
+facebookConnected=true;
+document.getElementById('fbStatus').textContent='✅ Facebook connected';
+}
+function formData(){return Object.fromEntries(new FormData(document.getElementById('signupForm')))}
+async function sendCode(type){
+const data=formData();
 try{
-const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-const j=await r.json();
+const r=await fetch('/api/signup/send-'+type,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+const j=await r.json().catch(()=>({}));
+if(!r.ok)throw new Error(j.error||'Failed to send code');
+msg.style.color='#4ade80';
+msg.textContent=type==='email'?'✅ Email code sent':'✅ WhatsApp OTP sent';
+}catch(e){
+msg.style.color='#f59e0b';
+msg.textContent='Frontend ready. Backend send code not connected yet. '+e.message;
+}
+}
+function connectFacebook(){
+location.href='/api/auth/facebook?return=/signup/';
+}
+document.getElementById('signupForm').onsubmit=async e=>{
+e.preventDefault();
+if(!facebookConnected){
+msg.style.color='#f87171';
+msg.textContent='❌ Complete step 3, connect Facebook first';
+return;
+}
+const btn=document.getElementById('submitBtn');
+btn.disabled=true;btn.textContent='Verifying 1, 2, 3...';
+try{
+const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(formData())});
+const j=await r.json().catch(()=>({}));
 if(!r.ok)throw new Error(j.error||'Signup failed');
-msg.style.color='#4ade80';msg.innerHTML='✅ Account created!<br>Your share link:<br><a href="'+j.share_url+'">'+j.share_url+'</a>';
-e.target.reset();
-}catch(err){msg.style.color='#f87171';msg.textContent='❌ '+err.message}
-btn.disabled=false;btn.textContent='SIGN UP FREE →';
+msg.style.color='#4ade80';
+msg.innerHTML='✅ Signup complete. 20 Free Coins credited.<br><a href="/library/" style="color:#a855f7">Go Library →</a>';
+}catch(err){
+msg.style.color='#f59e0b';
+msg.textContent='Frontend ready. Backend /api/signup not connected yet. '+err.message;
+}finally{btn.disabled=false;btn.textContent='Complete Signup, Claim 20 Free Coins'}
 };
 </script></body></html>

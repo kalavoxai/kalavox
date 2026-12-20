@@ -1,272 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KalaVox AI Video - Your Song, Now A Movie | Coins</title>
-<link rel="icon" href="/logo.png">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Video - KalaVox</title><link rel="icon" href="/logo.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#08080f;z-index:100}
-.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
-.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
-.logo-text span{color:#a855f7}
-.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
-.wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
-.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
-.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
-h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px}
-h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{opacity:.75;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto}
-.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
-.box h2{font-size:19px;margin-bottom:10px;color:#d8b4fe}
-.box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
-.box ul{padding-left:18px;margin:8px 0}
-.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
-.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
-.btn-locked{background:#1a1a2e;border:1px solid #2d2d44;color:#888;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}}
-.mini{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:16px;text-align:center}
-.mini b{font-size:16px}.mini p{font-size:13px;opacity:.7;margin-top:4px;line-height:1.6}
-.mini .price{font-size:22px;font-weight:900;margin:8px 0}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #23233a}
-th{color:#d8b4fe;font-size:12px;letter-spacing:1px}
-td{opacity:.85}
-.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.opt{background:#1a1a2e;border:1px solid #2d2d44;color:#fff;padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
-.opt.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:none}
-.opt.locked{opacity:.3;pointer-events:none}
-label{font-size:13px;opacity:.8;display:block;margin:14px 0 6px}
-input[type=text],textarea,select{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:12px;border-radius:12px;font-size:14px}
-textarea{min-height:80px;resize:vertical}
-input:disabled{opacity:.4;cursor:not-allowed}
-.upload{border:2px dashed #2d2d44;border-radius:14px;padding:16px;text-align:center;font-size:13px;cursor:pointer}
-.cost{background:#1a1a2e;border:1px solid #f59e0b;border-radius:14px;padding:14px;text-align:center;font-weight:800;margin-top:14px}
-.story{border:1px solid #2d2d44;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.7}
-.warn{background:#2a1a00;border:1px solid #f59e0b55;border-radius:14px;padding:14px;margin-top:14px}
-</style>
-</head>
-<body>
-<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh;padding:20px 16px}.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
+.logo img{height:44px;width:44px;border-radius:12px;object-fit:cover}.logo span{color:#a855f7}
+.pill{background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+h1{font-size:34px;margin:24px 0 8px;text-align:center}h1 span{color:#a855f7}
+.sub{text-align:center;opacity:.75;line-height:1.6;font-size:14px}
+.box{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:20px;margin-top:18px}
+label{font-size:13px;font-weight:700;display:block;margin:16px 0 6px}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quality{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.toggle,.quality{grid-template-columns:1fr}}
+.toggle button,.quality button{padding:16px;border-radius:14px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-weight:900;cursor:pointer;line-height:1.6;text-align:left}
+.toggle button.active,.quality button.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
+.toggle small,.quality small{font-weight:500;opacity:.85}
+.submit{width:100%;padding:17px;border:0;border-radius:14px;margin-top:20px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
+#msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
+.preview{position:relative;background:linear-gradient(135deg,#312e81,#7c2d12);border-radius:18px;min-height:220px;margin-top:16px;display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden}
+.preview img{position:absolute;right:12px;bottom:12px;width:18%;min-width:110px}
+.note{font-size:13px;opacity:.7;line-height:1.7;margin-top:12px}
+.cost{text-align:center;font-size:18px;font-weight:900;margin-top:16px;color:#fbbf24}
+.warn{background:#3b2f0b;border:1px solid #f59e0b;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;margin-top:14px}
+.footer{text-align:center;opacity:.55;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+</style></head><body>
 <div class="wrap">
-<img src="/icon-video.png" class="hero-logo" alt="AI Video">
-<span class="pill">KalaVox AI Video • Template + True AI • Pay With Coins</span>
-<h1>Your Song.<br><em>Now A Movie.</em></h1>
-<p class="sub">Turn your song into a video. Template Video for TikTok / Reels - fast & cheap. True AI Video for cinematic clips - full AI generation. New user: 20 Free Coins total = 1 free song. After that, buy Coins to continue. Coins: Template 50 Coins, True AI from 300 Coins / 15s.</p>
-<div class="box">
-<h2>🎬 Two Types - Pick One</h2>
-<div class="grid">
-<div class="mini"><b>Template Video</b><div class="price">50 Coins</div><p>RM5.00</p><p>Lyric / Visualizer / Cover Art Video<br>For TikTok / Reels / Shorts<br>Fast - minutes</p></div>
-<div class="mini" style="border:2px solid #a855f7"><b>⭐ True AI Video</b><div class="price">From 300 Coins</div><p>From RM30.00</p><p>Full AI Generation<br>Cinematic, Lip-sync<br>Ultra-realistic, Pixar, Ink Art & more</p></div>
+<div class="top"><a class="logo" href="/"><img src="/logo.png" alt="KalaVox">Kala<span>Vox</span></a>
+<div><a class="pill" href="/library/">Library</a> <a class="pill" href="/coins/">Buy Coins</a></div></div>
+<h1>AI <span>VIDEO</span></h1>
+<p class="sub">Template 50 • Standard 15s 120 • Premium 15s 150 • Hero 8s 400 coins<br>Personal = Free Coins + watermark • Commercial = Paid Coins + clean / own logo</p>
+<form class="box" id="videoForm">
+<label>1. Video Title</label><input name="title" placeholder="My video title" required>
+<label>2. Prompt / Scene Description</label><textarea name="prompt" placeholder="Describe scene, character, movement, mood" required></textarea>
+<label>Upload Photo / Song (optional)</label><input type="file" name="media" accept="image/*,audio/*,.mp3">
+<label>Style</label>
+<select name="style"><option>Cinematic</option><option>Music Video</option><option>Anime</option><option>Realistic</option><option>Product Ad</option></select>
+<label>3. Quality / Cost</label>
+<div class="quality" id="qualityToggle">
+<button type="button" class="active" data-quality="template" data-cost="50">Template Video<br><small>50 coins, fast template</small></button>
+<button type="button" data-quality="standard" data-cost="120">Standard Video 15s<br><small>120 coins</small></button>
+<button type="button" data-quality="premium" data-cost="150">Premium Video 15s ⭐<br><small>150 coins, better quality</small></button>
+<button type="button" data-quality="hero" data-cost="400">Hero Video 8s 🏆<br><small>400 coins, best quality</small></button>
 </div>
+<label>4. Licence, Coins Cannot Mix</label>
+<div class="toggle" id="licenceToggle">
+<button type="button" class="active" data-licence="personal">🎁 Personal<br><small>Free Coins<br>KalaVox watermark</small></button>
+<button type="button" data-licence="commercial">🪙 Commercial<br><small>Paid Coins<br>Clean / own logo</small></button>
 </div>
-<div class="box">
-<h2>✨ Create Video - Generator</h2>
-<p><b>1. Mode - Start From</b></p>
-<div class="row" id="modeRow">
-<button class="opt active" onclick="setMode('text',this)">📝 Text-to-Video</button>
-<button class="opt" onclick="setMode('image',this)">🖼️ Image-to-Video</button>
-<button class="opt" onclick="setMode('talking',this)">🎤 Talking Photo</button>
-<button class="opt" onclick="setMode('song',this)">🎵 My Song</button>
+<div class="preview">🎬<img id="wm" src="/watermark.svg" alt="KalaVox watermark"></div>
+<p class="note" id="licenceNote">Personal preview: watermark bottom-right, cannot move/remove.</p>
+<div class="warn">⚠️ Video kept 24 hours only, Personal and Commercial. Download and save your own copy immediately.</div>
+<div class="cost" id="costText">Deduct: 50 Free Coins</div>
+<button class="submit" id="submitBtn">Generate Video - 50 Coins</button>
+<div id="msg"></div>
+<p class="note">Free Coins normally max 40, video tiers usually need Paid Coins or bonus. Deduct on submit, auto refund if system fail. Subjective dislike no refund.</p>
+</form>
+<div class="footer"><a href="/">Home</a> • <a href="/ai-music/">AI Music</a> • <a href="/song-cover/">Song Cover</a> • <a href="/library/">Library</a><br>© 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd.</div>
 </div>
-<p id="modeHint" style="font-size:13px">Text-to-Video: Type prompt, KalaVox AI invents scene.</p>
-<div id="imgBox" style="display:none">
-<label>Start Image</label><div class="upload" onclick="document.getElementById('f1').click()">📤 Upload Start Image - Cover / Portrait</div><input type="file" id="f1" hidden accept="image/*">
-<label>End Image - Optional</label><div class="upload" onclick="document.getElementById('f2').click()">📤 Upload End Image (optional)</div><input type="file" id="f2" hidden accept="image/*">
-</div>
-<div id="songBox" style="display:none">
-<label>Pick Song</label><select><option>🎵 爱不会匆匆走过 - My Song</option><option>🎵 Create in AI Music →</option></select>
-</div>
-<label>Prompt - Describe scene, action, camera, light</label>
-<textarea id="prompt">Cinematic film, warm light, emotional singer in church, slow tracking shot</textarea>
-<p><b>2. Style - 38 Styles</b></p>
-<div class="row" id="groupRow">
-<button class="opt active" onclick="setGroup('realistic',this)">Realistic</button>
-<button class="opt" onclick="setGroup('animation',this)">Animation</button>
-<button class="opt" onclick="setGroup('artistic',this)">Artistic</button>
-<button class="opt" onclick="setGroup('special',this)">Special</button>
-<button class="opt" onclick="setGroup('cultural',this)">Cultural</button>
-</div>
-<label>Style</label><select id="styleSel" onchange="checkReligious()"></select>
-<p><a href="/ai-video-styles/" style="color:#a855f7;font-size:13px">View All 38 Styles →</a></p>
-<label>Camera</label>
-<div class="row" id="camRow">
-<button class="opt active" onclick="sel(this,'camRow')">Tracking</button>
-<button class="opt" onclick="sel(this,'camRow')">Orbit</button>
-<button class="opt" onclick="sel(this,'camRow')">Zoom In</button>
-<button class="opt" onclick="sel(this,'camRow')">Pan Left</button>
-<button class="opt" onclick="sel(this,'camRow')">Crane</button>
-<button class="opt" onclick="sel(this,'camRow')">Static</button>
-</div>
-<label>Duration</label>
-<div class="row" id="durRow">
-<button class="opt" onclick="selCost(this,'durRow',50, 'Template')">5s - Template</button>
-<button class="opt" onclick="selCost(this,'durRow',150,'10s')">10s</button>
-<button class="opt active" onclick="selCost(this,'durRow',300,'15s 720p')">15s 720p</button>
-<button class="opt" onclick="selCost(this,'durRow',500,'15s 1080p')">15s 1080p</button>
-<button class="opt" onclick="selCost(this,'durRow',600,'30s 720p')">30s 720p</button>
-<button class="opt" onclick="selCost(this,'durRow',1000,'30s 1080p')">30s 1080p</button>
-</div>
-<label>Ratio</label>
-<div class="row" id="ratioRow">
-<button class="opt active" onclick="sel(this,'ratioRow')">9:16 TikTok</button>
-<button class="opt" onclick="sel(this,'ratioRow')">1:1</button>
-<button class="opt" onclick="sel(this,'ratioRow')">16:9 YouTube</button>
-</div>
-<label>Audio</label>
-<div class="row" id="audioRow">
-<button class="opt active" id="audioSong" onclick="sel(this,'audioRow')">🎵 Use My Song</button>
-<button class="opt" id="audioGen" onclick="sel(this,'audioRow')">🔊 Generate Audio</button>
-<button class="opt" id="audioSilent" onclick="sel(this,'audioRow')">🔇 Silent</button>
-</div>
-<p id="religiousNote" style="display:none;color:#f59e0b;font-size:13px;margin-top:6px">⚠️ Religious style: Audio locked to Use My Song. KalaVox AI will not generate chanting / mantra / nasheed - to keep it respectful and correct.</p>
-<label>Captions</label>
-<div class="row" id="capRow">
-<button class="opt active" onclick="sel(this,'capRow')">Captions ON</button>
-<button class="opt" onclick="sel(this,'capRow')">Captions OFF</button>
-</div>
-<div class="cost" id="costBox">Cost: 300 Coins • 15s 720p<br><span style="font-weight:400;font-size:12px;opacity:.7">Shown BEFORE generate</span></div>
-<button class="btn btn-gold" onclick="gen()">✨ Generate Video →</button>
-<p><b>Storyboard Preview - FREE Before Coins</b></p>
-<div class="story" id="storyBox"><b>Scene 1 (0-5s):</b> Singer in church, warm light, tracking shot<br><b>Scene 2 (5-10s):</b> Close-up, emotional singing<br><b>Scene 3 (10-15s):</b> Wide shot, congregation, golden light</div>
-</div>
-
-<div class="box" id="magicBox">
-<h2>🪄 Magic Box - Video Edit - Paid Add-On Only</h2>
-<p style="font-size:13px">Free users: Generate Video only. Magic Box locked.</p>
-<p style="font-size:13px;margin-top:6px"><b>1 Edit = 600 Coins (RM60) = 1 Try only.</b> Coins deducted before generate. No free re-try for taste. If no video is returned due to technical error, 1 technical retry only.</p>
-<label>Upload Your Video</label>
-<input type="file" id="magicFile" accept=".mp4,.mov,.mkv,.webm,.3gp,.ogg,.ogv" onchange="checkMagicFile(this)">
-<p style="font-size:12px;opacity:.7;margin-top:6px">Accepted: MP4, MOV, MKV, WebM, 3GP, Ogg (Subject to change). Max 16MB, 2-30 seconds, up to 1080p, 30 FPS. AVI / WMV / FLV not accepted.</p>
-<p id="magicError" style="display:none;color:#f87171;font-size:13px;margin-top:6px"></p>
-<label>Edit Instruction</label>
-<input type="text" id="magicPrompt" placeholder="e.g. Change scene 2 to beach, keep same person...">
-<div class="warn"><p><b>⚠️ Magic Box Disclaimer - Please read:</b></p><ul style="margin-top:8px"><li>Upload only your own video or a KalaVox-generated video. You must own the rights.</li><li>No copyrighted movie / TV / music video / other creator's video.</li><li>No private / family video of other people without permission.</li><li>Accepted only: MP4, MOV, MKV, WebM, 3GP, Ogg (Subject to change).</li><li>1 Edit = 1 Try, 600 Coins deducted upfront, no free re-try for taste.</li><li>File deleted after 24 hours. Download within 24 hours to keep it.</li><li>KalaVox is not liable for videos you upload without rights. Account may be banned for copyright upload.</li></ul></div>
-<label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:12px;line-height:1.6;cursor:pointer"><input type="checkbox" id="magicAgree" style="width:auto;margin-top:3px"><span>I confirm this is my own video or a KalaVox-generated video. I own the rights. I have read the disclaimer above.</span></label>
-<button class="btn btn-gold" id="magicBtn" onclick="applyMagic()">🪄 Apply Edit - 600 Coins (1 Try)</button>
-<p id="magicLockedMsg" style="display:none;text-align:center;font-size:13px;margin-top:10px">🔒 Magic Box - Paid Only. Buy the Magic Box Add-On in Coins to unlock.</p>
-</div>
-
-<div class="box">
-<h2>💰 True AI Video - Price List</h2>
-<p style="font-size:13px;opacity:.7">This is what it costs to create - Coins you spend. To buy Coins, go to Coins page.</p>
-<table><tr><th>DURATION</th><th>QUALITY</th><th>COINS</th><th>RM</th></tr>
-<tr><td>15s</td><td>720p</td><td><b>300 Coins</b></td><td>RM30.00</td></tr>
-<tr><td>15s</td><td>1080p</td><td><b>500 Coins</b></td><td>RM50.00</td></tr>
-<tr><td>30s</td><td>720p</td><td><b>600 Coins</b></td><td>RM60.00</td></tr>
-<tr><td>30s</td><td>1080p</td><td><b>1000 Coins</b></td><td>RM100.00</td></tr>
-<tr><td>Template</td><td>-</td><td><b>50 Coins</b></td><td>RM5.00</td></tr>
-</table>
-<p style="margin-top:12px">10 Coins = RM1.00, 1 Coin = RM0.10. Paid: No Watermark + Commercial Use. Free: Watermarked + Personal Use Only.</p>
-</div>
-<div class="box"><h2>🗂️ Housekeeping</h2><ul><li><b>Free:</b> Download personal copy within 24 hours with KalaVox watermark.</li><li><b>Paid:</b> Download personal copy within 24 hours with your personal logo.</li></ul><p style="margin-top:10px;font-size:13px"><b>Want to keep forever?</b> Save it to your own Google Drive / Dropbox / iCloud, or buy Extra Storage Add-On. After 24 hours, KalaVox copy is deleted.</p></div>
-<div class="box">
-<h2>📋 How It Works</h2>
-<p><b>1. Pick your song</b> - Use your KalaVox AI Music song, or upload your song.<br><br>
-<b>2. Pick type</b> - Template for fast TikTok, True AI for cinematic.<br><br>
-<b>3. Describe scene</b> - e.g. "Xiao Yu 11 walks in, head down, old backpack" - like Xiao Yu Movie script.<br><br>
-<b>4. Pay with Coins</b> - Coins deducted only when generation starts.<br><br>
-<b>5. Download</b> - Paid: No Watermark, 1080p. Free: Watermarked. Download within 24 hours to keep. Save to your own Google Drive / Dropbox to keep forever.</p>
-<a class="btn btn-gold" href="/coins/">Buy Coins - From RM10 →</a>
-<a class="btn btn-dark" href="/movie/">Need Full Movie? See Movie Project →</a>
-</div>
-<div class="box" style="text-align:center">
-<h2 style="text-align:center">Full Movie? Not Just 1 Clip?</h2>
-<p style="text-align:center">For 175 clips, 22 mins like Xiao Yu Movie - use KalaVox Movie Project. Package 1 RM988 • Package 2 RM1,988 • Package 3 RM2,988. Private Meeting for Custom.</p>
-<a class="btn btn-dark" href="/movie/">See Movie Project →</a>
-</div>
-</div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
 <script>
-const styles={realistic:["Photorealistic","Cinematic","Documentary","Vlog / UGC Style","Talking Head / AI Avatar","Fashion / Commercial"],animation:["2D Cartoon","Anime / Japanese Anime","3D Pixar / Disney Style","Claymation / Stop Motion","Donghua / Chinese Anime","Motion Graphics","Whiteboard Animation"],artistic:["Watercolor Painting","Pixel Art","Oil Painting","Cyberpunk / Neon","Ink Painting / Chinese Ink","Retro / Vintage","Paper-Cut","Surreal / Dreamy"],special:["Lyric Video","Screen Recording / Demo","Music Video","ASMR / Satisfying","Explainer Video","Time-Lapse / Hyperlapse","Slow Motion"],cultural:["Traditional Chinese","Japanese / Korean","Western / Hollywood","Fantasy / Sci-Fi","South East Asia","Indian / Bollywood","Christian / Worship / Gospel","Buddhism / Chanting / Mantra","Hinduism / Bhajan / Kirtan / Mantra","Islamic / Nasheed"]};
-const stylePrompts={
-"Buddhism / Chanting / Mantra":"Cinematic film, peaceful temple, monk chanting calmly, incense smoke, lotus, warm golden light, slow tracking shot",
-"Hinduism / Bhajan / Kirtan / Mantra":"Cinematic film, Hindu temple, diya lights, devotional bhajan, marigold, warm light, slow tracking shot",
-"Islamic / Nasheed":"Cinematic film, peaceful mosque, Islamic geometric pattern, crescent moon, calm light, slow tracking shot",
-"Christian / Worship / Gospel":"Cinematic film, warm light, emotional singer in church, slow tracking shot",
-"South East Asia":"Cinematic film, Iban longhouse, hornbill, batik, tropical light, slow tracking shot",
-"Indian / Bollywood":"Cinematic film, Bollywood dance, Diwali lights, colourful celebration, slow tracking shot"
+let licence='personal',quality='template',cost=50;
+const msg=document.getElementById('msg');
+function updateCost(){
+document.getElementById('costText').textContent='Deduct: '+cost+' '+(licence==='commercial'?'Paid Coins':'Free Coins');
+document.getElementById('submitBtn').textContent='Generate Video - '+cost+' Coins';
+}
+document.querySelectorAll('#qualityToggle button').forEach(b=>b.onclick=()=>{
+quality=b.dataset.quality;cost=parseInt(b.dataset.cost,10);
+document.querySelectorAll('#qualityToggle button').forEach(x=>x.classList.toggle('active',x===b));updateCost();
+});
+document.querySelectorAll('#licenceToggle button').forEach(b=>b.onclick=()=>{
+licence=b.dataset.licence;
+document.querySelectorAll('#licenceToggle button').forEach(x=>x.classList.toggle('active',x===b));
+document.getElementById('wm').style.display=licence==='personal'?'block':'none';
+document.getElementById('licenceNote').textContent=licence==='personal'
+?'Personal preview: watermark bottom-right, cannot move/remove.'
+:'Commercial preview: clean or your own logo bottom-right.';
+updateCost();
+});
+document.getElementById('videoForm').onsubmit=async e=>{
+e.preventDefault();
+if(!confirm('Deduct '+cost+' '+(licence==='commercial'?'Paid':'Free')+' Coins for '+quality+' video? Video kept 24 hours only.'))return;
+const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting, checking coins...';
+const data=new FormData(e.target);
+data.append('licence',licence);data.append('quality',quality);data.append('cost',cost);
+data.append('coin_type',licence==='commercial'?'paid':'free');
+try{
+const r=await fetch('/api/generate/video',{method:'POST',body:data});
+const j=await r.json().catch(()=>({}));
+if(r.status===401){location.href='/login/';return}
+if(!r.ok)throw new Error(j.error||'Generation failed, coins auto refunded if deducted');
+msg.style.color='#4ade80';
+msg.innerHTML='✅ Job submitted. Queue position: '+(j.queue_position??'-')+'<br>Estimated wait: '+(j.estimated_wait??'-')+'<br>Download within 24 hours.<br><a href="/library/" style="color:#a855f7">View Library →</a>';
+}catch(err){
+msg.style.color='#f59e0b';
+msg.textContent='Frontend ready. Backend /api/generate/video not connected yet, no coins deducted. '+err.message;
+}finally{btn.disabled=false;updateCost()}
 };
-let curCost=300,curLabel="15s 720p";
-let isPaidUser=false, hasMagicAddon=false, magicTriesUsed=0;
-function fillStyles(g){document.getElementById("styleSel").innerHTML=styles[g].map(s=>`<option>${s}</option>`).join("");}
-fillStyles("realistic");
-function updateMagicLock(){
-  const btn=document.getElementById("magicBtn"), msg=document.getElementById("magicLockedMsg");
-  const file=document.getElementById("magicFile"), prompt=document.getElementById("magicPrompt"), agree=document.getElementById("magicAgree");
-  const locked = !isPaidUser || !hasMagicAddon;
-  btn.disabled=locked; file.disabled=locked; prompt.disabled=locked; agree.disabled=locked;
-  file.style.opacity=locked?"0.4":"1"; prompt.style.opacity=locked?"0.4":"1";
-  prompt.placeholder=locked?"🔒 Locked - Buy Magic Box Add-On in Coins to unlock":"e.g. Change scene 2 to beach, keep same person...";
-  if(locked){ btn.className="btn btn-locked"; btn.innerText="🔒 Magic Box Locked - Paid Add-On Only"; msg.style.display="block"; }
-  else { btn.className="btn btn-gold"; btn.innerText="🪄 Apply Edit - 600 Coins (1 Try)"; msg.style.display="none"; }
-}
-updateMagicLock();
-function sel(el,row){if(el.classList.contains("locked"))return;document.querySelectorAll("#"+row+" .opt").forEach(p=>p.classList.remove("active"));el.classList.add("active");}
-function selCost(el,row,c,l){sel(el,row);curCost=c;curLabel=l;updateCost();}
-function updateCost(){document.getElementById("costBox").innerHTML=`Cost: ${curCost} Coins • ${curLabel}<br><span style="font-weight:400;font-size:12px;opacity:.7">Shown BEFORE generate</span>`;}
-function setGroup(g,el){sel(el,"groupRow");fillStyles(g);checkReligious();}
-function setMode(m,el){sel(el,"modeRow");document.getElementById("imgBox").style.display=(m==="image"||m==="talking")?"block":"none";document.getElementById("songBox").style.display=m==="song"?"block":"none";document.getElementById("modeHint").innerText=m==="text"?"Text-to-Video: Type prompt, KalaVox AI invents scene.":m==="image"?"Image-to-Video: Upload image, KalaVox AI animates it.":m==="talking"?"Talking Photo: Upload portrait + song, lips sync to song.":"My Song: Video follows your song audio + lyrics.";if(m==="talking")document.getElementById("prompt").value="Talking portrait, lips sync to song, natural facial expression, warm light";}
-function isReligiousStyle(){const v=(document.getElementById("styleSel").value||"").toLowerCase();return v.includes("buddhism")||v.includes("hinduism")||v.includes("islamic")||v.includes("nasheed")||v.includes("bhajan")||v.includes("kirtan");}
-function checkReligious(){
-  const gen=document.getElementById("audioGen"), song=document.getElementById("audioSong"), note=document.getElementById("religiousNote");
-  const style=document.getElementById("styleSel").value||"";
-  if(stylePrompts[style]) document.getElementById("prompt").value=stylePrompts[style];
-  if(isReligiousStyle()){
-    document.querySelectorAll("#audioRow .opt").forEach(b=>b.classList.remove("active"));
-    song.classList.add("active");
-    gen.classList.add("locked"); gen.innerText="🔊 Generate Audio - Locked";
-    note.style.display="block";
-  } else {
-    gen.classList.remove("locked"); gen.innerText="🔊 Generate Audio";
-    note.style.display="none";
-  }
-}
-function gen(){
-  if(isReligiousStyle()){
-    const active=document.querySelector("#audioRow .opt.active");
-    if(active && active.id==="audioGen"){alert("Locked: For Buddhism / Hinduism / Islamic, please use Use My Song. Generate Audio is disabled to keep chanting / mantra / nasheed respectful and correct.");return;}
-  }
-  alert("Generate Video - "+curCost+" Coins - "+curLabel+"\nReal app: Deduct coins -> Generate with KalaVox AI -> Show video.");
-}
-function checkMagicFile(input){
-  const f=input.files[0]; const err=document.getElementById("magicError");
-  if(!f) return;
-  const allowed=["mp4","mov","mkv","webm","3gp","ogg","ogv"];
-  const ext=f.name.split(".").pop().toLowerCase();
-  if(!allowed.includes(ext)){ err.style.display="block"; err.innerText="⛔ Rejected: ."+ext+" not accepted. Only MP4, MOV, MKV, WebM, 3GP, Ogg allowed."; input.value=""; return; }
-  if(f.size>16*1024*1024){ err.style.display="block"; err.innerText="⛔ Rejected: File over 16MB. Compress / trim to under 16MB, 2-30 seconds."; input.value=""; return; }
-  err.style.display="none"; err.innerText="";
-  const v=document.createElement("video"); v.preload="metadata";
-  v.onloadedmetadata=function(){ if(v.duration<2||v.duration>30){ err.style.display="block"; err.innerText="⛔ Rejected: Duration "+v.duration.toFixed(1)+"s. Must be 2-30 seconds."; input.value=""; } };
-  v.src=URL.createObjectURL(f);
-}
-function applyMagic(){
-  if(!isPaidUser || !hasMagicAddon){ alert("🔒 Magic Box - Paid Add-On Only. Buy the Magic Box Add-On in Coins to unlock."); return; }
-  if(!document.getElementById("magicAgree").checked){ alert("Please tick the disclaimer first."); return; }
-  if(!document.getElementById("magicFile").files[0]){ alert("Please upload a video first - MP4 / MOV / MKV / WebM / 3GP / Ogg only."); return; }
-  if(!document.getElementById("magicPrompt").value.trim()){ alert("Please type your edit instruction first."); return; }
-  magicTriesUsed++;
-  alert("Magic Box: 600 Coins deducted - 1 Try started. Try "+magicTriesUsed+" used. No free re-try for taste.");
-}
-const styleMap={"traditional-chinese":"Traditional Chinese","japanese-korean":"Japanese / Korean","western-hollywood":"Western / Hollywood","fantasy-scifi":"Fantasy / Sci-Fi","southeast-asia":"South East Asia","indian-bollywood":"Indian / Bollywood","christian-worship":"Christian / Worship / Gospel","christian":"Christian / Worship / Gospel","buddhism":"Buddhism / Chanting / Mantra","hinduism":"Hinduism / Bhajan / Kirtan / Mantra","islamic-nasheed":"Islamic / Nasheed","islamic":"Islamic / Nasheed"};
-const p=new URLSearchParams(location.search);
-if(p.get("style")){
-  const slug=p.get("style").toLowerCase();
-  const real=styleMap[slug];
-  if(real){
-    for(const g in styles){ if(styles[g].includes(real)){ setGroup(g, document.querySelectorAll("#groupRow .opt")[Object.keys(styles).indexOf(g)]); break; } }
-    document.getElementById("styleSel").value=real;
-    checkReligious();
-  } else {
-    document.getElementById("prompt").value=p.get("style")+" style, "+document.getElementById("prompt").value;
-  }
-}
-</script>
-</body>
-</html>
+updateCost();
+</script></body></html>

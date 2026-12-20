@@ -1,174 +1,109 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Song Cover - Cover Art for Your Song | KalaVox</title>
-<link rel="icon" href="/logo.png">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Song Cover - KalaVox</title><link rel="icon" href="/logo.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#08080f;z-index:100}
-.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
-.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
-.logo-text span{color:#a855f7}
-.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
-.wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
-.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
-.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
-h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px}
-h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{opacity:.75;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto}
-.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
-.box h2{font-size:19px;margin-bottom:10px;color:#d8b4fe}
-.box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
-.box ul{padding-left:18px;margin:8px 0}
-label{font-size:13px;font-weight:700;opacity:.8;display:block;margin:14px 0 6px}
-input,select,textarea{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:13px;border-radius:12px;font-size:15px}
-textarea{min-height:70px;resize:vertical}
-.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
-.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.opt{background:#1a1a2e;border:1px solid #2d2d44;color:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
-.opt.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:none}
-.chip{display:inline-block;background:#1a1a2e;border:1px solid #2d2d44;padding:6px 10px;border-radius:999px;font-size:12px;margin:4px 4px 0 0;cursor:pointer}
-.warn{background:#2a1a00;border:1px solid #f59e0b55;border-radius:14px;padding:14px;margin-top:14px}
-.result{display:none;background:#0a0a15;border:1px solid #a855f755;border-radius:16px;padding:18px;margin-top:16px;text-align:center}
-.cover-preview{width:100%;max-width:320px;border-radius:16px;margin:12px auto;display:block}
-.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
-.balance{background:linear-gradient(135deg,#f59e0b,#a855f7);border-radius:18px;padding:16px;text-align:center;margin-top:20px}
-.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.ex-card{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;overflow:hidden;cursor:pointer;text-align:center}
-.ex-card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
-.ex-card p{padding:10px;font-size:13px;font-weight:700}
-.ex-card span{font-size:11px;opacity:.6;font-weight:400;display:block;margin-top:2px}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-td,th{padding:10px;border-bottom:1px solid #23233a;text-align:left}
-th{color:#d8b4fe;font-size:13px}
-</style>
-</head>
-<body>
-<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh;padding:20px 16px}.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
+.logo img{height:44px;width:44px;border-radius:12px;object-fit:cover}.logo span{color:#a855f7}
+.pill{background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+h1{font-size:34px;margin:24px 0 8px;text-align:center}h1 span{color:#a855f7}
+.sub{text-align:center;opacity:.75;line-height:1.6;font-size:14px}
+.box{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:20px;margin-top:18px}
+label{font-size:13px;font-weight:700;display:block;margin:16px 0 6px}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.methods,.toggle{grid-template-columns:1fr}}
+.methods button,.toggle button{padding:16px;border-radius:14px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-weight:800;text-align:left;cursor:pointer;line-height:1.5}
+.methods button.active,.toggle button.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
+.toggle small{font-weight:500;opacity:.85}
+.submit{width:100%;padding:17px;border:0;border-radius:14px;margin-top:20px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
+#msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
+.preview{position:relative;background:linear-gradient(135deg,#312e81,#7c2d12);border-radius:18px;min-height:220px;margin-top:16px;display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden}
+.preview img{position:absolute;right:12px;bottom:12px;width:18%;min-width:110px}
+.note{font-size:13px;opacity:.7;line-height:1.7;margin-top:12px}
+.cost{text-align:center;font-size:18px;font-weight:900;margin-top:16px;color:#fbbf24}
+.footer{text-align:center;opacity:.55;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+</style></head><body>
 <div class="wrap">
-<img src="/icon-cover.png" class="hero-logo" alt="Song Cover">
-<span class="pill">Song Cover • Cover Art • For Every Song</span>
-<h1>Your Song Deserves<br><em>A Cover That Stops The Scroll.</em></h1>
-<p class="sub">Made your song in KalaVox? Or in another AI Song App? Upload it here - or just type the title - KalaVox makes Cover Art for TikTok, Spotify, YouTube. First Cover FREE. After that 10 Coins = RM1.00 per cover, 1 image, 1 ratio.</p>
-
-<div class="balance"><p style="font-size:13px;opacity:.85">YOUR BALANCE</p><b id="balanceText" style="font-size:24px">20 Coins</b><p style="font-size:13px;margin-top:4px">20 Coins = RM2.00 value • Enough for 2 Covers / 2 Songs</p></div>
-
-<div class="box">
-<h2>🎨 Create Cover Art</h2>
-<label>1. Your Song - Optional</label>
-<p style="font-size:12px;opacity:.6">Upload your song to auto-fill title, or skip and type title below. We do NOT re-sing your song. We only make the Cover Art image.</p>
-<input type="file" id="songFile" accept="audio/*" onchange="document.getElementById('fileName').innerText=this.files[0].name">
-<p id="fileName" style="font-size:12px;opacity:.6;margin-top:6px">No file chosen - typing title is enough</p>
-
-<label>2. Song Title *</label>
-<input id="title" placeholder="e.g. My First Song">
-<label>Artist Name *</label>
-<input id="artist" placeholder="e.g. Your Name">
-<label>3. Cover Style - Pick One</label>
-<div class="row" id="styleRow">
-<button class="opt active" onclick="sel(this,'styleRow')">Cinematic / Realistic</button>
-<button class="opt" onclick="sel(this,'styleRow')">Anime / Cartoon</button>
-<button class="opt" onclick="sel(this,'styleRow')">3D Pixar Style</button>
-<button class="opt" onclick="sel(this,'styleRow')">Watercolor / Painting</button>
-<button class="opt" onclick="sel(this,'styleRow')">Minimal / Typography</button>
-<button class="opt" onclick="sel(this,'styleRow')">Retro / Vintage</button>
-<button class="opt" onclick="sel(this,'styleRow')">Neon / Cyberpunk</button>
-<button class="opt" onclick="sel(this,'styleRow')">Cultural / Traditional</button>
+<div class="top"><a class="logo" href="/"><img src="/logo.png" alt="KalaVox">Kala<span>Vox</span></a>
+<div><a class="pill" href="/library/">Library</a> <a class="pill" href="/coins/">Buy Coins</a></div></div>
+<h1>AI SONG <span>COVER</span></h1>
+<p class="sub">10 coins per cover<br>Personal = Free Coins + watermark • Commercial = Paid Coins + clean / own logo</p>
+<form class="box" id="coverForm">
+<label>1. Input Method</label>
+<div class="methods" id="methods">
+<button type="button" class="active" data-method="upload">A. Upload MP3<br><small>Your audio file</small></button>
+<button type="button" data-method="link">B. YouTube / TikTok Link<br><small>Paste song link</small></button>
+<button type="button" data-method="library">C. Song Library<br><small>Choose known song</small></button>
+<button type="button" data-method="record">D. Record Voice<br><small>Sing / hum melody</small></button>
+<button type="button" data-method="text">E. Title + Lyrics<br><small>Type song details</small></button>
 </div>
-
-<label>4. Describe Your Cover (Optional)</label>
-<textarea id="prompt" placeholder="e.g. A happy girl walking to school in the morning, hopeful, warm colours..."></textarea>
-<p style="margin-top:8px">Quick ideas: <span class="chip" onclick="setPrompt('Sunset love song in New Zealand, Lake Tekapo, Southern Alps, warm orange sky, peaceful, hopeful')">🌅 Sunset Love - New Zealand</span> <span class="chip" onclick="setPrompt('Ocean waves, calm, dreamy, peaceful')">🌊 Ocean Calm</span> <span class="chip" onclick="setPrompt('City lights at night, 6 diverse friends laughing together, energetic, fun, no alcohol, no bar')">🌃 City Lights - 6 People</span></p>
-
-<label>5. Ratio - Pick 1 - Default 9:16 Vertical</label>
-<div class="row" id="ratioRow">
-<button class="opt active" onclick="sel(this,'ratioRow')">9:16 - TikTok / Reels / Shorts / Story</button>
-<button class="opt" onclick="sel(this,'ratioRow')">1:1 - Spotify / Apple Music / Instagram Post</button>
-<button class="opt" onclick="sel(this,'ratioRow')">3:4 - Spotify Canvas / Poster</button>
-<button class="opt" onclick="sel(this,'ratioRow')">16:9 - YouTube Thumbnail</button>
+<div id="field-upload"><label>Upload MP3</label><input type="file" name="audio" accept="audio/*,.mp3"></div>
+<div id="field-link" hidden><label>YouTube / TikTok Link</label><input name="source_url" placeholder="https://..."></div>
+<div id="field-library" hidden><label>Song Library</label><select name="library_song"><option value="">Choose song, list loading from backend</option></select></div>
+<div id="field-record" hidden><label>Record Voice</label><input type="file" name="recording" accept="audio/*" capture></div>
+<div id="field-text" hidden><label>Original Song Title</label><input name="song_title"><label>Lyrics</label><textarea name="lyrics" placeholder="Paste lyrics you have rights to use"></textarea></div>
+<label>2. Cover Voice / Style</label>
+<select name="style" required><option value="">Choose style</option>
+<option>Female Pop</option><option>Male Pop</option><option>Rock</option><option>Ballad</option>
+<option>Dangdut</option><option>Chinese Pop</option><option>Malay Pop</option><option>English Pop</option>
+<option>Acoustic</option><option>EDM</option></select>
+<label>Cover Title for Library</label><input name="title" placeholder="My cover title">
+<label>Language</label><select name="language"><option>Original</option><option>English</option><option>Bahasa Melayu</option><option>中文</option><option>Other</option></select>
+<label>3. Licence, Coins Cannot Mix</label>
+<div class="toggle" id="licenceToggle">
+<button type="button" class="active" data-licence="personal">🎁 Personal<br><small>Free Coins<br>KalaVox watermark<br>Cover 14 days</small></button>
+<button type="button" data-licence="commercial">🪙 Commercial<br><small>Paid Coins<br>Clean / own logo, MP3<br>Cover kept forever</small></button>
 </div>
-<p style="font-size:12px;opacity:.7;margin-top:8px">1 generation = 1 image in the ratio you picked. KalaVox does NOT crop. Download and crop it yourself in Photos / Canva / CapCut if you need another size. Want another ratio? Generate again (10 Coins).</p>
-
-<div class="warn"><p><b>⛔ Copyright-Safe:</b> No artist names of famous singers. No copyrighted logos / brands. Only your own song title + your artist name. KalaVox makes original Cover Art, not a copy.</p></div>
-<button class="btn btn-gold" id="genBtn" onclick="generate()">Generate Cover Art - First Cover FREE →</button>
-<p style="text-align:center;font-size:12px;margin-top:10px">First Cover FREE (1 time). After that 10 Coins = RM1.00 / cover. 1 image, 1 ratio. Free = Watermark + Personal Use. Paid = No Watermark + Commercial Use.</p>
-
-<div class="result" id="result">
-<h3 style="color:#4ade80">✅ Cover Art Ready!</h3>
-<p id="resultText" style="font-size:14px;opacity:.8;margin-top:6px"></p>
-<img src="/cover-demo.jpg" class="cover-preview" alt="Cover Art Preview">
-<p style="font-size:12px;opacity:.6">Preview - Real app: Shows your image in the ratio you picked</p>
-<button class="btn btn-gold" onclick="alert('Download started');return false">⬇ Download Cover Art</button>
-<div style="background:#0a0a15;border:1px solid #2d2d44;border-radius:12px;padding:12px;margin-top:12px;text-align:left"><p style="font-size:13px"><b>💾 Keep Forever - Save to Your Own Storage:</b></p><p style="font-size:12px;opacity:.8;margin-top:6px;line-height:1.7">1. Tap Download above<br>2. Open Google Drive / Dropbox / iCloud<br>3. Upload to folder `KalaVox Covers`<br>4. Done - yours forever, even after KalaVox deletes its copy in 14 days</p></div>
-<p id="licenseInfo" style="font-size:12px;margin-top:8px;opacity:.7"></p>
+<div class="preview">🎤<img id="wm" src="/watermark.svg" alt="KalaVox watermark"></div>
+<p class="note" id="licenceNote">Personal preview: watermark bottom-right, cannot move/remove. Cover 14 days.</p>
+<div class="cost" id="costText">Deduct: 10 Free Coins</div>
+<button class="submit" id="submitBtn">Generate Song Cover - 10 Coins</button>
+<div id="msg"></div>
+<p class="note">Original melody/lyrics rights remain original composer/publisher. You are responsible for licence if required. Cannot claim voice is original singer. Deduct on submit, auto refund if system fail. Subjective dislike no refund.</p>
+</form>
+<div class="footer"><a href="/">Home</a> • <a href="/ai-music/">AI Music</a> • <a href="/ai-video/">AI Video</a> • <a href="/library/">Library</a><br>© 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd.</div>
 </div>
-</div>
-
-<div class="box">
-<h2>✨ Examples - Tap To Use This Style</h2>
-<p style="font-size:13px">These are samples, not your files. Tap one to fill the form above, then change Title + Artist to yours and Generate.</p>
-<div class="ex-grid">
-<div class="ex-card" onclick="useExample('Sunset Love','Sunset love song in New Zealand, Lake Tekapo, Southern Alps, warm orange sky, peaceful, hopeful','Cinematic / Realistic')"><img src="/cover-sample-sunset.jpg" alt="Sunset Love"><p>Sunset Love<span>New Zealand • Cinematic / Realistic • 9:16</span></p></div>
-<div class="ex-card" onclick="useExample('Ocean Calm','Ocean waves, calm, dreamy, peaceful','Watercolor / Painting')"><img src="/cover-sample-ocean.jpg" alt="Ocean Calm"><p>Ocean Calm<span>Watercolor / Painting • 9:16</span></p></div>
-<div class="ex-card" onclick="useExample('City Lights','City lights at night, 6 diverse friends laughing together, energetic, fun, no alcohol, no bar','Neon / Cyberpunk')"><img src="/cover-sample-city.jpg" alt="City Lights"><p>City Lights<span>6 People • Neon / Cyberpunk • 9:16</span></p></div>
-<div class="ex-card" onclick="useExample('My First Song','A happy girl walking to school in the morning, hopeful, warm colours','Cinematic / Realistic')"><img src="/cover-sample-school.jpg" alt="My First Song"><p>My First Song<span>Cinematic / Realistic • 9:16</span></p></div>
-</div>
-<p style="font-size:12px;opacity:.6;margin-top:10px">Samples are for style preview only. They are NOT saved in My Library.</p>
-</div>
-
-<div class="box"><h2>💰 What Can Coins Do?</h2>
-<table>
-<tr><th>What</th><th>Coins</th><th>RM</th></tr>
-<tr><td>🎵 AI Music - 1 Song</td><td>10 Coins</td><td>RM1.00</td></tr>
-<tr><td>🎨 Song Cover - 1 Cover</td><td>10 Coins</td><td>RM1.00</td></tr>
-<tr><td>🎬 AI Video - 1 Video (15s)</td><td>30 Coins</td><td>RM3.00</td></tr>
-<tr><td>🎬 AI Video - 1 Video (30s)</td><td>50 Coins</td><td>RM5.00</td></tr>
-<tr><td>🎞️ Movie - 1 Scene</td><td>100 Coins</td><td>RM10.00</td></tr>
-</table>
-<p style="font-size:12px;margin-top:10px">First Song FREE (1 time) • First Cover FREE (1 time) • First Video FREE (1 time). After that, Coins apply.</p></div>
-
-<div class="box"><h2>🗂️ Housekeeping</h2><ul><li><b>Free:</b> Download personal copy within 14 days with KalaVox watermark.</li><li><b>Paid:</b> Download personal copy within 14 days with your personal logo.</li></ul><p style="margin-top:10px;font-size:13px"><b>Want to keep forever?</b> Save it to your own Google Drive / Dropbox / iCloud, or buy Extra Storage Add-On. After 14 days, KalaVox copy is deleted.</p></div>
-
-<div class="box"><h2>💰 Need Coins?</h2><p style="text-align:center">10 Coins = RM1.00 per cover. Buy 100 Coins for RM10, get 10 covers.</p><a class="btn btn-dark" href="/coins/">Buy Coins - From RM10 →</a><a class="btn btn-dark" href="/library/">📚 My Library - Your Files Only</a><p style="font-size:12px;opacity:.6;text-align:center;margin-top:8px">My Library shows only files YOU generated. Samples are NOT in My Library.</p></div>
-<div class="box"><h2>⭐ Why KalaVox Song Cover?</h2><p>✅ Works for KalaVox songs + songs from any other AI Song App<br>✅ Pick 1 ratio - 9:16 Vertical default for handphone, or 1:1, 3:4, 16:9<br>✅ No copyright risk - Original art, no re-singing<br>✅ Title + Artist Name on cover, ready for Spotify / TikTok<br>✅ Free = Watermark + Personal Use • Paid = No Watermark + Commercial Use<br>✅ Cheaper than monthly subscriptions - pay RM1.00 per cover, not RM45 / month<br>✅ You crop yourself - No KalaVox cropping, full control</p></div>
-</div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
-
 <script>
-let coins=20, firstFreeUsed=false, isPaidUser=false;
-let blocked=["taylor swift","ed sheeran","justin bieber","ariana grande","blackpink","bts","coldplay","billie eilish","siti nurhaliza","yuna"];
-let curRatio="9:16 - TikTok / Reels / Shorts / Story";
-function sel(el,row){document.querySelectorAll("#"+row+" .opt").forEach(p=>p.classList.remove("active"));el.classList.add("active");if(row==="ratioRow")curRatio=el.innerText;}
-function setPrompt(t){document.getElementById('prompt').value=t;}
-function useExample(title,prompt,style){
-  document.getElementById('title').value=title;
-  document.getElementById('prompt').value=prompt;
-  document.querySelectorAll("#styleRow .opt").forEach(b=>{ if(b.innerText===style){ b.classList.add('active'); } else { b.classList.remove('active'); } });
-  document.getElementById('title').scrollIntoView({behavior:'smooth'});
-}
-function generate(){
-  let title=document.getElementById('title').value.trim();
-  let artist=document.getElementById('artist').value.trim();
-  if(!title||!artist){alert('Please type Song Title + Artist Name');return;}
-  let check=(title+' '+artist).toLowerCase();
-  for(let b of blocked){ if(check.includes(b)){ alert('⛔ Artist name not allowed: '+b); return; } }
-  let isFree = !firstFreeUsed;
-  if(!isFree && coins<10){ alert('Not enough Coins. Buy Coins.'); location.href='/coins/'; return; }
-  if(isFree){ firstFreeUsed=true; document.getElementById('genBtn').innerText='Generate Cover Art - 10 Coins →'; }
-  else { coins-=10; document.getElementById('balanceText').innerText=coins+' Coins'; isPaidUser=true; }
-  let btn=document.getElementById('genBtn'); btn.innerText='⏳ Generating...'; btn.disabled=true;
-  setTimeout(()=>{ btn.innerText='Generate Cover Art - 10 Coins →'; btn.disabled=false;
-    let r=document.getElementById('result'); r.style.display='block';
-    if(isPaidUser){ document.getElementById('resultText').innerText='"'+title+'" by '+artist+' - '+curRatio+' - Clean file ready. You own it.'; document.getElementById('licenseInfo').innerText='License Certificate PDF available. Download within 14 days to keep.'; }
-    else { document.getElementById('resultText').innerText='"'+title+'" by '+artist+' - '+curRatio+' - Watermarked preview. Personal use only.'; document.getElementById('licenseInfo').innerText='© KalaVox - Free Preview - Personal Use Only. Watermark included.'; }
-    r.scrollIntoView({behavior:'smooth'});
-  },1200);
-}
-</script>
-</body>
-</html>
+let method='upload',licence='personal';const cost=10,msg=document.getElementById('msg');
+function updateCost(){document.getElementById('costText').textContent='Deduct: 10 '+(licence==='commercial'?'Paid Coins':'Free Coins')}
+document.querySelectorAll('#methods button').forEach(b=>b.onclick=()=>{
+method=b.dataset.method;
+document.querySelectorAll('#methods button').forEach(x=>x.classList.toggle('active',x===b));
+['upload','link','library','record','text'].forEach(m=>document.getElementById('field-'+m).hidden=m!==method);
+});
+document.querySelectorAll('#licenceToggle button').forEach(b=>b.onclick=()=>{
+licence=b.dataset.licence;
+document.querySelectorAll('#licenceToggle button').forEach(x=>x.classList.toggle('active',x===b));
+document.getElementById('wm').style.display=licence==='personal'?'block':'none';
+document.getElementById('licenceNote').textContent=licence==='personal'
+?'Personal preview: watermark bottom-right, cannot move/remove. Cover 14 days.'
+:'Commercial preview: clean or your own logo bottom-right, MP3 download, licence certificate. Cover kept forever.';
+updateCost();
+});
+document.getElementById('coverForm').onsubmit=async e=>{
+e.preventDefault();
+if(!confirm('Deduct 10 '+(licence==='commercial'?'Paid':'Free')+' Coins for song cover?'))return;
+const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting, checking coins...';
+const data=new FormData(e.target);
+data.append('method',method);data.append('licence',licence);data.append('cost',cost);
+data.append('coin_type',licence==='commercial'?'paid':'free');
+try{
+const r=await fetch('/api/generate/cover',{method:'POST',body:data});
+const j=await r.json().catch(()=>({}));
+if(r.status===401){location.href='/login/';return}
+if(!r.ok)throw new Error(j.error||'Generation failed, coins auto refunded if deducted');
+msg.style.color='#4ade80';
+msg.innerHTML='✅ Job submitted. Queue position: '+(j.queue_position??'-')+'<br>Estimated wait: '+(j.estimated_wait??'-')+'<br><a href="/library/" style="color:#a855f7">View Library →</a>';
+}catch(err){
+msg.style.color='#f59e0b';
+msg.textContent='Frontend ready. Backend /api/generate/cover not connected yet, no coins deducted. '+err.message;
+}finally{btn.disabled=false;btn.textContent='Generate Song Cover - 10 Coins'}
+};
+updateCost();
+</script></body></html>

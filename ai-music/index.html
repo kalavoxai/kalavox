@@ -1,109 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KalaVox AI Music - Create Original Song | Coins</title>
-<link rel="icon" href="/logo.png">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Music - KalaVox</title><link rel="icon" href="/logo.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#08080f;z-index:100}
-.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
-.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
-.logo-text span{color:#a855f7}
-.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
-.hero-bg{background:linear-gradient(rgba(8,8,15,.65),rgba(8,8,15,.95)),url('/hero-bg.jpg') center/cover no-repeat;padding:20px 0 40px;border-radius:0 0 30px 30px}
-.wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
-.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
-h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px;text-shadow:0 2px 20px rgba(0,0,0,.8)}
-h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{opacity:.9;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto;text-shadow:0 1px 10px rgba(0,0,0,.8)}
-.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
-.box h2{font-size:19px;margin-bottom:10px;color:#d8b4fe}
-.box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
-.box ul{padding-left:18px;margin:8px 0}
-.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
-.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}}
-.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
-input,select,textarea{width:100%;background:#0a0a15;border:1px solid #2d2d44;color:#fff;padding:13px;border-radius:12px;font-size:15px;margin-top:8px}
-label{font-size:13px;font-weight:700;opacity:.8}
-.balance{background:linear-gradient(135deg,#f59e0b,#a855f7);border-radius:18px;padding:16px;text-align:center;margin-top:20px}
-.warn{background:#2a1a00;border:1px solid #f59e0b55;border-radius:14px;padding:14px;margin-top:14px}
-.result{display:none;background:#0a2a1a;border:1px solid #22c55e55;border-radius:16px;padding:16px;margin-top:16px}
-.chip{display:inline-block;background:#1a1a2e;border:1px solid #2d2d44;padding:6px 10px;border-radius:999px;font-size:12px;margin:4px 4px 0 0;cursor:pointer}
-.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;font-weight:700;margin-left:6px;vertical-align:middle}
-.ok{background:#14532d;color:#bbf7d0}.be{background:#422006;color:#fde68a}
-</style>
-</head>
-<body>
-<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
-<div class="hero-bg"><div class="wrap"><img src="/icon-music.png" class="hero-logo" alt="AI Music"><h1>Create Music.<br><em>With Just Words.</em></h1><p class="sub">Type your idea, pick style + mood. KalaVox AI creates an original song. 20 Free Coins to try = 1 free song. After that, buy Coins to continue. 10 Coins = RM1.00</p></div></div>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh;padding:20px 16px}.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
+.logo img{height:44px;width:44px;border-radius:12px;object-fit:cover}.logo span{color:#a855f7}
+.pill{background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+h1{font-size:34px;margin:24px 0 8px;text-align:center}h1 span{color:#a855f7}
+.sub{text-align:center;opacity:.75;line-height:1.6;font-size:14px}
+.box{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:20px;margin-top:18px}
+label{font-size:13px;font-weight:700;display:block;margin:16px 0 6px}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quality{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:600px){.quality{grid-template-columns:1fr}}
+.toggle button,.quality button{padding:16px;border-radius:14px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-weight:900;cursor:pointer;line-height:1.6}
+.toggle button.active,.quality button.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
+.toggle small,.quality small{font-weight:500;opacity:.85}
+.submit{width:100%;padding:17px;border:0;border-radius:14px;margin-top:20px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
+#msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
+.preview{position:relative;background:linear-gradient(135deg,#312e81,#7c2d12);border-radius:18px;min-height:220px;margin-top:16px;display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden}
+.preview img{position:absolute;right:12px;bottom:12px;width:18%;min-width:110px}
+.note{font-size:13px;opacity:.7;line-height:1.7;margin-top:12px}
+.cost{text-align:center;font-size:18px;font-weight:900;margin-top:16px;color:#fbbf24}
+.footer{text-align:center;opacity:.55;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+</style></head><body>
 <div class="wrap">
-<div class="balance"><p style="font-size:13px;opacity:.85">YOUR BALANCE</p><b id="balanceText" style="font-size:24px">20 Coins</b><p style="font-size:13px;margin-top:4px">Free Coins - Watermarked • Personal Use Only</p></div>
-
-<div class="box">
-<h2>🎵 Create Your Song</h2>
-<label>Your Song Idea</label>
-<textarea id="prompt" rows="3" placeholder="e.g. A happy song about Xiao Yu going to school in Sarikei, with friends, hopeful..."></textarea>
-<p style="margin-top:8px">Quick ideas: <span class="chip" onclick="setPrompt('Happy song about Xiao Yu going to school in Sarikei, with friends, hopeful')">🎵 Sarikei School</span> <span class="chip" onclick="setPrompt('Love song, missing home in Kuching, slow and emotional')">💌 Missing Home</span> <span class="chip" onclick="setPrompt('Festival dance song, energetic, celebrate with friends')">🎉 Festival</span></p>
-
-<div class="grid">
-<div><label>Style <span class="badge ok">13 GUARANTEED</span></label><select id="style"></select><p style="font-size:12px;opacity:.6;margin-top:4px">+ Custom style description below - Best Effort</p></div>
-<div><label>Mood</label><select id="mood"></select></div>
-<div><label>Language <span class="badge ok">10 GUARANTEED</span> <span class="badge be">+ BEST EFFORT</span></label><select id="lang"></select></div>
-<div><label>Vocal <span class="badge ok">FEMALE / MALE</span></label><select id="vocal"></select></div>
+<div class="top"><a class="logo" href="/"><img src="/logo.png" alt="KalaVox">Kala<span>Vox</span></a>
+<div><a class="pill" href="/library/">Library</a> <a class="pill" href="/coins/">Buy Coins</a></div></div>
+<h1>AI <span>MUSIC</span></h1>
+<p class="sub">Standard 10 coins • Premium 20 coins • Licensed 50 coins<br>Personal = Free Coins + watermark • Commercial = Paid Coins + clean / own logo</p>
+<form class="box" id="musicForm">
+<label>1. Song Title</label><input name="title" placeholder="My song title" required>
+<label>2. Lyrics / Idea</label><textarea name="lyrics" placeholder="Paste your lyrics, or describe your song idea"></textarea>
+<label>3. Style</label>
+<select name="style" required><option value="">Choose style</option>
+<option>Female Pop</option><option>Male Pop</option><option>Rock</option><option>Ballad</option>
+<option>Dangdut</option><option>Chinese Pop</option><option>Malay Pop</option><option>English Pop</option>
+<option>Acoustic</option><option>EDM</option></select>
+<label>Language</label>
+<select name="language"><option>English</option><option>Bahasa Melayu</option><option>中文</option><option>Other</option></select>
+<label>4. Quality / Cost</label>
+<div class="quality" id="qualityToggle">
+<button type="button" class="active" data-quality="standard" data-cost="10">Standard<br><small>10 coins</small></button>
+<button type="button" data-quality="premium" data-cost="20">Premium ⭐<br><small>20 coins, better quality</small></button>
+<button type="button" data-quality="licensed" data-cost="50">Licensed 🏆<br><small>50 coins, licensed music</small></button>
 </div>
-
-<label style="display:block;margin-top:14px">Custom Style Description (Optional - Best Effort, e.g. Dangdut, Zapin, Ghazal, Nasyid)</label>
-<input id="customStyle" placeholder="e.g. Dangdut with tabla, upbeat festival">
-<label style="display:block;margin-top:14px">Duration</label>
-<select id="dur"><option>30s Demo</option><option>60s</option><option selected>Full Song 2-3 mins</option></select>
-
-<div class="warn"><p><b>⛔ Copyright-Safe:</b> No artist names. No copyrighted lyrics. Only original ideas. Blocked prompts rejected.</p><p style="margin-top:6px;font-size:12px"><b>Honest labels:</b> <span class="badge ok">GUARANTEED</span> = KalaVox AI fully supports it. <span class="badge be">BEST EFFORT</span> = We send it as prompt text, KalaVox AI tries, quality may vary. You still get a song, but style / language may be close, not exact.</p></div>
-<button class="btn btn-gold" id="genBtn" onclick="generate()">Create Song - 20 Coins →</button>
-<p style="text-align:center;font-size:12px;margin-top:10px">20 Free Coins = 1 free song. 10 Coins = RM1.00. Free = Watermark + Personal Use. Paid = No Watermark + Commercial Use. Queue: 1 song at a time.</p>
-<div class="result" id="result"><h3 style="color:#4ade80">✅ Song Generated!</h3><p id="resultText"></p><p style="margin-top:8px"><b>File:</b> <span id="fileInfo"></span></p><button class="btn btn-gold" onclick="alert('Download started');return false">⬇ Download Song</button><div style="background:#0a0a15;border:1px solid #2d2d44;border-radius:12px;padding:12px;margin-top:12px"><p style="font-size:13px"><b>💾 Keep Forever - Save to Your Own Storage:</b></p><p style="font-size:12px;opacity:.8;margin-top:6px;line-height:1.7">1. Tap Download above<br>2. Open Google Drive / Dropbox / iCloud on your phone<br>3. Upload the MP3 to a folder `KalaVox Songs`<br>4. Done - yours forever, even after KalaVox deletes its copy in 14 days</p></div><p id="licenseInfo" style="font-size:12px;margin-top:8px;opacity:.7"></p></div>
+<label>5. Licence, Coins Cannot Mix</label>
+<div class="toggle" id="licenceToggle">
+<button type="button" class="active" data-licence="personal">🎁 Personal<br><small>Free Coins<br>KalaVox watermark<br>Music 14 days</small></button>
+<button type="button" data-licence="commercial">🪙 Commercial<br><small>Paid Coins<br>Clean / own logo, MP3<br>Music kept forever</small></button>
 </div>
-
-<div class="box"><h2>©️ Copyright - Free vs Paid</h2><p><b>FREE - 20 Free Coins:</b> Owner = KalaVox / CAED Heritage Sdn. Bhd. Personal only. Can share TikTok / IG with watermark. Cannot sell / monetize / ads / claim / remove watermark. Watermark: Voice tag every 15s + metadata Copyright KalaVox.</p><p style="margin-top:8px"><b>PAID - Bought Coins:</b> Owner = You. Full commercial. Can sell / monetize / ads. No watermark, clean file. Proof: License Certificate PDF - Licensed to [email] on [date].</p><div class="warn"><p><b>⚠️ Removing watermark = breach.</b> License revoked, takedown + ban, coins set to 0.</p></div></div>
-
-<div class="box"><h2>🗂️ Housekeeping</h2><ul><li><b>Free:</b> Download personal copy within 14 days with KalaVox watermark.</li><li><b>Paid:</b> Download personal copy within 14 days with your personal logo.</li></ul><p style="margin-top:10px;font-size:13px"><b>Want to keep forever?</b> Save it to your own Google Drive / Dropbox / iCloud, or buy Extra Storage Add-On. After 14 days, KalaVox copy is deleted.</p></div>
-
-<div class="box"><h2>💰 Need Coins?</h2><p style="text-align:center">20 Coins = RM2.00 per song. Buy 100 Coins for RM10, get 5 songs.</p><a class="btn btn-dark" href="/coins/">Buy Coins - From RM10 →</a><a class="btn btn-dark" href="/library/">📚 My Library</a></div>
-<div class="box"><h2>⭐ Why KalaVox AI Music?</h2><p>✅ Original song - not copy, copyright safe<br>✅ 13 Core Styles + Custom Style Description<br>✅ 10 Guaranteed Languages + 30+ Best-Effort Languages<br>✅ Female / Male + Tone: Soft, Powerful, Soulful, Rap-style<br>✅ Free = Watermark + Personal Use • Paid = No Watermark + Commercial Use<br>✅ Ready for TikTok / Reels / YouTube</p></div>
+<div class="preview">🎵<img id="wm" src="/watermark.svg" alt="KalaVox watermark"></div>
+<p class="note" id="licenceNote">Personal preview: watermark bottom-right, cannot move/remove. Music 14 days.</p>
+<div class="cost" id="costText">Deduct: 10 Free Coins</div>
+<button class="submit" id="submitBtn">Generate Song - 10 Coins</button>
+<div id="msg"></div>
+<p class="note">Deduct on submit, auto refund if system fail. Subjective dislike no refund. Licensed tier subject to provider licence terms.</p>
+</form>
+<div class="footer"><a href="/">Home</a> • <a href="/song-cover/">Song Cover</a> • <a href="/ai-video/">AI Video</a> • <a href="/library/">Library</a><br>© 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd.</div>
 </div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
-
 <script>
-const stylesCore = ["Pop","Rock","Jazz","R&B","EDM","Ambient","Folk","Latin","K-Pop","J-Pop","House","Gospel","Lo-fi"];
-const langsGuaranteed = ["English","Chinese (Mandarin)","Japanese","Korean","Portuguese","Spanish","German","Italian","French","Russian"];
-const langsBestEffort = ["Malay","Tamil","Hindi","Indonesian","Thai","Vietnamese","Tagalog / Filipino","Bengali","Punjabi","Urdu","Arabic","Persian","Turkish","Iban","Bidayuh","Kadazan-Dusun","Hokkien","Hakka","Teochew","Cantonese","Malayalam","Telugu","Kannada","Marathi","Gujarati","Nepali","Khmer","Dutch","Ukrainian","Polish"];
-const moods = ["Happy","Energetic","Romantic","Sad / Emotional","Chill / Relax","Motivational","Nostalgic","Dreamy","Dark","Uplifting","Party / Festival","Peaceful / Calm","Confident / Bold","Heartbreak","Hopeful","Mysterious","Playful / Fun","Epic / Cinematic","Spiritual / Calm","Angry / Intense"];
-const vocals = ["Female - Soft","Female - Powerful","Female - Soulful","Female - Rap-style","Male - Soft","Male - Powerful","Male - Soulful","Male - Rap-style","Instrumental - No Vocal"];
-let coins=20, isPaidUser=false;
-let blocked=["taylor swift","ed sheeran","justin bieber","ariana grande","blackpink","bts","coldplay","billie eilish","siti nurhaliza","yuna"];
-function fill(id,arr){ document.getElementById(id).innerHTML=arr.map(x=>`<option>${x}</option>`).join(''); }
-fill('style',stylesCore); fill('mood',moods); fill('vocal',vocals);
-document.getElementById('lang').innerHTML = [...langsGuaranteed.map(x=>`<option>${x} - Guaranteed</option>`), ...langsBestEffort.map(x=>`<option>${x} - Best Effort</option>`)].join('');
-function setPrompt(t){ document.getElementById('prompt').value=t; }
-function generate(){
-  let p=document.getElementById('prompt').value.trim().toLowerCase();
-  if(!p){ alert('Please describe your song first'); return; }
-  for(let b of blocked){ if(p.includes(b)){ alert('⛔ Artist name not allowed: '+b); return; } }
-  if(coins<20){ alert('Not enough Coins. Buy Coins.'); location.href='/coins/'; return; }
-  coins-=20; document.getElementById('balanceText').innerText=coins+' Coins';
-  let btn=document.getElementById('genBtn'); btn.innerText='⏳ Generating... (Queue: 1 at a time)'; btn.disabled=true;
-  setTimeout(()=>{ btn.innerText='Create Song - 20 Coins →'; btn.disabled=false;
-    let r=document.getElementById('result'); r.style.display='block';
-    if(isPaidUser){ document.getElementById('resultText').innerText='Clean file ready. You own it. Full commercial license.'; document.getElementById('fileInfo').innerText='song.mp3 - Clean, No Watermark - Download within 14 days to keep'; document.getElementById('licenseInfo').innerText='License Certificate PDF available.'; }
-    else { document.getElementById('resultText').innerText='Watermarked preview ready. Personal use only.'; document.getElementById('fileInfo').innerText='song.mp3 - Watermarked Preview - Download within 14 days to keep'; document.getElementById('licenseInfo').innerText='© KalaVox - Free Preview - Personal Use Only. Watermark included.'; }
-    r.scrollIntoView({behavior:'smooth'});
-  },1500);
+let licence='personal',quality='standard',cost=10;
+const msg=document.getElementById('msg');
+function updateCost(){
+document.getElementById('costText').textContent='Deduct: '+cost+' '+(licence==='commercial'?'Paid Coins':'Free Coins');
+document.getElementById('submitBtn').textContent='Generate Song - '+cost+' Coins';
 }
-</script>
-</body>
-</html>
+document.querySelectorAll('#qualityToggle button').forEach(b=>b.onclick=()=>{
+quality=b.dataset.quality;cost=parseInt(b.dataset.cost,10);
+document.querySelectorAll('#qualityToggle button').forEach(x=>x.classList.toggle('active',x===b));updateCost();
+});
+document.querySelectorAll('#licenceToggle button').forEach(b=>b.onclick=()=>{
+licence=b.dataset.licence;
+document.querySelectorAll('#licenceToggle button').forEach(x=>x.classList.toggle('active',x===b));
+document.getElementById('wm').style.display=licence==='personal'?'block':'none';
+document.getElementById('licenceNote').textContent=licence==='personal'
+?'Personal preview: watermark bottom-right, cannot move/remove. Music 14 days.'
+:'Commercial preview: clean or your own logo bottom-right, MP3 download, licence certificate. Music kept forever.';
+updateCost();
+});
+document.getElementById('musicForm').onsubmit=async e=>{
+e.preventDefault();
+if(!confirm('Deduct '+cost+' '+(licence==='commercial'?'Paid':'Free')+' Coins for '+quality+' song?'))return;
+const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting, checking coins...';
+const data=new FormData(e.target);
+data.append('licence',licence);data.append('quality',quality);data.append('cost',cost);
+data.append('coin_type',licence==='commercial'?'paid':'free');
+try{
+const r=await fetch('/api/generate/music',{method:'POST',body:data});
+const j=await r.json().catch(()=>({}));
+if(r.status===401){location.href='/login/';return}
+if(!r.ok)throw new Error(j.error||'Generation failed, coins auto refunded if deducted');
+msg.style.color='#4ade80';
+msg.innerHTML='✅ Job submitted. Queue position: '+(j.queue_position??'-')+'<br>Estimated wait: '+(j.estimated_wait??'-')+'<br><a href="/library/" style="color:#a855f7">View Library →</a>';
+}catch(err){
+msg.style.color='#f59e0b';
+msg.textContent='Frontend ready. Backend /api/generate/music not connected yet, no coins deducted. '+err.message;
+}finally{btn.disabled=false;updateCost()}
+};
+updateCost();
+</script></body></html>

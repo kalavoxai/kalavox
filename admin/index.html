@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - KalaVox</title><link rel="icon" href="/logo.png">
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh;padding:20px 16px}
+.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
+.logo img{height:44px;width:44px;border-radius:12px;object-fit:cover}.logo span{color:#a855f7}
+.pill{background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+h1{font-size:30px;margin:20px 0 6px}h1 span{color:#a855f7}
+.sub{opacity:.7;font-size:14px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#12121f;border:1px solid #23233a;border-radius:18px;padding:16px;text-align:center}
+.stat b{font-size:26px;display:block}.stat span{font-size:12px;opacity:.65}
+.box{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:18px;margin-top:16px;overflow-x:auto}
+.box h2{font-size:18px;margin-bottom:12px;color:#d8b4fe}
+input{padding:12px;border-radius:10px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+th,td{padding:10px;border-bottom:1px solid #23233a;text-align:left;vertical-align:top;line-height:1.5}
+th{color:#d8b4fe}
+button{padding:9px 12px;border:0;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;font-weight:800;cursor:pointer;margin:2px}
+.btn-dark{background:#1a1a2e;border:1px solid #2d2d44}.btn-red{background:#dc2626}
+#msg{margin-top:14px;font-weight:700;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:200px}
+</style></head><body>
+<div class="wrap">
+<div class="top">
+<a class="logo" href="/"><img src="/logo.png" alt="KalaVox">Kala<span>Vox</span> Admin</a>
+<div><a class="pill" href="/library/">Library</a> <a class="pill" href="#" onclick="logout();return false">Logout</a></div>
+</div>
+<h1>ADMIN <span>DASHBOARD</span></h1>
+<p class="sub">Users, Paid/Free Coins, Payments, Generations. Backend admin check required.</p>
+<div class="stats">
+<div class="stat"><b id="statUsers">--</b><span>Total Users</span></div>
+<div class="stat"><b id="statActivated">--</b><span>Activated 1,2,3</span></div>
+<div class="stat"><b id="statPaid">--</b><span>Paid Accounts</span></div>
+<div class="stat"><b id="statPayments">--</b><span>Pending Payments</span></div>
+</div>
+<div id="msg">Loading admin data...</div>
+<div class="box"><h2>Users</h2>
+<div class="row"><input id="search" placeholder="Search email, username, WhatsApp" oninput="renderUsers()"><button onclick="loadAdmin()">Refresh</button></div>
+<table><thead><tr><th>User</th><th>Verification 1,2,3</th><th>Account</th><th>Paid Coins</th><th>Free Coins</th><th>Referrer</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersBody"></tbody></table>
+</div>
+<div class="box"><h2>Pending Payments</h2>
+<table><thead><tr><th>Date</th><th>User / Email</th><th>Product</th><th>Amount</th><th>Transaction Ref</th><th>Actions</th></tr></thead><tbody id="payBody"></tbody></table>
+</div>
+<div class="box"><h2>Recent Generations</h2>
+<table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Title / Prompt</th><th>Coins</th><th>Coin Source</th><th>Licence</th><th>Expires</th></tr></thead><tbody id="genBody"></tbody></table>
+</div>
+</div>
+<script>
+let users=[],payments=[],generations=[];
+const msg=document.getElementById('msg');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tick(v){return v?'✅':'❌'}
+async function post(url,data){
+const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+const j=await r.json().catch(()=>({}));
+if(!r.ok)throw new Error(j.error||'Failed');
+return j;
+}
+function renderUsers(){
+const q=document.getElementById('search').value.toLowerCase();
+const list=users.filter(u=>JSON.stringify(u).toLowerCase().includes(q));
+document.getElementById('usersBody').innerHTML=list.map(u=>'<tr><td><b>'+esc(u.username||'')+'</b><br>'+esc(u.full_name||'')+'<br>'+esc(u.email||'')+'<br>'+esc(u.phone||'')+'</td>'+
+'<td>Email '+tick(u.email_verified)+'<br>WhatsApp '+tick(u.whatsapp_verified)+'<br>Facebook '+tick(u.facebook_connected)+'</td>'+
+'<td>'+(u.is_paid_account?'⭐ Paid forever':'Free')+'</td><td><b>'+esc(u.paid_coins??0)+'</b></td><td><b>'+esc(u.free_coins??0)+'</b></td><td>'+esc(u.referrer||u.ref||'-')+'</td><td>'+esc(u.status||(u.activated?'Activated':'Pending'))+'</td>'+
+'<td><button onclick="adjustCoins(\''+esc(u.id)+'\',\'paid\')">+/- Paid</button><button class="btn-dark" onclick="adjustCoins(\''+esc(u.id)+'\',\'free\')">+/- Free</button><button class="btn-dark" onclick="toggleBan(\''+esc(u.id)+'\','+(u.banned?'false':'true')+')">'+(u.banned?'Unban':'Ban')+'</button></td></tr>').join('')||'<tr><td colspan="8">No users</td></tr>';
+}
+function renderPayments(){
+document.getElementById('payBody').innerHTML=payments.map(p=>'<tr><td>'+esc(p.created_at||'')+'</td><td>'+esc(p.name||'')+'<br>'+esc(p.email||'')+'<br>'+esc(p.whatsapp||'')+'</td><td>'+esc(p.product||p.products_combined||'')+'</td><td>RM'+esc(p.amount||'')+'</td><td>'+esc(p.transaction_ref||'')+'</td><td><button onclick="confirmPayment(\''+esc(p.id)+'\')">Confirm + Paid Coins</button><button class="btn-red" onclick="rejectPayment(\''+esc(p.id)+'\')">Reject</button></td></tr>').join('')||'<tr><td colspan="6">No pending payments</td></tr>';
+}
+function renderGens(){
+document.getElementById('genBody').innerHTML=generations.map(g=>{
+const commercial=g.licence==='commercial'||g.license==='commercial'||g.coin_source==='paid';
+return '<tr><td>'+esc(g.created_at||'')+'</td><td>'+esc(g.email||g.username||'')+'</td><td>'+esc(g.type||'')+'</td><td>'+esc(g.title||g.prompt||'')+'</td><td>'+esc(g.coins_used??'')+'</td><td>'+esc(g.coin_source||(commercial?'paid':'free'))+'</td><td>'+(commercial?'Commercial':'Personal')+'</td><td>'+esc(commercial&&g.type!=='video'?'Kept forever':g.expires_at||'')+'</td></tr>'}).join('')||'<tr><td colspan="8">No generations</td></tr>';
+}
+async function adjustCoins(id,type){
+const v=prompt((type==='paid'?'Paid Coins':'Free Coins')+' to add, negative to deduct. Example 100 or -10');
+if(!v)return;
+try{await post('/api/admin/adjust-coins',{user_id:id,coin_type:type,coins:parseInt(v,10)});msg.style.color='#4ade80';msg.textContent='✅ '+type+' coins updated';loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
+}
+async function toggleBan(id,ban){
+if(!confirm(ban?'Ban this user?':'Unban this user?'))return;
+try{await post('/api/admin/ban',{user_id:id,banned:ban});loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
+}
+async function confirmPayment(id){
+if(!confirm('Confirm payment, add Paid Coins, set Paid Account forever, retroactive unlock existing unexpired creations?'))return;
+try{await post('/api/admin/confirm-payment',{payment_id:id});msg.style.color='#4ade80';msg.textContent='✅ Payment confirmed';loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
+}
+async function rejectPayment(id){
+if(!confirm('Reject this payment?'))return;
+try{await post('/api/admin/reject-payment',{payment_id:id});loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
+}
+async function logout(){try{await fetch('/api/logout',{method:'POST'})}catch(e){}location.href='/login/'}
+async function loadAdmin(){
+try{
+const r=await fetch('/api/admin/dashboard');
+if(r.status===401||r.status===403){location.href='/login/';return}
+const j=await r.json();
+if(!r.ok)throw new Error(j.error||'Failed');
+users=j.users||[];payments=j.pending_payments||j.payments||[];generations=j.generations||[];
+document.getElementById('statUsers').textContent=j.total_users??users.length;
+document.getElementById('statActivated').textContent=j.activated_users??users.filter(u=>u.activated).length;
+document.getElementById('statPaid').textContent=j.paid_accounts??users.filter(u=>u.is_paid_account).length;
+document.getElementById('statPayments').textContent=payments.length;
+msg.textContent='';renderUsers();renderPayments();renderGens();
+}catch(e){
+msg.style.color='#f59e0b';msg.textContent='Admin frontend ready. Backend /api/admin/dashboard not connected yet.';
+renderUsers();renderPayments();renderGens();
+}
+}
+loadAdmin();
+</script></body></html>

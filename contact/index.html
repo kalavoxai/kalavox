@@ -10,11 +10,11 @@
 body{background:#08080f;color:#fff;min-height:100vh}
 .topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
 .logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
-.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0px}
+.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center}
 .logo-text span{color:#a855f7}
 .topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
 .wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
-.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
+.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px;box-shadow:0 10px 30px #a855f755}
 .pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
 h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px}
 h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -35,20 +35,22 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 <img src="/logo.png" class="hero-logo" alt="KalaVox">
 <span class="pill">Contact Us • Enquiry Form • Reply in 24 Hours</span>
 <h1>Contact Us.<br><em>We Are Here To Help.</em></h1>
-<p class="sub">Enquiry about Coins, AI Music, Vocal Remover, Song Cover, AI Video, Magic Box or Movie? Send us a message. We reply within 24 hours.</p>
+<p class="sub">Enquiry about Paid Coins, AI Music, Song Cover, AI Video, Magic Box, Movie, Signup or Referral Coins? Send us a message. We reply within 24 hours. Never send password or OTP.</p>
 <div class="box">
 <form action="https://formspree.io/f/xyejkvvp" method="POST">
 <label>Your Name *</label>
 <input type="text" name="name" placeholder="Your full name" required>
 <label>Your Email *</label>
 <input type="email" name="email" placeholder="you@example.com" required>
+<label>WhatsApp Number</label>
+<input type="text" name="whatsapp" placeholder="e.g. 60123456789">
 <label>Enquiry About *</label>
 <select name="enquiry" id="enquiry" onchange="fillMsg()">
-<option>KalaVox Coins - 100 Coins - RM10</option>
-<option>KalaVox Coins - 300 Coins - RM30</option>
-<option>KalaVox Coins - 600 Coins - RM60</option>
-<option>KalaVox Coins - 1000 Coins - RM100</option>
-<option>KalaVox Coins - 3000 Coins - RM300</option>
+<option>KalaVox Paid Coins - 100 Coins - RM10</option>
+<option>KalaVox Paid Coins - 300 Coins - RM30</option>
+<option>KalaVox Paid Coins - 600 Coins - RM60</option>
+<option>KalaVox Paid Coins - 1000 Coins - RM100</option>
+<option>KalaVox Paid Coins - 3000 Coins - RM300</option>
 <option>Magic Box Add-On - 1 Edit - 600 Coins - RM60</option>
 <option>Magic Box Add-On - 5 Edits - 2700 Coins - RM270</option>
 <option>Magic Box Add-On - 10 Edits - 5000 Coins - RM500</option>
@@ -56,68 +58,59 @@ textarea{height:140px;resize:vertical;line-height:1.6}
 <option>KalaVox Movie - Package 2 - Standard - RM1,988</option>
 <option>KalaVox Movie - Package 3 - Premium - RM2,988</option>
 <option>KalaVox Movie - Custom Project</option>
+<option>Signup / 20 Free Coins / Referral Coins</option>
+<option>Payment / Refund</option>
+<option>Facebook Hacked / Deleted - Manual Review</option>
+<option>Generation Bug - Wrong Song/Lyrics Refund Review</option>
+<option>Email / WhatsApp Change Problem</option>
+<option>Logo Rejected / Moderation</option>
+<option>Privacy / Delete Account</option>
+<option>Commercial Licence Question</option>
 <option>General Question</option>
 <option>Bug / Problem</option>
 <option>Copyright / Takedown</option>
 </select>
 <label>Message *</label>
-<textarea name="message" id="msg" required>Hi KalaVox team, I want: KalaVox Coins - 100 Coins - RM10. Please send me payment details. Thank you!</textarea>
+<textarea name="message" id="msg" required>Hi KalaVox team, I want: KalaVox Paid Coins - 100 Coins - RM10. Please send me payment details. Thank you!</textarea>
 <button class="btn btn-gold" type="submit">📩 Send Enquiry →</button>
 </form>
 <div style="text-align:center;margin-top:22px;padding-top:18px;border-top:1px solid #23233a">
 <p style="font-size:14px;font-weight:700;margin-bottom:10px">Prefer email?</p>
-<p style="font-size:13px;opacity:.7;line-height:1.6;margin-bottom:14px">If the form doesn't work, email us directly - we reply within 24 hours.</p>
+<p style="font-size:13px;opacity:.7;line-height:1.6;margin-bottom:14px">If the form doesn't work, email us directly, we reply within 24 hours.</p>
 <a href="mailto:hello@kalavox.app?subject=General%20Enquiry%20-%20KalaVox" class="btn btn-outline" style="margin-top:0">✉️ hello@kalavox.app - General</a>
 <a href="mailto:support@kalavox.app?subject=Support%20-%20KalaVox" class="btn btn-outline">🛟 support@kalavox.app - Support / Bug</a>
+<a href="https://www.facebook.com/kalavox.app" target="_blank" class="btn btn-outline">Facebook @kalavox.app</a>
+<a href="https://www.tiktok.com/@kalavox.app" target="_blank" class="btn btn-outline">TikTok @kalavox.app</a>
 </div>
-<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px;line-height:1.6">By sending, you agree to be contacted via email about your enquiry.<br>Only KalaVox team will contact you. No other programs sold in KalaVox.</p>
+<p style="text-align:center;font-size:12px;opacity:.55;margin-top:14px;line-height:1.6">By sending, you agree to be contacted via email / WhatsApp about your enquiry.<br>Only KalaVox team will contact you. Never send password, OTP, bank password or card PIN.</p>
 </div>
 </div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
+<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/pay/">Pay</a> • <a href="/terms/">Terms</a> • <a href="/privacy/">Privacy</a> • <a href="/contact/">Contact</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
 <script>
 function fillMsg(){
-var v=document.getElementById('enquiry').value;
-if(v==='General Question'){
-  document.getElementById('msg').value='Hi KalaVox team, I have a general question: [PLEASE WRITE YOUR QUESTION]. Thank you!';
-} else if(v==='Bug / Problem'){
-  document.getElementById('msg').value='Hi KalaVox team, I have a problem: [WHAT HAPPENED, WHICH PAGE, SCREENSHOT IF ANY]. My email: [YOUR EMAIL]. Thank you!';
-} else if(v==='Copyright / Takedown'){
-  document.getElementById('msg').value='Hi KalaVox team, Copyright / Takedown request:\n\n1. My name:\n2. Link to my original work:\n3. Link to KalaVox content:\n4. Proof of ownership:\n\nPlease review. Thank you!';
-} else if(v.indexOf('Magic Box')!==-1){
-  document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. 1 Edit = 1 Try, no free re-try for taste. Please send me payment details. Thank you!';
-} else {
-  document.getElementById('msg').value='Hi KalaVox team, I want: '+v+'. Please send me payment details. Thank you!';
-}
+var v=document.getElementById('enquiry').value,m=document.getElementById('msg');
+if(v==='General Question')m.value='Hi KalaVox team, I have a general question: [PLEASE WRITE YOUR QUESTION]. Thank you!';
+else if(v==='Bug / Problem')m.value='Hi KalaVox team, I have a problem: [WHAT HAPPENED, WHICH PAGE, SCREENSHOT IF ANY]. My email: [YOUR EMAIL]. Thank you!';
+else if(v==='Copyright / Takedown')m.value='Hi KalaVox team, Copyright / Takedown request:\n\n1. My name:\n2. Link to my original work:\n3. Link to KalaVox content:\n4. Proof of ownership:\n\nPlease review. Thank you!';
+else if(v.indexOf('Signup')!==-1)m.value='Hi KalaVox team, Signup / Free Coins question: [USERNAME, EMAIL, WHAT HAPPENED]. Thank you!';
+else if(v.indexOf('Payment')!==-1)m.value='Hi KalaVox team, Payment / Refund: [PRODUCT, AMOUNT, TRANSACTION REF, DATE]. Thank you!';
+else if(v.indexOf('Facebook')!==-1)m.value='Hi KalaVox team, Facebook manual review: [USERNAME, EMAIL, WHATSAPP, OLD FACEBOOK NAME/LINK, WHAT HAPPENED]. I understand Facebook is permanent identity anchor. Thank you!';
+else if(v.indexOf('Generation Bug')!==-1)m.value='Hi KalaVox team, Generation bug refund review: [SONG TITLE, DATE, COINS USED, PAID/FREE, WHAT IS WRONG]. Subjective dislike is not refund. Thank you!';
+else if(v.indexOf('Email / WhatsApp')!==-1)m.value='Hi KalaVox team, Email / WhatsApp change problem: [USERNAME, OLD, NEW, WHAT HAPPENED]. Thank you!';
+else if(v.indexOf('Logo')!==-1)m.value='Hi KalaVox team, Logo moderation: [USERNAME, EMAIL, LOGO DESCRIPTION]. Thank you!';
+else if(v.indexOf('Privacy')!==-1)m.value='Hi KalaVox team, Privacy / Delete account: [USERNAME, EMAIL, WHATSAPP, REQUEST]. Thank you!';
+else if(v.indexOf('Commercial')!==-1)m.value='Hi KalaVox team, Commercial licence question: [SONG TITLE, PAID COINS GENERATION DATE, WHERE I WANT TO USE]. Thank you!';
+else if(v.indexOf('Magic Box')!==-1)m.value='Hi KalaVox team, I want: '+v+'. 1 Edit = 1 Try, no free re-try for taste. Please send me payment details. Thank you!';
+else m.value='Hi KalaVox team, I want: '+v+'. Please send me payment details. Thank you!';
 }
 (function(){
-  var subject = new URLSearchParams(location.search).get('subject') || new URLSearchParams(location.search).get('product') || new URLSearchParams(location.search).get('pack');
-  if(!subject) return;
-  var sel = document.getElementById('enquiry');
-  var map = {'100':'KalaVox Coins - 100 Coins - RM10','300':'KalaVox Coins - 300 Coins - RM30','600':'KalaVox Coins - 600 Coins - RM60','1000':'KalaVox Coins - 1000 Coins - RM100','3000':'KalaVox Coins - 3000 Coins - RM300','magic-1':'Magic Box Add-On - 1 Edit - 600 Coins - RM60','magic-5':'Magic Box Add-On - 5 Edits - 2700 Coins - RM270','magic-10':'Magic Box Add-On - 10 Edits - 5000 Coins - RM500'};
-  if(map[subject]) subject = map[subject];
-  var found = false;
-  for(var i=0;i<sel.options.length;i++){
-    if(sel.options[i].value === subject || sel.options[i].text === subject){
-      sel.selectedIndex = i; found = true; break;
-    }
-  }
-  if(!found){
-    if(subject.indexOf('Magic Box')!==-1 && subject.indexOf('5 Edits')!==-1) sel.value = 'Magic Box Add-On - 5 Edits - 2700 Coins - RM270';
-    else if(subject.indexOf('Magic Box')!==-1 && subject.indexOf('10 Edits')!==-1) sel.value = 'Magic Box Add-On - 10 Edits - 5000 Coins - RM500';
-    else if(subject.indexOf('Magic Box')!==-1) sel.value = 'Magic Box Add-On - 1 Edit - 600 Coins - RM60';
-    else if(subject.indexOf('Package 1') !== -1) sel.value = 'KalaVox Movie - Package 1 - Short - RM988';
-    else if(subject.indexOf('Package 2') !== -1) sel.value = 'KalaVox Movie - Package 2 - Standard - RM1,988';
-    else if(subject.indexOf('Package 3') !== -1) sel.value = 'KalaVox Movie - Package 3 - Premium - RM2,988';
-    else if(subject.indexOf('Movie') !== -1) sel.value = 'KalaVox Movie - Custom Project';
-    else if(subject.indexOf('3000 Coins') !== -1) sel.value = 'KalaVox Coins - 3000 Coins - RM300';
-    else if(subject.indexOf('100 Coins') !== -1) sel.value = 'KalaVox Coins - 100 Coins - RM10';
-    else if(subject.indexOf('300 Coins') !== -1) sel.value = 'KalaVox Coins - 300 Coins - RM30';
-    else if(subject.indexOf('600 Coins') !== -1) sel.value = 'KalaVox Coins - 600 Coins - RM60';
-    else if(subject.indexOf('1000 Coins') !== -1) sel.value = 'KalaVox Coins - 1000 Coins - RM100';
-    else if(subject.indexOf('Copyright') !== -1 || subject.indexOf('Takedown') !== -1) sel.value = 'Copyright / Takedown';
-    else if(subject.indexOf('Bug') !== -1) sel.value = 'Bug / Problem';
-  }
-  fillMsg();
+var q=new URLSearchParams(location.search),subject=q.get('subject')||q.get('product')||q.get('pack');
+if(!subject)return;
+var sel=document.getElementById('enquiry');
+var map={'100':'KalaVox Paid Coins - 100 Coins - RM10','300':'KalaVox Paid Coins - 300 Coins - RM30','600':'KalaVox Paid Coins - 600 Coins - RM60','1000':'KalaVox Paid Coins - 1000 Coins - RM100','3000':'KalaVox Paid Coins - 3000 Coins - RM300','magic-1':'Magic Box Add-On - 1 Edit - 600 Coins - RM60','magic-5':'Magic Box Add-On - 5 Edits - 2700 Coins - RM270','magic-10':'Magic Box Add-On - 10 Edits - 5000 Coins - RM500','Package 1':'KalaVox Movie - Package 1 - Short - RM988','Package 2':'KalaVox Movie - Package 2 - Standard - RM1,988','Package 3':'KalaVox Movie - Package 3 - Premium - RM2,988'};
+if(map[subject])subject=map[subject];
+for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===subject){sel.selectedIndex=i;break;}}
+fillMsg();
 })();
 </script>
 </body>

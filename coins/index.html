@@ -1,108 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buy Coins - KalaVox</title>
-<link rel="icon" href="/logo.png">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buy Coins - KalaVox</title><link rel="icon" href="/logo.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#08080f;z-index:100}
-.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
-.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
-.logo-text span{color:#a855f7}
-.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
-.wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
-.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
-.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
-h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px}
-h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{opacity:.75;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto}
-.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
-.box h2{font-size:19px;margin-bottom:10px;color:#d8b4fe}
-.box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
-.box ul{padding-left:18px;margin:8px 0}
-.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
-.btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
-.balance{background:linear-gradient(135deg,#f59e0b,#a855f7);border-radius:18px;padding:16px;text-align:center;margin-top:20px}
-.coin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.coin-card{background:#0a0a15;border:2px solid #2d2d44;border-radius:18px;padding:18px;text-align:center;cursor:pointer;position:relative}
-.coin-card.active{border-color:#f59e0b;background:#1a1200}
-.coin-card .badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#000;font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px}
-.coin-card b{font-size:26px;display:block}
-.coin-card span{font-size:13px;opacity:.7}
-.coin-card p{font-size:12px;opacity:.6;margin-top:6px}
-.pay-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.opt{background:#1a1a2e;border:1px solid #2d2d44;color:#fff;padding:10px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
-.opt.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:none}
-.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
-.warn{background:#2a1a00;border:1px solid #f59e0b55;border-radius:14px;padding:14px;margin-top:14px}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-td,th{padding:10px;border-bottom:1px solid #23233a;text-align:left}
-th{color:#d8b4fe;font-size:13px}
-</style>
-</head>
-<body>
-<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/library/">My Library</a></div>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh;padding:20px 16px}.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
+.logo img{height:44px;width:44px;border-radius:12px;object-fit:cover}.logo span{color:#a855f7}
+.pill{background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+h1{font-size:34px;margin:24px 0 8px;text-align:center}h1 span{color:#a855f7}
+.sub{text-align:center;opacity:.75;line-height:1.6;font-size:14px}
+.balances{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+@media(max-width:600px){.balances{grid-template-columns:1fr}}
+.balance{background:#12121f;border:1px solid #23233a;border-radius:16px;padding:18px;text-align:center;line-height:1.7}
+.balance b{font-size:28px;color:#fbbf24}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-top:20px}
+.pack{background:#12121f;border:1px solid #2d2d44;border-radius:18px;padding:20px;text-align:center;line-height:1.7;cursor:pointer;color:#fff}
+.pack.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
+.pack .coins{font-size:26px;font-weight:900}.pack .price{font-size:20px;font-weight:900;color:#fbbf24}
+.pack.active .price{color:#fff}.badge{font-size:12px;font-weight:900;background:#fff;color:#7c3aed;border-radius:999px;padding:3px 9px}
+.box{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:20px;margin-top:18px}
+label{font-size:13px;font-weight:700;display:block;margin:16px 0 6px}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
+.submit{width:100%;padding:17px;border:0;border-radius:14px;margin-top:20px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
+#msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
+.note{font-size:13px;opacity:.7;line-height:1.7;margin-top:12px}
+.footer{text-align:center;opacity:.55;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+</style></head><body>
 <div class="wrap">
-<img src="/icon-coins.png" class="hero-logo" alt="Coins">
-<span class="pill">Coins • Pay Per Use • No Subscription</span>
-<h1>Buy Coins.<br><em>No Subscription. No Lock-In.</em></h1>
-<p class="sub">1 Coin = RM0.10. Pay only when you create. Coins never force you to pay monthly. Buy once, use anytime.</p>
-
-<div class="balance"><p style="font-size:13px;opacity:.85">YOUR BALANCE</p><b id="balanceText" style="font-size:24px">20 Coins</b><p style="font-size:13px;margin-top:4px">20 Coins = RM2.00 value • Enough for 2 Covers / 2 Songs</p></div>
-
-<div class="box">
-<h2>🪙 Choose Your Pack</h2>
-<p style="font-size:13px">Tap a pack to select it. 10 Coins = RM1.00</p>
-<div class="coin-grid">
-<div class="coin-card" onclick="pickPack(this,100,10,'Starter Pack')"><b>100 Coins</b><span>RM10.00</span><p>10 Covers / 10 Songs<br>Perfect to try</p></div>
-<div class="coin-card active" onclick="pickPack(this,500,45,'Popular Pack')"><span class="badge">MOST POPULAR</span><b>500 Coins</b><span>RM45.00</span><p>50 Covers / 50 Songs<br>Save RM5.00</p></div>
-<div class="coin-card" onclick="pickPack(this,1000,80,'Creator Pack')"><span class="badge">BEST VALUE</span><b>1,000 Coins</b><span>RM80.00</span><p>100 Covers / 100 Songs<br>Save RM20.00</p></div>
-<div class="coin-card" onclick="pickPack(this,2500,180,'Studio Pack')"><b>2,500 Coins</b><span>RM180.00</span><p>250 Covers / 250 Songs<br>Save RM70.00 • For serious creators</p></div>
+<div class="top"><a class="logo" href="/"><img src="/logo.png" alt="KalaVox">Kala<span>Vox</span></a>
+<div><a class="pill" href="/library/">Library</a> <a class="pill" href="/">Home</a></div></div>
+<h1>BUY <span>COINS</span></h1>
+<p class="sub">10 coins = RM1.00 • No discount • Manual payment, no gateway fee<br>Paid Coins = Commercial, clean / own logo, MP3, kept forever for Music/Cover</p>
+<div class="balances">
+<div class="balance">🪙 Paid Coins<br><b id="paidBal">-</b><br><small>Commercial generations</small></div>
+<div class="balance">🎁 Free Coins<br><b id="freeBal">-</b><br><small>Personal, watermark, 14 days Music/Cover</small></div>
 </div>
-
-<h2 style="margin-top:22px">💳 Payment Method</h2>
-<div class="pay-row" id="payRow">
-<button class="opt active" onclick="selPay(this)">Touch 'n Go eWallet</button>
-<button class="opt" onclick="selPay(this)">FPX Online Banking</button>
-<button class="opt" onclick="selPay(this)">DuitNow QR</button>
-<button class="opt" onclick="selPay(this)">Credit / Debit Card</button>
+<div class="packs" id="packs">
+<button class="pack" data-coins="100" data-price="10"><div class="coins">100 coins</div><div class="price">RM10</div>10 Standard Songs</button>
+<button class="pack active" data-coins="300" data-price="30"><span class="badge">Most Popular</span><div class="coins">300 coins</div><div class="price">RM30</div>2 Premium Videos 15s</button>
+<button class="pack" data-coins="600" data-price="60"><div class="coins">600 coins</div><div class="price">RM60</div>60 Standard Songs</button>
+<button class="pack" data-coins="1000" data-price="100"><span class="badge">Best for Creators</span><div class="coins">1,000 coins</div><div class="price">RM100</div>50 Premium Songs</button>
+<button class="pack" data-coins="3000" data-price="300"><span class="badge">Serious Creators</span><div class="coins">3,000 coins</div><div class="price">RM300</div>20 Premium Videos 15s</button>
 </div>
-
-<div class="warn"><p id="summaryText"><b>Selected:</b> 500 Coins - Popular Pack - RM45.00 • Payment: Touch 'n Go eWallet</p><p style="font-size:12px;margin-top:6px;opacity:.8">Coins are added instantly after payment. Coins do not expire. No refund for used Coins. Unused Coins can be refunded within 14 days - see Terms.</p></div>
-<button class="btn btn-gold" id="buyBtn" onclick="buyCoins()">Pay RM45.00 - Get 500 Coins →</button>
-<p style="text-align:center;font-size:12px;margin-top:10px">Secure payment via Malaysia payment gateway. No card details stored by KalaVox.</p>
-<div id="successBox" style="display:none;background:#052e16;border:1px solid #4ade80;border-radius:14px;padding:16px;margin-top:14px;text-align:center"><h3 style="color:#4ade80">✅ Payment Successful!</h3><p id="successText" style="font-size:14px;margin-top:6px"></p><a class="btn btn-gold" href="/song-cover/">Start Creating →</a></div>
+<form class="box" id="buyForm">
+<h2 id="selected">Selected: 300 coins, RM30</h2>
+<p class="note">Pay manually using payment details shown by admin / WhatsApp, then submit proof. Coins added after admin confirms. First purchase: existing unexpired free creations convert to Commercial, watermark removed.</p>
+<label>Payment Method</label>
+<select name="method" required><option value="">Choose method</option><option>Bank Transfer</option><option>DuitNow</option><option>Touch n Go eWallet</option><option>Other</option></select>
+<label>Your Name / Reference</label><input name="reference" placeholder="Name used for payment" required>
+<label>Upload Payment Proof</label><input type="file" name="proof" accept="image/*,.pdf" required>
+<button class="submit" id="submitBtn">Submit Payment, 300 Coins RM30</button>
+<div id="msg"></div>
+<p class="note">Paid Account forever after first purchase, even balance zero: queue priority, Private, own logo, Paid badge. Future Free Coins generations remain Personal watermark. Coins cannot mix in one generation.</p>
+</form>
+<div class="footer"><a href="/">Home</a> • <a href="/ai-music/">AI Music</a> • <a href="/ai-video/">AI Video</a> • <a href="/library/">Library</a><br>© 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd.</div>
 </div>
-
-<div class="box"><h2>💰 What Can Coins Do?</h2>
-<table>
-<tr><th>What</th><th>Coins</th><th>RM</th></tr>
-<tr><td>🎵 AI Music - 1 Song</td><td>10 Coins</td><td>RM1.00</td></tr>
-<tr><td>🎨 Song Cover - 1 Cover</td><td>10 Coins</td><td>RM1.00</td></tr>
-<tr><td>🎬 AI Video - 1 Video (15s)</td><td>30 Coins</td><td>RM3.00</td></tr>
-<tr><td>🎬 AI Video - 1 Video (30s)</td><td>50 Coins</td><td>RM5.00</td></tr>
-<tr><td>🎞️ Movie - 1 Scene</td><td>100 Coins</td><td>RM10.00</td></tr>
-</table>
-<p style="font-size:12px;margin-top:10px">First Song FREE (1 time) • First Cover FREE (1 time) • First Video FREE (1 time). After that, Coins apply.</p></div>
-
-<div class="box"><h2>⭐ Why Coins, Not Subscription?</h2><p>✅ No RM30 / month forced payment<br>✅ Pay RM10, get 10 songs - use when you want<br>✅ Coins never expire<br>✅ Cheaper than monthly subscriptions - if you only make 3 songs a month, you pay RM3, not RM45<br>✅ Perfect for students, new creators, part-time creators</p></div>
-
-<div class="box"><h2>❓ Coins FAQ</h2><p><b>Do Coins expire?</b><br>No. Coins stay in your account until you use them.<br><br><b>Can I get refund?</b><br>Unused Coins - Yes, within 14 days. Used Coins - No, because generation already used AI cost.<br><br><b>What if generation fails?</b><br>Coins are refunded automatically if KalaVox fails to generate. You never pay for a failed generation.<br><br><b>Can I transfer Coins?</b><br>No. Coins are tied to your account only.</p></div>
-
-<div class="box"><p style="text-align:center">Need help? <a href="/contact/" style="color:#a855f7">Contact Us</a></p><a class="btn btn-dark" href="/">← Back to Home</a><a class="btn btn-dark" href="/library/">📚 My Library</a></div>
-</div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy & Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
-
 <script>
-let coins=20, selCoins=500, selPrice=45, selName='Popular Pack', selPay='Touch \'n Go eWallet';
-function pickPack(el,c,p,n){ document.querySelectorAll('.coin-card').forEach(x=>x.classList.remove('active')); el.classList.add('active'); selCoins=c; selPrice=p; selName=n; update(); }
-function selPay(el){ document.querySelectorAll('#payRow .opt').forEach(x=>x.classList.remove('active')); el.classList.add('active'); selPay=el.innerText; update(); }
-function update(){ document.getElementById('summaryText').innerHTML='<b>Selected:</b> '+selCoins+' Coins - '+selName+' - RM'+selPrice.toFixed(2)+' • Payment: '+selPay; document.getElementById('buyBtn').innerText='Pay RM'+selPrice.toFixed(2)+' - Get '+selCoins+' Coins →'; }
-function buyCoins(){ let b=document.getElementById('buyBtn'); b.innerText='⏳ Processing payment...'; b.disabled=true; setTimeout(()=>{ coins+=selCoins; document.getElementById('balanceText').innerText=coins+' Coins'; document.getElementById('successText').innerText='You bought '+selCoins+' Coins ('+selName+') for RM'+selPrice.toFixed(2)+' via '+selPay+'. New balance: '+coins+' Coins.'; document.getElementById('successBox').style.display='block'; b.innerText='Pay RM'+selPrice.toFixed(2)+' - Get '+selCoins+' Coins →'; b.disabled=false; document.getElementById('successBox').scrollIntoView({behavior:'smooth'}); },1200); }
-</script>
-</body>
-</html>
+let coins=300,price=30;const msg=document.getElementById('msg');
+document.querySelectorAll('.pack').forEach(b=>b.onclick=()=>{
+coins=parseInt(b.dataset.coins,10);price=parseInt(b.dataset.price,10);
+document.querySelectorAll('.pack').forEach(x=>x.classList.toggle('active',x===b));
+document.getElementById('selected').textContent='Selected: '+coins.toLocaleString()+' coins, RM'+price;
+document.getElementById('submitBtn').textContent='Submit Payment, '+coins.toLocaleString()+' Coins RM'+price;
+});
+fetch('/api/me').then(r=>r.ok?r.json():null).then(j=>{
+if(!j)return;
+document.getElementById('paidBal').textContent=j.paid_coins??'-';
+document.getElementById('freeBal').textContent=j.free_coins??'-';
+}).catch(()=>{});
+document.getElementById('buyForm').onsubmit=async e=>{
+e.preventDefault();
+const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting...';
+const data=new FormData(e.target);data.append('coins',coins);data.append('price_rm',price);
+try{
+const r=await fetch('/api/payments/manual',{method:'POST',body:data});
+const j=await r.json().catch(()=>({}));
+if(r.status===401){location.href='/login/';return}
+if(!r.ok)throw new Error(j.error||'Submit failed');
+msg.style.color='#4ade80';msg.textContent='✅ Payment submitted. Admin will confirm and add '+coins.toLocaleString()+' Paid Coins.';
+}catch(err){
+msg.style.color='#f59e0b';
+msg.textContent='Frontend ready. Backend /api/payments/manual not connected yet, no payment recorded. '+err.message;
+}finally{btn.disabled=false;btn.textContent='Submit Payment, '+coins.toLocaleString()+' Coins RM'+price}
+};
+</script></body></html>

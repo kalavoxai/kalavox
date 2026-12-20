@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings - KalaVox</title><link rel="icon" href="/logo.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh;padding:20px 16px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
+.logo img{height:44px;width:44px;border-radius:12px;object-fit:cover}.logo span{color:#a855f7}
+.pill{background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+h1{font-size:32px;margin:22px 0 8px;text-align:center}h1 span{color:#a855f7}
+.box{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:20px;margin-top:16px}
+.box h2{font-size:18px;color:#d8b4fe;margin-bottom:8px}
+.box p{font-size:14px;opacity:.75;line-height:1.7}
+label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:12px;margin-top:16px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
+.btn-dark{background:#1a1a2e;border:1px solid #2d2d44}.btn-red{background:#dc2626}
+#msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
+.info{line-height:1.9;font-size:15px}
+.footer{text-align:center;opacity:.55;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+</style></head><body>
+<div class="wrap">
+<div class="top">
+<a class="logo" href="/"><img src="/logo.png" alt="KalaVox">Kala<span>Vox</span></a>
+<div><a class="pill" href="/library/">Library</a> <a class="pill" href="#" onclick="logout();return false">Logout</a></div>
+</div>
+<h1>ACCOUNT <span>SETTINGS</span></h1>
+<div id="msg">Loading account...</div>
+
+<div class="box"><h2>My Account</h2><div class="info" id="account">-</div></div>
+
+<div class="box"><h2>Paid Own Logo</h2>
+<p>Paid Account only. PNG transparent recommended, min 500px wide, max 2MB. Fixed bottom-right, same size as KalaVox watermark. Applies to Commercial generations only. No logo = clean.</p>
+<form id="logoForm">
+<label>Upload Logo PNG</label><input type="file" name="logo" accept="image/png" required>
+<button>Upload Logo for Review</button>
+</form>
+<button class="btn-dark" onclick="removeLogo()">Remove My Logo, Use Clean</button>
+</div>
+
+<div class="box"><h2>Change Email</h2>
+<p>Password + new email code + WhatsApp OTP required. Old email notified. No duplicate. 30-day cooldown after change.</p>
+<form id="emailForm">
+<label>New Email</label><input name="new_email" type="email" required placeholder="new@email.com">
+<label>Current Password</label><input name="password" type="password" required minlength="10">
+<button>Send Verification Codes</button>
+</form>
+</div>
+
+<div class="box"><h2>Change WhatsApp Number</h2>
+<p>Password + OTP to new WhatsApp + email code required. No duplicate. 30-day cooldown after change.</p>
+<form id="waForm">
+<label>New WhatsApp Number</label><input name="new_phone" required placeholder="+60123456789">
+<label>Current Password</label><input name="password" type="password" required minlength="10">
+<button>Send Verification Codes</button>
+</form>
+</div>
+
+<div class="box"><h2>Facebook</h2>
+<p id="fbInfo">Facebook connected is permanent identity anchor. Cannot change self-service. If hacked or deleted, contact admin for manual review.</p>
+<a href="/contact/" style="color:#a855f7">Contact Admin →</a>
+</div>
+
+<div class="box"><h2>Devices</h2>
+<p>1 Mobile/Tablet + 1 Desktop active. New same-type login kicks out old same-type device.</p>
+<div class="info" id="devices">-</div>
+<button class="btn-dark" onclick="logoutAll()">Logout All Devices</button>
+</div>
+
+<div class="box"><h2>Delete Account</h2>
+<p>Password + WhatsApp OTP required. 30-day grace period, login cancels deletion. After 30 days creations deleted, unused coins forfeited, no refund. Email, WhatsApp and Facebook blocked re-register 12 months.</p>
+<form id="deleteForm">
+<label>Current Password</label><input name="password" type="password" required minlength="10">
+<label>Type DELETE to confirm</label><input name="confirm" required placeholder="DELETE">
+<button class="btn-red">Request Delete Account</button>
+</form>
+</div>
+
+<div class="footer"><a href="/">Home</a> • <a href="/library/">Library</a> • <a href="/coins/">Coins</a> • <a href="/terms/">Terms</a><br>© 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd.</div>
+</div>
+<script>
+const msg=document.getElementById('msg');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(text,ok){msg.style.color=ok?'#4ade80':'#f87171';msg.textContent=text;window.scrollTo({top:0,behavior:'smooth'})}
+async function postJson(url,data){
+const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+const j=await r.json().catch(()=>({}));
+if(r.status===401){location.href='/login/';throw new Error('Please login')}
+if(!r.ok)throw new Error(j.error||'Failed');
+return j;
+}
+async function logout(){try{await fetch('/api/logout',{method:'POST'})}catch(e){}location.href='/login/'}
+async function logoutAll(){try{await postJson('/api/logout-all',{});location.href='/login/'}catch(e){show('❌ '+e.message)}}
+async function removeLogo(){if(!confirm('Remove logo? Commercial creations will be clean.'))return;try{await postJson('/api/settings/logo/remove',{});show('✅ Logo removed',true)}catch(e){show('❌ '+e.message)}}
+document.getElementById('logoForm').onsubmit=async e=>{
+e.preventDefault();
+try{
+const r=await fetch('/api/settings/logo',{method:'POST',body:new FormData(e.target)});
+const j=await r.json().catch(()=>({}));
+if(!r.ok)throw new Error(j.error||'Upload failed');
+show('✅ Logo uploaded, pending moderation review',true);e.target.reset();
+}catch(err){show('❌ '+err.message)}
+};
+document.getElementById('emailForm').onsubmit=async e=>{
+e.preventDefault();
+try{await postJson('/api/settings/change-email',Object.fromEntries(new FormData(e.target)));show('✅ Codes sent to new email and WhatsApp',true)}catch(err){show('❌ '+err.message)}
+};
+document.getElementById('waForm').onsubmit=async e=>{
+e.preventDefault();
+try{await postJson('/api/settings/change-whatsapp',Object.fromEntries(new FormData(e.target)));show('✅ Codes sent to new WhatsApp and email',true)}catch(err){show('❌ '+err.message)}
+};
+document.getElementById('deleteForm').onsubmit=async e=>{
+e.preventDefault();
+const data=Object.fromEntries(new FormData(e.target));
+if(data.confirm!=='DELETE'){show('❌ Type DELETE exactly');return}
+if(!confirm('Request delete account? 30-day grace period starts after WhatsApp OTP.'))return;
+try{await postJson('/api/settings/delete-account',data);show('✅ WhatsApp OTP sent to confirm deletion',true)}catch(err){show('❌ '+err.message)}
+};
+async function load(){
+try{
+const r=await fetch('/api/settings');
+if(r.status===401){location.href='/login/';return}
+const j=await r.json();
+if(!r.ok)throw new Error(j.error||'Failed');
+msg.textContent='';
+document.getElementById('account').innerHTML=
+'<b>'+esc(j.username||'')+'</b> '+(j.is_paid_account?'⭐ Paid Account forever':'Free Account')+'<br>'+
+esc(j.full_name||'')+'<br>Email: '+esc(j.email||'')+' '+(j.email_verified?'✅':'❌')+'<br>'+
+'WhatsApp: '+esc(j.phone||'')+' '+(j.whatsapp_verified?'✅':'❌')+'<br>'+
+'Facebook: '+(j.facebook_connected?'✅ Connected':'❌ Not connected')+'<br>'+
+'🪙 Paid Coins: <b>'+esc(j.paid_coins??0)+'</b> • 🎁 Free Coins: <b>'+esc(j.free_coins??0)+'</b><br>'+
+'Logo: '+esc(j.logo_status||'No logo, Commercial clean');
+document.getElementById('devices').innerHTML=
+'📱 Mobile/Tablet: '+esc(j.mobile_device||'None')+'<br>💻 Desktop: '+esc(j.desktop_device||'None');
+}catch(e){
+msg.style.color='#f59e0b';msg.textContent='Settings frontend ready. Backend /api/settings not connected yet.';
+document.getElementById('account').textContent='Login account details will load here.';
+document.getElementById('devices').textContent='Mobile/Tablet and Desktop sessions will load here.';
+}
+}
+load();
+</script></body></html>
