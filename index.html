@@ -4,31 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KalaVox - AI Music, AI Video & Movie | Pay With Coins</title>
-<link rel="icon" href="/logo.png">
+<link rel="icon" href="/logo-header.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#08080f;z-index:100}
-.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
-.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
-.logo-text span{color:#a855f7}
-.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
-.hero-bg{background:linear-gradient(rgba(8,8,15,.65),rgba(8,8,15,.95)),url('/hero-bg.jpg') center/cover no-repeat;padding:20px 0 40px;border-radius:0 0 30px 30px}
-.wrap{max-width:900px;margin:0 auto;padding:10px 20px 30px;text-align:center}
-.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
-h1{font-size:38px;line-height:1.1;font-weight:900;margin:16px 0 10px;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:100;border-bottom:1px solid #e5e5ef}
+.logo-img{height:46px;width:auto;object-fit:contain;display:block}
+.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:#08080f;padding:10px 16px;border-radius:999px}
+.topbar a.logo-link{background:none;padding:0}
+.hero{position:relative;max-width:1100px;margin:0 auto;overflow:hidden;border-radius:0 0 30px 30px;background:#fff}
+.hero img.main{width:100%;height:520px;object-fit:cover;object-position:68% center;display:block}
+.hero-overlay{position:absolute;left:0;top:0;bottom:0;width:52%;display:flex;flex-direction:column;justify-content:center;padding:28px;background:linear-gradient(90deg,rgba(255,255,255,.94),rgba(255,255,255,.78) 62%,rgba(255,255,255,0))}
+.hero-overlay h1{color:#08080f;font-size:42px;line-height:1.08;font-weight:900;margin:0 0 12px}
 h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{opacity:.9;font-size:16px;line-height:1.6;max-width:620px;margin:0 auto;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.hero-overlay .sub{color:#222;font-size:16px;line-height:1.6;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:10px 20px 30px;text-align:center;position:relative}
 .box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
 .box h2{font-size:19px;margin-bottom:10px;color:#d8b4fe}
 .box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
 .btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;margin-top:18px;border:none;cursor:pointer}
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
-.btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:32px}.box .grid{grid-template-columns:1fr 1fr !important}.box .grid .mini{padding:12px 8px}}
-.card{background:#0a0a15;border:1px solid #2d2d44;border-radius:20px;padding:20px;text-align:center}
-.card img{height:64px;width:64px;object-fit:cover;border-radius:14px;margin-bottom:10px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.box .grid{grid-template-columns:1fr 1fr !important}.box .grid .mini{padding:12px 8px}.hero img.main{height:440px;object-position:72% center}.hero-overlay{width:68%;padding:20px}.hero-overlay h1{font-size:30px}.hero-overlay .sub{font-size:14px}}
+.card{background:#0a0a15;border:1px solid #2d2d44;border-radius:20px;padding:22px 20px;text-align:center}
+.card img{height:88px;width:88px;object-fit:cover;border-radius:20px;margin-bottom:12px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .card b{font-size:16px;display:block}
 .card p{font-size:13px;opacity:.7;margin:6px 0 12px;line-height:1.6}
 .card a{display:block;background:#1a1a2e;border:1px solid #2d2d44;color:#fff;text-decoration:none;padding:11px;border-radius:10px;font-weight:700;font-size:14px}
@@ -37,32 +36,34 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 .mini{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:16px;text-align:center}
 .mini b{font-size:15px}.mini p{font-size:13px;opacity:.7;margin-top:4px;line-height:1.6}
 .mini .price{font-size:20px;font-weight:900;margin:8px 0}
-.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
-.box-icon{height:64px;width:64px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 12px}
+.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
+.footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
+.box-icon{height:88px;width:88px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 12px;box-shadow:0 10px 26px rgba(245,158,11,.28)}
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
 td,th{padding:10px;border-bottom:1px solid #23233a;text-align:left}
 th{color:#d8b4fe;font-size:13px}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
+<div class="topbar"><a href="/" class="logo-link"><img src="/logo-header.png" class="logo-img" alt="KalaVox"></a><a href="/coins/">Buy Coins</a></div>
 
-<div class="hero-bg">
-<div class="wrap">
-<img src="/logo.png" class="hero-logo" alt="KalaVox">
+<div class="hero">
+<img class="main" src="/hero-main.jpg" alt="KalaVox AI Music Video Movie">
+<div class="hero-overlay">
 <h1>Create Music.<br><em>Make Video. Build Movie.</em></h1>
 <p class="sub">AI Music, Cover, Video &amp; Movie - Over 40 Languages - Commercial License<br><br>20 Free Coins to try = 2 Standard Songs or 1 Premium Song. After that, buy Coins to continue. 10 Coins = RM1.00</p>
-<a class="btn btn-gold" href="/coins/" style="max-width:420px;margin:18px auto 0">Buy Coins - From RM10 →</a><a class="btn" href="/signup/" style="max-width:420px;margin:12px auto 0;background:#fff;color:#08080f">🎁 SIGN &amp; SHARE - Get Free Coins →</a>
-<p style="font-size:13px;opacity:.85;margin-top:10px">Sign up free • Share with friends • Earn 1 Coin per friend, max 10 Coins</p>
 </div>
 </div>
 
 <div class="wrap">
+<a class="btn btn-gold" href="/coins/" style="max-width:420px;margin:18px auto 0">Buy Coins - From RM10 →</a><a class="btn" href="/signup/" style="max-width:420px;margin:12px auto 0;background:#fff;color:#08080f">🎁 SIGN &amp; SHARE - Get Free Coins →</a>
+<p style="font-size:13px;opacity:.85;margin-top:10px">Sign up free • Share with friends • Earn 1 Coin per friend, max 10 Coins</p>
+
 <div class="grid">
 <div class="card"><img src="/icon-ai-music.png" alt="AI Music"><b>AI Music</b><p>Original song from your idea. Style + Mood + Language.<br><b style="color:#fff">Standard 10 • Premium 20 • Licensed 50 Coins / song</b></p><a class="gold" href="/ai-music/">Create Song →</a></div>
-<div class="card"><img src="/icon-cover.png" alt="Song Cover"><b>Song Cover</b><p>Cover Art for your song - for Spotify &amp; TikTok.<br><b style="color:#fff">Coins: 10 Coins / cover</b></p><a class="gold" href="/song-cover/">Make Cover →</a></div>
-<div class="card"><img src="/icon-video.png" alt="AI Video"><b>AI Video</b><p>Template Video or True AI Video from your song.<br><b style="color:#fff"> Template 50 • Standard 120 • Premium 150 • Hero 400 Coins</b></p><a class="gold" href="/ai-video/">Make Video →</a><a class="link" href="/ai-video-styles/">View All 38 Styles →</a></div>
-<div class="card"><img src="/icon-movie.png" alt="AI Movie"><b>AI Movie</b><p>From script to final film. Full movie production.<br><b style="color:#fff">From RM988</b></p><a class="gold" href="/movie/">Build Movie →</a></div>
+<div class="card"><img src="/icon-ai-song-cover.png" alt="Song Cover"><b>Song Cover</b><p>Cover Art for your song - for Spotify &amp; TikTok.<br><b style="color:#fff">Coins: 10 Coins / cover</b></p><a class="gold" href="/song-cover/">Make Cover →</a></div>
+<div class="card"><img src="/icon-ai-video.png" alt="AI Video"><b>AI Video</b><p>Template Video or True AI Video from your song.<br><b style="color:#fff">Template 50 • Standard 120 • Premium 150 • Hero 400 Coins</b></p><a class="gold" href="/ai-video/">Make Video →</a><a class="link" href="/ai-video-styles/">View All 38 Styles →</a></div>
+<div class="card"><img src="/icon-ai-movie.png" alt="AI Movie"><b>AI Movie</b><p>From script to final film. Full movie production.<br><b style="color:#fff">From RM988</b></p><a class="gold" href="/movie/">Build Movie →</a></div>
 </div>
 
 <div class="box" style="text-align:center">
@@ -103,6 +104,7 @@ th{color:#d8b4fe;font-size:13px}
 <p>✅ One-stop &amp; user-friendly - AI Songs, Video, Movie making &amp; Editors, plus upload songs from any AI platform</p>
 </div>
 </div>
- <div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
+
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 </body>
 </html>
