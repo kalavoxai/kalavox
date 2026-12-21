@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Signup - KalaVox</title><link rel="icon" href="/logo.png">
+<title>Signup - KalaVox</title><link rel="icon" href="/logo-header.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#08080f;color:#fff;min-height:100vh;padding:20px 16px}
-.wrap{max-width:680px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
-.logo img{height:44px;width:44px;border-radius:12px;object-fit:cover}.logo span{color:#a855f7}
-.pill{background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
-h1{font-size:34px;margin:24px 0 8px;text-align:center}h1 span{color:#a855f7}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh}
+.topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:rgba(8,8,15,.97);z-index:100;border-bottom:1px solid #23233a}
+.topbar>a:first-child{background:#fff;padding:6px 16px 6px 14px;border-radius:999px;display:flex;align-items:center}
+.logo-img{height:38px;width:auto;object-fit:contain;display:block}
+.top-actions a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:#1a1a2e;border:1px solid #2d2d44;padding:10px 16px;border-radius:999px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 30px}
+.page-icon{height:190px;width:190px;object-fit:cover;object-position:center;clip-path:circle(31% at 50% 50%);display:block;margin:-32px auto -28px}
+h1{font-size:34px;margin:18px 0 8px;text-align:center}h1 span{color:#a855f7}
 .sub{text-align:center;opacity:.75;line-height:1.7;font-size:14px}
-.box{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:20px;margin-top:18px}
+.box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:20px;margin-top:18px}
 .step{border:1px solid #2d2d44;border-radius:16px;padding:16px;margin-top:14px}
 .step h2{font-size:17px;color:#d8b4fe;line-height:1.5}
 label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
@@ -24,13 +25,13 @@ button{width:100%;padding:15px;border:0;border-radius:12px;margin-top:14px;font-
 .note{font-size:13px;opacity:.7;line-height:1.7;margin-top:10px}
 .check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.6}
 .check input{width:auto;margin-top:4px}
-.footer{text-align:center;opacity:.55;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+.footer{text-align:center;opacity:.65;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+.footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
+@media(max-width:600px){.logo-img{height:34px}.top-actions a{padding:9px 12px;font-size:13px}}
 </style></head><body>
+<div class="topbar"><a href="/"><img src="/logo-header.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a href="/login/">Login</a></div></div>
 <div class="wrap">
-<div class="top">
-<a class="logo" href="/"><img src="/logo.png" alt="KalaVox">Kala<span>Vox</span></a>
-<a class="pill" href="/login/">Login</a>
-</div>
+<img src="/icon-coins.png" class="page-icon" alt="KalaVox Coins">
 <h1>GET 20 <span>FREE COINS</span></h1>
 <p class="sub">Complete all 3 mandatory steps. No duplicate Email, WhatsApp or Facebook.<br>20 Free Coins credited only after 1 + 2 + 3 complete.</p>
 <form class="box" id="signupForm">
@@ -66,7 +67,7 @@ button{width:100%;padding:15px;border:0;border-radius:12px;margin-top:14px;font-
 <button id="submitBtn">Complete Signup, Claim 20 Free Coins</button>
 <div id="msg"></div>
 </form>
-<div class="footer">Already have account? <a href="/login/">Login →</a><br>© 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd.</div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div>Already have account? <a href="/login/">Login →</a><br>© 2026 KalaVox. All Rights Reserved.</div>
 </div>
 <script>
 let facebookConnected=false;

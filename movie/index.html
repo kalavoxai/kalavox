@@ -4,18 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KalaVox Movie - Full Movie Production | Custom Project</title>
-<link rel="icon" href="/logo.png">
+<link rel="icon" href="/logo-header.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#08080f;z-index:100}
-.logo-img{height:48px;width:48px;object-fit:cover;border-radius:12px}
-.logo-text{font-size:22px;font-weight:900;display:flex;align-items:center;gap:0}
-.logo-text span{color:#a855f7}
-.topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px}
+.topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:rgba(8,8,15,.97);z-index:100;border-bottom:1px solid #23233a}
+.topbar>a:first-child{background:#fff;padding:6px 16px 6px 14px;border-radius:999px;display:flex;align-items:center}
+.logo-img{height:38px;width:auto;object-fit:contain;display:block}
+.topbar a.buy{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:linear-gradient(135deg,#f59e0b,#a855f7);padding:10px 16px;border-radius:999px}
 .wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
-.hero-logo{display:block;height:100px;width:100px;object-fit:cover;border-radius:20px;margin:10px auto 14px auto;box-shadow:0 10px 30px #a855f755}
-.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.page-icon{height:190px;width:190px;object-fit:cover;object-position:center;clip-path:inset(17% round 28px);display:block;margin:-32px auto -28px}
+.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-top:18px}
 h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px}
 h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .sub{opacity:.75;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto}
@@ -27,16 +26,17 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
 .btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.logo-img{height:34px}.topbar a.buy{padding:9px 12px;font-size:13px}}
 .mini{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:16px}
 .mini b{font-size:14px}.mini p{font-size:13px;opacity:.7;margin-top:4px;line-height:1.6}
-.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.55;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
+.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
+.footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="logo-text"><a href="/" style="background:none;border:none;padding:0;display:flex;align-items:center;gap:8px"><img src="/logo.png" class="logo-img" alt="KalaVox"><span style="display:flex">Kala<span>Vox</span></span></a></div><a href="/coins/">Buy Coins</a></div>
+<div class="topbar"><a href="/"><img src="/logo-header.png" class="logo-img" alt="KalaVox"></a><a class="buy" href="/coins/">Buy Coins</a></div>
 <div class="wrap">
-<img src="/icon-movie.png" class="hero-logo" alt="KalaVox Movie">
+<img src="/icon-ai-movie.png" class="page-icon" alt="KalaVox Movie">
 <span class="pill">KalaVox Movie • Full Movie Production • Project Basis</span>
 <h1>Your Story.<br><em>Now A Full Movie.</em></h1>
 <p class="sub">From script to final film, like Xiao Yu Movie. 175 clips, 22 minutes, full story. Project basis, price depends on your movie requirements.</p>
@@ -92,6 +92,6 @@ if(pkg){const el=document.getElementById('pkg-'+pkg);if(el){el.style.border='3px
 <a class="btn btn-dark" href="/coins/">See Coins →</a>
 </div>
 </div>
-<div class="footer"><img src="/logo.png" style="height:36px;border-radius:8px;display:block;margin:0 auto 8px"><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/contact/">Contact Us</a> • <a href="/pay/">Pay</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd. All Rights Reserved.</div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/contact/">Contact Us</a> • <a href="/pay/">Pay</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 </body>
 </html>
