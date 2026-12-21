@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Library - KalaVox</title><link rel="icon" href="/logo.png">
+<title>Library - KalaVox</title><link rel="icon" href="/logo-header.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#08080f;color:#fff;min-height:100vh;padding:20px 16px}.wrap{max-width:980px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
-.logo img{height:44px;width:44px;border-radius:12px;object-fit:cover}.logo span{color:#a855f7}
-.pill{background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#08080f;color:#fff;min-height:100vh}
+.topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:#fff;z-index:100;border-bottom:1px solid #e5e5ef}
+.logo-img{height:46px;width:auto;object-fit:contain;display:block}
+.top-actions{display:flex;gap:8px;align-items:center}
+.top-actions a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:#08080f;padding:10px 16px;border-radius:999px}
+.top-actions a.home{background:#fff;color:#08080f;border:1px solid #d8d8e6}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 30px}
 h1{font-size:34px;margin:24px 0 8px;text-align:center}h1 span{color:#a855f7}
 .sub{text-align:center;opacity:.75;line-height:1.6;font-size:14px}
 .balances{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-@media(max-width:600px){.balances{grid-template-columns:1fr}}
-.balance{background:#12121f;border:1px solid #23233a;border-radius:16px;padding:18px;text-align:center;line-height:1.7}
+@media(max-width:600px){.balances{grid-template-columns:1fr}.logo-img{height:40px}.top-actions a{padding:9px 12px;font-size:13px}}
+.balance{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:18px;text-align:center;line-height:1.7}
 .balance b{font-size:28px;color:#fbbf24}
 .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .filters button{padding:10px 16px;border-radius:999px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-weight:800;cursor:pointer}
 .filters button.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
-.card{background:#12121f;border:1px solid #23233a;border-radius:18px;overflow:hidden;line-height:1.6}
+.card{background:#12121f;border:1px solid #23233a;border-radius:20px;overflow:hidden;line-height:1.6}
 .thumb{position:relative;background:linear-gradient(135deg,#312e81,#7c2d12);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:48px}
 .thumb img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thumb img.wm{position:absolute;right:8px;bottom:8px;width:18%;min-width:90px}
@@ -31,11 +33,11 @@ h1{font-size:34px;margin:24px 0 8px;text-align:center}h1 span{color:#a855f7}
 .actions .primary{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
 #msg{text-align:center;margin-top:22px;line-height:1.8;opacity:.85}
 .warn{background:#3b2f0b;border:1px solid #f59e0b;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;margin-top:16px;text-align:center}
-.footer{text-align:center;opacity:.55;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+.footer{text-align:center;opacity:.65;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+.footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
 </style></head><body>
+<div class="topbar"><a href="/"><img src="/logo-header.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a class="home" href="/">Home</a><a href="/coins/">Buy Coins</a></div></div>
 <div class="wrap">
-<div class="top"><a class="logo" href="/"><img src="/logo.png" alt="KalaVox">Kala<span>Vox</span></a>
-<div><a class="pill" href="/coins/">Buy Coins</a> <a class="pill" href="/">Home</a></div></div>
 <h1>MY <span>LIBRARY</span></h1>
 <p class="sub">Personal Music/Cover 14 days • Commercial Music/Cover kept forever • Video 24 hours all</p>
 <div class="balances">
@@ -50,7 +52,7 @@ h1{font-size:34px;margin:24px 0 8px;text-align:center}h1 span{color:#a855f7}
 </div>
 <div class="grid" id="grid"></div>
 <div id="msg">Loading library...</div>
-<div class="footer"><a href="/ai-music/">AI Music</a> • <a href="/ai-cover/">AI Cover Image</a> • <a href="/song-cover/">Song Cover</a> • <a href="/ai-video/">AI Video</a><br>© 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd.</div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/ai-music/">AI Music</a> • <a href="/ai-cover/">AI Cover Image</a> • <a href="/song-cover/">Song Cover</a> • <a href="/ai-video/">AI Video</a><br>© 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd.</div>
 </div>
 <script>
 let items=[],filter='all';
@@ -70,7 +72,7 @@ const list=items.filter(x=>filter==='all'||x.type===filter||x.licence===filter);
 grid.innerHTML=list.map(x=>`
 <article class="card">
 <div class="thumb">${x.thumbnail_url?`<img class="cover" src="${x.thumbnail_url}" alt="">`:icon(x.type)}
-${x.licence==='personal'?'<img class="wm" src="/watermark.svg" alt="KalaVox watermark">':''}</div>
+${x.licence==='personal'?'<img class="wm" src="/watermark-white.png" alt="KalaVox watermark">':''}</div>
 <div class="body">
 <span class="tag ${x.licence}">${x.licence==='commercial'?'🪙 Commercial':'🎁 Personal'}</span>
 <span class="tag">${x.type}</span>${x.quality?`<span class="tag">${x.quality}</span>`:''}
