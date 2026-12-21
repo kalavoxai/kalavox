@@ -5,11 +5,12 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
-.topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:#fff;z-index:100;border-bottom:1px solid #e5e5ef}
+.topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:rgba(8,8,15,.97);z-index:100;border-bottom:1px solid #23233a}
+.topbar>a:first-child{background:#fff;padding:5px 14px 5px 8px;border-radius:999px;display:flex;align-items:center}
 .logo-img{height:46px;width:auto;object-fit:contain;display:block}
 .top-actions{display:flex;gap:8px;align-items:center}
-.top-actions a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:#08080f;padding:10px 16px;border-radius:999px}
-.top-actions a.library{background:#fff;color:#08080f;border:1px solid #d8d8e6}
+.top-actions a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:linear-gradient(135deg,#f59e0b,#a855f7);padding:10px 16px;border-radius:999px}
+.top-actions a.library,.top-actions a.home{background:#1a1a2e;color:#fff;border:1px solid #2d2d44}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px 30px}
 .page-icon{height:190px;width:190px;object-fit:cover;object-position:center;clip-path:inset(17% round 28px);display:block;margin:-32px auto -28px}
 h1{font-size:34px;margin:18px 0 8px;text-align:center}h1 span{color:#a855f7}
@@ -27,7 +28,7 @@ textarea{min-height:120px;resize:vertical}
 .submit{width:100%;padding:17px;border:0;border-radius:14px;margin-top:20px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
 #msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
 .preview{position:relative;background:linear-gradient(135deg,#312e81,#7c2d12);border-radius:18px;min-height:220px;margin-top:16px;display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden}
-.preview img{position:absolute;right:12px;bottom:12px;width:18%;min-width:110px}
+.preview img{position:absolute;right:10px;bottom:10px;width:62px;min-width:0;mix-blend-mode:screen;opacity:.92}
 .note{font-size:13px;opacity:.7;line-height:1.7;margin-top:12px}
 .cost{text-align:center;font-size:18px;font-weight:900;margin-top:16px;color:#fbbf24}
 .footer{text-align:center;opacity:.65;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
@@ -66,7 +67,7 @@ textarea{min-height:120px;resize:vertical}
 <div id="msg"></div>
 <p class="note">Deduct on submit, auto refund if system fail. Subjective dislike no refund. Licensed tier subject to provider licence terms.</p>
 </form>
-<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/song-cover/">Song Cover</a> • <a href="/ai-video/">AI Video</a> • <a href="/library/">Library</a><br>© 2026 KalaVox. Operated by CAED Heritage Sdn. Bhd.</div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/song-cover/">Song Cover</a> • <a href="/ai-video/">AI Video</a> • <a href="/library/">Library</a><br>© 2026 KalaVox. All Rights Reserved</div>
 </div>
 <script>
 let licence='personal',quality='standard',cost=10;
