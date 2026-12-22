@@ -4,20 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KalaVox Movie - Full Movie Production | Custom Project</title>
-<link rel="icon" href="/logo-header.png">
+<link rel="icon" href="/logo-header-black.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
 .topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:rgba(8,8,15,.97);z-index:100;border-bottom:1px solid #23233a}
-.topbar>a:first-child{background:#fff;padding:6px 16px 6px 14px;border-radius:999px;display:flex;align-items:center}
-.logo-img{height:38px;width:auto;object-fit:contain;display:block}
+.logo-img{height:44px;width:auto;object-fit:contain;display:block}
+.topbar a.logo-link{background:#000;padding:0}
 .topbar a.buy{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:linear-gradient(135deg,#f59e0b,#a855f7);padding:10px 16px;border-radius:999px}
-.wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
-.page-icon{height:190px;width:190px;object-fit:cover;object-position:center;clip-path:inset(17% round 28px);display:block;margin:-32px auto -28px}
-.pill{display:inline-block;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-top:18px}
-h1{font-size:36px;line-height:1.1;font-weight:900;margin:16px 0 10px}
+.hero{position:relative;max-width:1100px;margin:0 auto;overflow:hidden;border-radius:0 0 30px 30px;background:#fff}
+.hero img.main{width:100%;height:420px;object-fit:cover;object-position:68% center;display:block}
+.hero-overlay{position:absolute;left:0;top:0;bottom:0;width:60%;display:flex;flex-direction:column;justify-content:center;padding:28px;background:linear-gradient(90deg,rgba(8,8,15,.96),rgba(8,8,15,.88) 68%,rgba(8,8,15,0))}
+.pill{display:inline-block;align-self:flex-start;background:#1a1a2e;border:1px solid #a855f755;color:#d8b4fe;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:14px}
+h1{font-size:42px;line-height:1.08;font-weight:900;margin:0 0 12px;color:#fff}
 h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{opacity:.75;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto}
+.sub{color:#e5e5ef;font-size:16px;line-height:1.6;margin:0}
+.wrap{max-width:800px;margin:0 auto;padding:10px 20px 30px;text-align:center}
 .box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:24px;margin-top:22px;text-align:left}
 .box h2{font-size:19px;margin-bottom:10px;color:#d8b4fe}
 .box p,.box li{opacity:.78;font-size:14px;line-height:1.7}
@@ -26,7 +28,7 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 .btn-gold{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff}
 .btn-dark{background:#1a1a2e;border:1px solid #2d2d44;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.logo-img{height:34px}.topbar a.buy{padding:9px 12px;font-size:13px}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.logo-img{height:38px}.topbar a.buy{padding:9px 12px;font-size:13px}.hero img.main{height:360px;object-position:72% center}.hero-overlay{width:76%;padding:20px}h1{font-size:30px}.sub{font-size:14px}.pill{font-size:11px}}
 .mini{background:#0a0a15;border:1px solid #2d2d44;border-radius:16px;padding:16px}
 .mini b{font-size:14px}.mini p{font-size:13px;opacity:.7;margin-top:4px;line-height:1.6}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
@@ -34,12 +36,16 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 </style>
 </head>
 <body>
-<div class="topbar"><a href="/"><img src="/logo-header.png" class="logo-img" alt="KalaVox"></a><a class="buy" href="/coins/">Buy Coins</a></div>
-<div class="wrap">
-<img src="/icon-ai-movie.png" class="page-icon" alt="KalaVox Movie">
-<span class="pill">KalaVox Movie • Full Movie Production • Project Basis</span>
+<div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><a class="buy" href="/coins/">Buy Coins</a></div>
+<div class="hero">
+<img class="main" src="/hero-4.jpg" alt="KalaVox Movie">
+<div class="hero-overlay">
+<span class="pill">KalaVox Movie • Full Movie Production</span>
 <h1>Your Story.<br><em>Now A Full Movie.</em></h1>
-<p class="sub">From script to final film, like Xiao Yu Movie. 175 clips, 22 minutes, full story. Project basis, price depends on your movie requirements.</p>
+<p class="sub">From script to final film, like Xiao Yu Movie.<br>175 clips, 22 minutes, full story.<br>Project basis, price depends on your requirements.</p>
+</div>
+</div>
+<div class="wrap">
 <div class="box" style="text-align:center">
 <p style="font-size:13px;opacity:.6;letter-spacing:1px;font-weight:700;text-align:center">CHOOSE YOUR PACKAGE</p>
 <div id="pkg-1" style="background:rgba(255,255,255,0.06);border:1px solid #333;border-radius:12px;padding:12px;margin:12px 0;text-align:left;">
