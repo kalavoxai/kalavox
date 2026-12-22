@@ -1,27 +1,32 @@
+Full Song Cover script, `hero-5.jpg`, black logo, form untouched:
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Song Cover - KalaVox</title><link rel="icon" href="/logo-header.png">
+<title>AI Song Cover - KalaVox</title><link rel="icon" href="/logo-header-black.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
 .topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:rgba(8,8,15,.97);z-index:100;border-bottom:1px solid #23233a}
-.topbar>a:first-child{background:#fff;padding:6px 16px 6px 14px;border-radius:999px;display:flex;align-items:center}
-.logo-img{height:38px;width:auto;object-fit:contain;display:block}
+.logo-img{height:44px;width:auto;object-fit:contain;display:block}
+.topbar a.logo-link{background:#000;padding:0}
 .top-actions{display:flex;gap:8px;align-items:center}
 .top-actions a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:linear-gradient(135deg,#f59e0b,#a855f7);padding:10px 16px;border-radius:999px}
 .top-actions a.library{background:#1a1a2e;color:#fff;border:1px solid #2d2d44}
+.hero{position:relative;max-width:1100px;margin:0 auto;overflow:hidden;border-radius:0 0 30px 30px;background:#fff}
+.hero img.main{width:100%;height:420px;object-fit:cover;object-position:68% center;display:block}
+.hero-overlay{position:absolute;left:0;top:0;bottom:0;width:58%;display:flex;flex-direction:column;justify-content:center;padding:28px;background:linear-gradient(90deg,rgba(8,8,15,.96),rgba(8,8,15,.88) 68%,rgba(8,8,15,0))}
+.hero-overlay h1{color:#fff;font-size:42px;line-height:1.08;font-weight:900;margin:0 0 12px}
+h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-overlay .sub{color:#e5e5ef;font-size:16px;line-height:1.6;margin:0}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px 30px}
-.page-icon{height:190px;width:190px;object-fit:cover;object-position:center;clip-path:inset(17% round 28px);display:block;margin:-32px auto -28px}
-h1{font-size:34px;margin:18px 0 8px;text-align:center}h1 span{color:#a855f7}
-.sub{text-align:center;opacity:.75;line-height:1.6;font-size:14px}
 .box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:20px;margin-top:18px}
 label{font-size:13px;font-weight:700;display:block;margin:16px 0 6px}
 input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
 textarea{min-height:110px;resize:vertical}
 .methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:600px){.methods,.toggle{grid-template-columns:1fr}.logo-img{height:34px}.top-actions a{padding:9px 12px;font-size:13px}}
+@media(max-width:650px){.logo-img{height:38px}.hero img.main{height:360px;object-position:72% center}.hero-overlay{width:74%;padding:20px}.hero-overlay h1{font-size:30px}.hero-overlay .sub{font-size:14px}}
+@media(max-width:600px){.methods,.toggle{grid-template-columns:1fr}.top-actions a{padding:9px 12px;font-size:13px}}
 .methods button,.toggle button{padding:16px;border-radius:14px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-weight:800;text-align:left;cursor:pointer;line-height:1.5}
 .methods button.active,.toggle button.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
 .toggle small,.methods small{font-weight:500;opacity:.85}
@@ -34,11 +39,15 @@ textarea{min-height:110px;resize:vertical}
 .footer{text-align:center;opacity:.65;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
 .footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
 </style></head><body>
-<div class="topbar"><a href="/"><img src="/logo-header.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a class="library" href="/library/">Library</a><a href="/coins/">Buy Coins</a></div></div>
+<div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a class="library" href="/library/">Library</a><a href="/coins/">Buy Coins</a></div></div>
+<div class="hero">
+<img class="main" src="/hero-5.jpg" alt="KalaVox AI Song Cover">
+<div class="hero-overlay">
+<h1>Sing<br><em>Your Cover.</em></h1>
+<p class="sub">10 coins per cover<br><br>Personal = Free Coins + watermark<br>Commercial = Paid Coins + clean / own logo</p>
+</div>
+</div>
 <div class="wrap">
-<img src="/icon-ai-song-cover.png" class="page-icon" alt="AI Song Cover">
-<h1>AI SONG <span>COVER</span></h1>
-<p class="sub">10 coins per cover<br>Personal = Free Coins + watermark • Commercial = Paid Coins + clean / own logo</p>
 <form class="box" id="coverForm">
 <label>1. Input Method</label>
 <div class="methods" id="methods">
@@ -112,3 +121,8 @@ msg.textContent='Frontend ready. Backend /api/generate/cover not connected yet, 
 };
 updateCost();
 </script></body></html>
+1. Save downloaded image as `hero-5.jpg` in repo root
+2. Replace `song-cover/index.html`, paste, `Ctrl+S`
+3. Commit both together:
+Song Cover: black logo and hero-5
+No Sync. Check `localhost:8000/song-cover/` screenshot.
