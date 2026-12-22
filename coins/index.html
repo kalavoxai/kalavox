@@ -1,21 +1,26 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Buy Coins - KalaVox</title><link rel="icon" href="/logo-header.png">
+<title>Buy Coins - KalaVox</title><link rel="icon" href="/logo-header-black.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
 .topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:rgba(8,8,15,.97);z-index:100;border-bottom:1px solid #23233a}
-.topbar>a:first-child{background:#fff;padding:6px 16px 6px 14px;border-radius:999px;display:flex;align-items:center}
-.logo-img{height:38px;width:auto;object-fit:contain;display:block}
+.logo-img{height:44px;width:auto;object-fit:contain;display:block}
+.topbar a.logo-link{background:#000;padding:0;border-radius:0}
 .top-actions{display:flex;gap:8px;align-items:center}
 .top-actions a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:#1a1a2e;border:1px solid #2d2d44;padding:10px 16px;border-radius:999px}
+.hero{position:relative;max-width:1100px;margin:0 auto;overflow:hidden;border-radius:0 0 30px 30px;background:#fff}
+.hero img.main{width:100%;height:520px;object-fit:cover;object-position:68% center;display:block}
+.hero-overlay{position:absolute;left:0;top:0;bottom:0;width:58%;display:flex;flex-direction:column;justify-content:center;padding:28px;background:linear-gradient(90deg,rgba(8,8,15,.96),rgba(8,8,15,.88) 68%,rgba(8,8,15,0))}
+.hero-overlay h1{color:#fff;font-size:42px;line-height:1.08;font-weight:900;margin:0 0 12px;text-align:left}
+.hero-overlay h1 span{background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-overlay .sub{color:#e5e5ef;font-size:16px;line-height:1.6;margin:0;text-align:left;opacity:1}
 .wrap{max-width:980px;margin:0 auto;padding:20px 16px 30px}
-.page-icon{height:190px;width:190px;object-fit:cover;object-position:center;clip-path:circle(31% at 50% 50%);display:block;margin:-32px auto -28px}
-h1{font-size:34px;margin:18px 0 8px;text-align:center}h1 span{color:#a855f7}
 .sub{text-align:center;opacity:.75;line-height:1.6;font-size:14px}
 .balances{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-@media(max-width:600px){.balances{grid-template-columns:1fr}.logo-img{height:34px}.top-actions a{padding:9px 12px;font-size:13px}}
+@media(max-width:650px){.logo-img{height:38px}.hero img.main{height:440px;object-position:72% center}.hero-overlay{width:74%;padding:20px}.hero-overlay h1{font-size:30px}.hero-overlay .sub{font-size:14px}}
+@media(max-width:600px){.balances{grid-template-columns:1fr}.top-actions a{padding:9px 12px;font-size:13px}}
 .balance{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:18px;text-align:center;line-height:1.7}
 .balance b{font-size:28px;color:#fbbf24}
 .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-top:20px}
@@ -29,14 +34,18 @@ input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44
 .submit{width:100%;padding:17px;border:0;border-radius:14px;margin-top:20px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
 #msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
 .note{font-size:13px;opacity:.7;line-height:1.7;margin-top:12px}
-.footer{text-align:center;opacity:.65;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 .footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
 </style></head><body>
-<div class="topbar"><a href="/"><img src="/logo-header.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a href="/library/">Library</a><a href="/">Home</a></div></div>
-<div class="wrap">
-<img src="/icon-coins.png" class="page-icon" alt="KalaVox Coins">
+<div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a href="/library/">Library</a><a href="/">Home</a></div></div>
+<div class="hero">
+<img class="main" src="/hero-coins.jpg" alt="KalaVox Coins">
+<div class="hero-overlay">
 <h1>BUY <span>COINS</span></h1>
 <p class="sub">10 coins = RM1.00 • No discount • Manual payment, no gateway fee<br>Paid Coins = Commercial, clean / own logo, MP3, kept forever for Music/Cover</p>
+</div>
+</div>
+<div class="wrap">
 <div class="balances">
 <div class="balance">🪙 Paid Coins<br><b id="paidBal">-</b><br><small>Commercial generations</small></div>
 <div class="balance">🎁 Free Coins<br><b id="freeBal">-</b><br><small>Personal, watermark, 14 days Music/Cover</small></div>
@@ -59,8 +68,8 @@ input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44
 <div id="msg"></div>
 <p class="note">Paid Account forever after first purchase, even balance zero: queue priority, Private, own logo, Paid badge. Future Free Coins generations remain Personal watermark. Coins cannot mix in one generation.</p>
 </form>
-<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/ai-music/">AI Music</a> • <a href="/ai-video/">AI Video</a> • <a href="/library/">Library</a><br>© 2026 KalaVox. All Rights Reserved.</div>
 </div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
 let coins=300,price=30;const msg=document.getElementById('msg');
 document.querySelectorAll('.pack').forEach(b=>b.onclick=()=>{
