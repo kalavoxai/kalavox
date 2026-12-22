@@ -33,9 +33,20 @@ small{font-weight:500;opacity:.85}
 .check input{width:auto;margin-top:4px}
 .submit{width:100%;padding:17px;border:0;border-radius:14px;margin-top:20px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
 #msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
-.preview{position:relative;border-radius:18px;margin-top:16px;overflow:hidden;max-width:340px;margin-left:auto;margin-right:auto}
-.preview img.main{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
-.preview img.wm{position:absolute;right:10px;bottom:10px;width:62px;mix-blend-mode:screen;opacity:.92}
+.preview{position:relative;border-radius:18px;margin:16px auto 0;overflow:hidden;width:100%;max-width:340px;aspect-ratio:9/16;background:linear-gradient(160deg,#1e1b4b,#7c2d12);transition:all .25s}
+.preview img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.preview .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55))}
+.preview .icon{position:absolute;top:18%;left:0;right:0;text-align:center;font-size:76px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+.preview .person{position:absolute;top:34%;left:0;right:0;text-align:center;font-size:110px;display:none;filter:brightness(0) opacity(.75)}
+.preview img.myphoto{position:absolute;top:30%;left:50%;transform:translateX(-50%);width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #fff;display:none}
+.preview .text{position:absolute;left:0;right:0;bottom:0;padding:22px;text-align:center}
+.preview.layout-top .text{top:0;bottom:auto}
+.preview.layout-center .text{top:50%;bottom:auto;transform:translateY(-50%)}
+.preview .styleName{font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#fbbf24}
+.preview .title{font-size:34px;font-weight:900;line-height:1.1;margin:6px 0;text-shadow:0 4px 18px rgba(0,0,0,.8);word-break:break-word}
+.preview .artist{font-size:16px;font-weight:700;opacity:.95}
+.preview .tagline{font-size:13px;opacity:.85;margin-top:6px}
+.preview img.wm{position:absolute;right:10px;bottom:10px;width:62px;mix-blend-mode:screen;opacity:.92;z-index:3}
 .note{font-size:13px;opacity:.7;line-height:1.7;margin-top:12px}
 .cost{text-align:center;font-size:18px;font-weight:900;margin-top:16px;color:#fbbf24}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
@@ -54,7 +65,7 @@ small{font-weight:500;opacity:.85}
 <div class="sample"><img src="/cover-sample-school.jpg" alt="Song cover example School"></div>
 <div class="sample"><img src="/cover-sample-sunset.jpg" alt="Song cover example Sunset"></div>
 </div>
-<p class="note" style="text-align:center">Examples only. Choose from 36 styles below, your title and name will be used.</p>
+<p class="note" style="text-align:center">Examples only. Choose from 36 styles below, preview updates live.</p>
 
 <form class="box" id="coverForm">
 <label>1. My KalaVox Creation</label>
@@ -62,13 +73,13 @@ small{font-weight:500;opacity:.85}
 <p class="note">Only your own KalaVox creations. No upload of other people's song or video, no YouTube / TikTok link.</p>
 
 <label>2. Poster Title</label>
-<input name="title" required placeholder="Your song / video title">
+<input name="title" id="titleInput" required placeholder="Your song / video title">
 <label>Artist / Your Name</label>
-<input name="artist" required placeholder="by Your Name">
+<input name="artist" id="artistInput" required placeholder="by Your Name">
 <label>Tagline, Optional</label>
-<input name="tagline" placeholder="Short tagline">
+<input name="tagline" id="taglineInput" placeholder="Short tagline">
 <label>Your Own Photo, Optional</label>
-<input type="file" name="photo" accept="image/*">
+<input type="file" name="photo" id="photoInput" accept="image/*">
 <label>Your Own Logo, Commercial Only, Optional</label>
 <input type="file" name="logo" accept="image/*">
 
@@ -111,8 +122,22 @@ small{font-weight:500;opacity:.85}
 <button type="button" data-licence="commercial">🪙 Commercial<br><small>Paid Coins<br>Clean / own logo<br>Cover kept forever</small></button>
 </div>
 
-<div class="preview"><img class="main" src="/cover-sample-city.jpg" alt="Cover example preview"><img class="wm" id="wm" src="/watermark-white.png" alt="KalaVox watermark"></div>
-<p class="note" id="licenceNote" style="text-align:center">Example preview only. Personal: watermark bottom-right, cannot move/remove. Cover 14 days.</p>
+<label style="text-align:center;margin-top:22px">Live Preview</label>
+<div class="preview" id="preview">
+<img class="bg" id="previewBg" alt="">
+<div class="shade" id="previewShade"></div>
+<div class="icon" id="previewIcon">🌃</div>
+<div class="person" id="previewPerson">👤</div>
+<img class="myphoto" id="previewPhoto" alt="My photo preview">
+<div class="text">
+<div class="styleName" id="previewStyle">City Lights</div>
+<div class="title" id="previewTitle">Your Song Title</div>
+<div class="artist" id="previewArtist">by Your Name</div>
+<div class="tagline" id="previewTagline"></div>
+</div>
+<img class="wm" id="wm" src="/watermark-white.png" alt="KalaVox watermark">
+</div>
+<p class="note" id="licenceNote" style="text-align:center">Live preview approximation, final AI poster will differ. Personal: watermark bottom-right. Cover 14 days.</p>
 
 <label class="check"><input type="checkbox" required><span>I confirm this is my own KalaVox creation, and I own / have rights to photo, logo and text I provide. No celebrity face/name, no other people's song, video or artwork.</span></label>
 
@@ -131,8 +156,58 @@ const styleGroupsData=[
 ['Cultural',['Traditional Chinese','Malay Kampung','Longhouse / Hornbill','Indian / Bollywood','Japanese / Korean','Western']],
 ['Faith',['Christian Worship','Islamic Geometric','Buddhist Temple','Hindu Festival']]
 ];
+const styleVisual={
+'City Lights':['🌃','linear-gradient(160deg,#1e1b4b,#7c2d12)','/cover-sample-city.jpg'],
+'Ocean':['🌊','linear-gradient(160deg,#0c4a6e,#155e75)','/cover-sample-ocean.jpg'],
+'School':['🏫','linear-gradient(160deg,#365314,#854d0e)','/cover-sample-school.jpg'],
+'Sunset':['🌅','linear-gradient(160deg,#7c2d12,#831843)','/cover-sample-sunset.jpg'],
+'Forest':['🌲','linear-gradient(160deg,#052e16,#14532d)'],'Mountain':['⛰️','linear-gradient(160deg,#1e3a8a,#334155)'],
+'Cafe':['☕','linear-gradient(160deg,#451a03,#78350f)'],'Beach':['🏖️','linear-gradient(160deg,#0369a1,#f59e0b)'],
+'Rainy Street':['🌧️','linear-gradient(160deg,#111827,#1e40af)'],'Starry Night':['✨','linear-gradient(160deg,#020617,#312e81)'],
+'Pop Stage':['🎤','linear-gradient(160deg,#831843,#7c3aed)'],'Rock Concert':['🎸','linear-gradient(160deg,#450a0a,#111827)'],
+'Ballad Piano':['🎹','linear-gradient(160deg,#1f2937,#4a044e)'],'Dangdut':['💃','linear-gradient(160deg,#9d174d,#ea580c)'],
+'Acoustic Guitar':['🎶','linear-gradient(160deg,#78350f,#365314)'],'EDM Neon':['🎧','linear-gradient(160deg,#164e63,#a21caf)'],
+'Jazz Club':['🎷','linear-gradient(160deg,#451a03,#111827)'],'Choir':['🎼','linear-gradient(160deg,#713f12,#312e81)'],
+'Anime':['🌸','linear-gradient(160deg,#f9a8d4,#818cf8)'],'Watercolor':['🎨','linear-gradient(160deg,#67e8f9,#f9a8d4)'],
+'Oil Painting':['🖼️','linear-gradient(160deg,#713f12,#7f1d1d)'],'Cyberpunk':['🤖','linear-gradient(160deg,#0891b2,#db2777)'],
+'Vintage Retro':['📻','linear-gradient(160deg,#92400e,#78350f)'],'Minimalist':['⚪','linear-gradient(160deg,#374151,#111827)'],
+'3D Cartoon':['🧸','linear-gradient(160deg,#38bdf8,#a78bfa)'],'Ink Painting':['🖌️','linear-gradient(160deg,#f8fafc,#64748b)'],
+'Traditional Chinese':['🏮','linear-gradient(160deg,#7f1d1d,#b45309)'],'Malay Kampung':['🏡','linear-gradient(160deg,#14532d,#a16207)'],
+'Longhouse / Hornbill':['🦜','linear-gradient(160deg,#365314,#92400e)'],'Indian / Bollywood':['🪔','linear-gradient(160deg,#9a3412,#be185d)'],
+'Japanese / Korean':['🌸','linear-gradient(160deg,#fbcfe8,#93c5fd)'],'Western':['🤠','linear-gradient(160deg,#92400e,#451a03)'],
+'Christian Worship':['✝️','linear-gradient(160deg,#713f12,#1e3a8a)'],'Islamic Geometric':['🕌','linear-gradient(160deg,#064e3b,#0f766e)'],
+'Buddhist Temple':['🛕','linear-gradient(160deg,#713f12,#365314)'],'Hindu Festival':['🪔','linear-gradient(160deg,#7c2d12,#be185d)']
+};
+const colourVisual={
+'purple-gold':['#fbbf24','linear-gradient(180deg,rgba(88,28,135,.15),rgba(0,0,0,.65))'],
+'pink-orange':['#fdba74','linear-gradient(180deg,rgba(219,39,119,.20),rgba(124,45,18,.70))'],
+'blue-teal':['#67e8f9','linear-gradient(180deg,rgba(8,145,178,.20),rgba(8,47,73,.70))'],
+'black-white':['#ffffff','linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.85))']
+};
 let style='City Lights',layout='title-bottom',colour='purple-gold',person='no-person',size='9:16',licence='personal';
-const cost=10,msg=document.getElementById('msg');
+const cost=10,msg=document.getElementById('msg'),preview=document.getElementById('preview');
+function updatePreview(){
+const v=styleVisual[style]||['🎵','linear-gradient(160deg,#312e81,#7c2d12)'];
+preview.style.background=v[1];
+const bg=document.getElementById('previewBg');
+if(v[2]){bg.src=v[2];bg.style.display='block'}else{bg.style.display='none'}
+document.getElementById('previewIcon').textContent=v[0];
+document.getElementById('previewIcon').style.display=v[2]?'none':'block';
+document.getElementById('previewStyle').textContent=style;
+document.getElementById('previewStyle').style.color=colourVisual[colour][0];
+document.getElementById('previewShade').style.background=colourVisual[colour][1];
+document.getElementById('previewTitle').textContent=document.getElementById('titleInput').value||'Your Song Title';
+document.getElementById('previewArtist').textContent=document.getElementById('artistInput').value?('by '+document.getElementById('artistInput').value.replace(/^by\s+/i,'')):'by Your Name';
+document.getElementById('previewTagline').textContent=document.getElementById('taglineInput').value;
+preview.className='preview'+(layout==='title-top'?' layout-top':layout==='title-center'?' layout-center':'');
+preview.style.aspectRatio=size.replace(':','/');
+preview.style.maxWidth=size==='16:9'?'560px':size==='1:1'?'420px':'340px';
+document.getElementById('previewPerson').style.display=person==='silhouette'?'block':'none';
+const photo=document.getElementById('previewPhoto');
+photo.style.display=(person==='my-photo'&&photo.src)?'block':'none';
+if(person==='my-photo'&&!photo.src){document.getElementById('previewPerson').style.display='block'}
+document.getElementById('wm').style.display=licence==='personal'?'block':'none';
+}
 const sg=document.getElementById('styleGroups');
 styleGroupsData.forEach(([group,items])=>{
 const h=document.createElement('div');h.className='group';h.textContent=group+' ('+items.length+')';sg.appendChild(h);
@@ -140,7 +215,7 @@ const div=document.createElement('div');div.className='choices';
 items.forEach(name=>{
 const b=document.createElement('button');b.type='button';b.textContent=name;
 if(name===style)b.classList.add('active');
-b.onclick=()=>{style=name;sg.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('styleSelected').textContent=name};
+b.onclick=()=>{style=name;sg.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('styleSelected').textContent=name;updatePreview()};
 div.appendChild(b);
 });
 sg.appendChild(div);
@@ -149,24 +224,33 @@ function bindChoices(id,setter){
 document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{
 setter(b.dataset.value);
 document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('active',x===b));
+updatePreview();
 });
 }
 bindChoices('layoutChoices',v=>layout=v);
 bindChoices('colourChoices',v=>colour=v);
 bindChoices('personChoices',v=>person=v);
+['titleInput','artistInput','taglineInput'].forEach(id=>document.getElementById(id).addEventListener('input',updatePreview));
+document.getElementById('photoInput').addEventListener('change',e=>{
+const f=e.target.files[0];if(!f)return;
+document.getElementById('previewPhoto').src=URL.createObjectURL(f);
+person='my-photo';
+document.querySelectorAll('#personChoices button').forEach(x=>x.classList.toggle('active',x.dataset.value==='my-photo'));
+updatePreview();
+});
 function updateCost(){document.getElementById('costText').textContent='Deduct: 10 '+(licence==='commercial'?'Paid Coins':'Free Coins')}
 document.querySelectorAll('#sizeToggle button').forEach(b=>b.onclick=()=>{
 size=b.dataset.size;
 document.querySelectorAll('#sizeToggle button').forEach(x=>x.classList.toggle('active',x===b));
+updatePreview();
 });
 document.querySelectorAll('#licenceToggle button').forEach(b=>b.onclick=()=>{
 licence=b.dataset.licence;
 document.querySelectorAll('#licenceToggle button').forEach(x=>x.classList.toggle('active',x===b));
-document.getElementById('wm').style.display=licence==='personal'?'block':'none';
 document.getElementById('licenceNote').textContent=licence==='personal'
-?'Example preview only. Personal: watermark bottom-right, cannot move/remove. Cover 14 days.'
-:'Example preview only. Commercial: clean or your own logo bottom-right. Cover kept forever.';
-updateCost();
+?'Live preview approximation, final AI poster will differ. Personal: watermark bottom-right. Cover 14 days.'
+:'Live preview approximation, final AI poster will differ. Commercial: clean or your own logo. Cover kept forever.';
+updateCost();updatePreview();
 });
 async function loadCreations(){
 try{
@@ -176,7 +260,7 @@ const sel=document.getElementById('creationSelect');
 items.filter(i=>['song','music','video','movie'].includes(String(i.type||'').toLowerCase())).forEach(i=>{
 const o=document.createElement('option');o.value=i.id;o.textContent=(i.title||'Untitled')+' • '+(i.type||'');o.dataset.title=i.title||'';sel.appendChild(o);
 });
-sel.onchange=()=>{const o=sel.options[sel.selectedIndex];if(o&&o.dataset.title)document.querySelector('[name=title]').value=o.dataset.title};
+sel.onchange=()=>{const o=sel.options[sel.selectedIndex];if(o&&o.dataset.title){document.getElementById('titleInput').value=o.dataset.title;updatePreview()}};
 }catch(e){}
 }
 document.getElementById('coverForm').onsubmit=async e=>{
@@ -199,5 +283,5 @@ msg.style.color='#f59e0b';
 msg.textContent='Frontend ready. Backend /api/generate/song-cover not connected yet, no coins deducted. '+err.message;
 }finally{btn.disabled=false;btn.textContent='Generate Song Cover - 10 Coins'}
 };
-loadCreations();updateCost();
+loadCreations();updateCost();updatePreview();
 </script></body></html>
