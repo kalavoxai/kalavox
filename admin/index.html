@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin - KalaVox</title><link rel="icon" href="/logo.png">
+<title>Admin - KalaVox</title><link rel="icon" href="/logo-header-black.png">
 <meta name="robots" content="noindex,nofollow">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
@@ -9,12 +9,13 @@ body{background:#08080f;color:#fff;min-height:100vh;padding:20px 16px}
 .wrap{max-width:1100px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
-.logo img{height:44px;width:44px;border-radius:12px;object-fit:cover}.logo span{color:#a855f7}
+.logo img{height:44px;width:auto;object-fit:contain;display:block}
 .pill{background:#1a1a2e;border:1px solid #2d2d44;padding:9px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 h1{font-size:30px;margin:20px 0 6px}h1 span{color:#a855f7}
 .sub{opacity:.7;font-size:14px;line-height:1.6}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
 @media(max-width:800px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.logo img{height:38px}}
 .stat{background:#12121f;border:1px solid #23233a;border-radius:18px;padding:16px;text-align:center}
 .stat b{font-size:26px;display:block}.stat span{font-size:12px;opacity:.65}
 .box{background:#12121f;border:1px solid #23233a;border-radius:20px;padding:18px;margin-top:16px;overflow-x:auto}
@@ -27,10 +28,12 @@ button{padding:9px 12px;border:0;border-radius:9px;background:linear-gradient(13
 .btn-dark{background:#1a1a2e;border:1px solid #2d2d44}.btn-red{background:#dc2626}
 #msg{margin-top:14px;font-weight:700;line-height:1.6}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:200px}
+.footer{max-width:1100px;margin:28px auto 0;padding:10px 20px 10px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
+.footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
 </style></head><body>
 <div class="wrap">
 <div class="top">
-<a class="logo" href="/"><img src="/logo.png" alt="KalaVox">Kala<span>Vox</span> Admin</a>
+<a class="logo" href="/"><img src="/logo-header-black.png" alt="KalaVox">Admin</a>
 <div><a class="pill" href="/library/">Library</a> <a class="pill" href="#" onclick="logout();return false">Logout</a></div>
 </div>
 <h1>ADMIN <span>DASHBOARD</span></h1>
@@ -52,6 +55,7 @@ button{padding:9px 12px;border:0;border-radius:9px;background:linear-gradient(13
 <div class="box"><h2>Recent Generations</h2>
 <table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Title / Prompt</th><th>Coins</th><th>Coin Source</th><th>Licence</th><th>Expires</th></tr></thead><tbody id="genBody"></tbody></table>
 </div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 </div>
 <script>
 let users=[],payments=[],generations=[];
