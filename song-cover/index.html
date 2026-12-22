@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Song Cover - KalaVox</title><link rel="icon" href="/logo-header-black.png">
+<title>Song Cover - KalaVox</title><link rel="icon" href="/logo-header-black.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
@@ -10,85 +10,102 @@ body{background:#08080f;color:#fff;min-height:100vh}
 .topbar a.logo-link{background:#000;padding:0}
 .top-actions{display:flex;gap:8px;align-items:center}
 .top-actions a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:linear-gradient(135deg,#f59e0b,#a855f7);padding:10px 16px;border-radius:999px}
-.top-actions a.library{background:#1a1a2e;color:#fff;border:1px solid #2d2d44}
-.hero{position:relative;max-width:1100px;margin:0 auto;overflow:hidden;border-radius:0 0 30px 30px;background:#fff}
-.hero img.main{width:100%;height:420px;object-fit:cover;object-position:68% center;display:block}
-.hero-overlay{position:absolute;left:0;top:0;bottom:0;width:58%;display:flex;flex-direction:column;justify-content:center;padding:28px;background:linear-gradient(90deg,rgba(8,8,15,.96),rgba(8,8,15,.88) 68%,rgba(8,8,15,0))}
-.hero-overlay h1{color:#fff;font-size:42px;line-height:1.08;font-weight:900;margin:0 0 12px}
-h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-overlay .sub{color:#e5e5ef;font-size:16px;line-height:1.6;margin:0}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 30px}
+.top-actions a.library{background:#1a1a2e;border:1px solid #2d2d44}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 30px}
+h1{font-size:36px;text-align:center;margin:18px 0 8px}h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{text-align:center;opacity:.75;line-height:1.7;font-size:15px}
+.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+@media(max-width:650px){.logo-img{height:38px}.samples{grid-template-columns:1fr 1fr}h1{font-size:30px}}
+.sample{border:2px solid #2d2d44;border-radius:18px;overflow:hidden;background:#12121f;cursor:pointer;padding:0;color:#fff;text-align:center}
+.sample.active{border-color:#f59e0b}
+.sample img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.sample b{display:block;padding:10px;font-size:14px}
 .box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:20px;margin-top:18px}
 label{font-size:13px;font-weight:700;display:block;margin:16px 0 6px}
 input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
-textarea{min-height:110px;resize:vertical}
-.methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:650px){.logo-img{height:38px}.hero img.main{height:360px;object-position:72% center}.hero-overlay{width:74%;padding:20px}.hero-overlay h1{font-size:30px}.hero-overlay .sub{font-size:14px}}
-@media(max-width:600px){.methods,.toggle{grid-template-columns:1fr}.top-actions a{padding:9px 12px;font-size:13px}}
-.methods button,.toggle button{padding:16px;border-radius:14px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-weight:800;text-align:left;cursor:pointer;line-height:1.5}
-.methods button.active,.toggle button.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
-.toggle small,.methods small{font-weight:500;opacity:.85}
+.toggle{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.toggle2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.toggle,.toggle2{grid-template-columns:1fr}.top-actions a{padding:9px 12px;font-size:13px}}
+.toggle button,.toggle2 button{padding:16px;border-radius:14px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-weight:800;text-align:left;cursor:pointer;line-height:1.5}
+.toggle button.active,.toggle2 button.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
+small{font-weight:500;opacity:.85}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.6}
+.check input{width:auto;margin-top:4px}
 .submit{width:100%;padding:17px;border:0;border-radius:14px;margin-top:20px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
 #msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
-.preview{position:relative;background:linear-gradient(135deg,#312e81,#7c2d12);border-radius:18px;min-height:220px;margin-top:16px;display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden}
-.preview img{position:absolute;right:10px;bottom:10px;width:62px;min-width:0;mix-blend-mode:screen;opacity:.92}
+.preview{position:relative;border-radius:18px;margin-top:16px;overflow:hidden;max-width:340px;margin-left:auto;margin-right:auto}
+.preview img.main{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.preview img.wm{position:absolute;right:10px;bottom:10px;width:62px;mix-blend-mode:screen;opacity:.92}
 .note{font-size:13px;opacity:.7;line-height:1.7;margin-top:12px}
 .cost{text-align:center;font-size:18px;font-weight:900;margin-top:16px;color:#fbbf24}
-.footer{text-align:center;opacity:.65;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 .footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
 </style></head><body>
 <div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a class="library" href="/library/">Library</a><a href="/coins/">Buy Coins</a></div></div>
-<div class="hero">
-<img class="main" src="/hero-5.jpg" alt="KalaVox AI Song Cover">
-<div class="hero-overlay">
-<h1>Sing<br><em>Your Cover.</em></h1>
-<p class="sub">10 coins per cover<br><br>Personal = Free Coins + watermark<br>Commercial = Paid Coins + clean / own logo</p>
-</div>
-</div>
 <div class="wrap">
+<h1>Song <em>Cover</em></h1>
+<p class="sub">Cover poster for your own KalaVox song / video creation.<br>10 coins per cover • Personal = Free Coins + watermark • Commercial = Paid Coins + clean / own logo</p>
+
+<div class="samples" id="samples">
+<button type="button" class="sample active" data-style="city" data-img="/cover-sample-city.jpg"><img src="/cover-sample-city.jpg" alt="City Lights cover sample"><b>City Lights</b></button>
+<button type="button" class="sample" data-style="ocean" data-img="/cover-sample-ocean.jpg"><img src="/cover-sample-ocean.jpg" alt="Ocean cover sample"><b>Ocean</b></button>
+<button type="button" class="sample" data-style="school" data-img="/cover-sample-school.jpg"><img src="/cover-sample-school.jpg" alt="School cover sample"><b>School</b></button>
+<button type="button" class="sample" data-style="sunset" data-img="/cover-sample-sunset.jpg"><img src="/cover-sample-sunset.jpg" alt="Sunset cover sample"><b>Sunset</b></button>
+</div>
+<p class="note" style="text-align:center">Tap a sample to choose poster style. Samples are style reference only, your title and name will be used.</p>
+
 <form class="box" id="coverForm">
-<label>1. Input Method</label>
-<div class="methods" id="methods">
-<button type="button" class="active" data-method="upload">A. Upload MP3<br><small>Your audio file</small></button>
-<button type="button" data-method="link">B. YouTube / TikTok Link<br><small>Paste song link</small></button>
-<button type="button" data-method="library">C. Song Library<br><small>Choose known song</small></button>
-<button type="button" data-method="record">D. Record Voice<br><small>Sing / hum melody</small></button>
-<button type="button" data-method="text">E. Title + Lyrics<br><small>Type song details</small></button>
+<label>1. My KalaVox Creation</label>
+<select name="creation_id" id="creationSelect"><option value="">Choose my song / video from Library, list loading from backend</option></select>
+<p class="note">Only your own KalaVox creations. No upload of other people's song or video, no YouTube / TikTok link.</p>
+
+<label>2. Poster Title</label>
+<input name="title" required placeholder="Your song / video title">
+<label>Artist / Your Name</label>
+<input name="artist" required placeholder="by Your Name">
+<label>Tagline, Optional</label>
+<input name="tagline" placeholder="Short tagline">
+<label>Your Own Photo, Optional</label>
+<input type="file" name="photo" accept="image/*">
+<label>Your Own Logo, Commercial Only, Optional</label>
+<input type="file" name="logo" accept="image/*">
+
+<label>3. Poster Size</label>
+<div class="toggle" id="sizeToggle">
+<button type="button" class="active" data-size="9:16">Portrait 9:16<br><small>TikTok / Reels / Shorts</small></button>
+<button type="button" data-size="1:1">Square 1:1<br><small>Album cover / Facebook</small></button>
+<button type="button" data-size="16:9">Landscape 16:9<br><small>YouTube thumbnail</small></button>
 </div>
-<div id="field-upload"><label>Upload MP3</label><input type="file" name="audio" accept="audio/*,.mp3"></div>
-<div id="field-link" hidden><label>YouTube / TikTok Link</label><input name="source_url" placeholder="https://..."></div>
-<div id="field-library" hidden><label>Song Library</label><select name="library_song"><option value="">Choose song, list loading from backend</option></select></div>
-<div id="field-record" hidden><label>Record Voice</label><input type="file" name="recording" accept="audio/*" capture></div>
-<div id="field-text" hidden><label>Original Song Title</label><input name="song_title"><label>Lyrics</label><textarea name="lyrics" placeholder="Paste lyrics you have rights to use"></textarea></div>
-<label>2. Cover Voice / Style</label>
-<select name="style" required><option value="">Choose style</option>
-<option>Female Pop</option><option>Male Pop</option><option>Rock</option><option>Ballad</option>
-<option>Dangdut</option><option>Chinese Pop</option><option>Malay Pop</option><option>English Pop</option>
-<option>Acoustic</option><option>EDM</option></select>
-<label>Cover Title for Library</label><input name="title" placeholder="My cover title">
-<label>Language</label><select name="language"><option>Original</option><option>English</option><option>Bahasa Melayu</option><option>中文</option><option>Other</option></select>
-<label>3. Licence, Coins Cannot Mix</label>
-<div class="toggle" id="licenceToggle">
+
+<label>4. Licence, Coins Cannot Mix</label>
+<div class="toggle2" id="licenceToggle">
 <button type="button" class="active" data-licence="personal">🎁 Personal<br><small>Free Coins<br>KalaVox watermark<br>Cover 14 days</small></button>
-<button type="button" data-licence="commercial">🪙 Commercial<br><small>Paid Coins<br>Clean / own logo, MP3<br>Cover kept forever</small></button>
+<button type="button" data-licence="commercial">🪙 Commercial<br><small>Paid Coins<br>Clean / own logo<br>Cover kept forever</small></button>
 </div>
-<div class="preview">🎤<img id="wm" src="/watermark-white.png" alt="KalaVox watermark"></div>
-<p class="note" id="licenceNote">Personal preview: watermark bottom-right, cannot move/remove. Cover 14 days.</p>
+
+<div class="preview"><img class="main" id="previewImg" src="/cover-sample-city.jpg" alt="Cover preview"><img class="wm" id="wm" src="/watermark-white.png" alt="KalaVox watermark"></div>
+<p class="note" id="licenceNote" style="text-align:center">Personal preview: watermark bottom-right, cannot move/remove. Cover 14 days.</p>
+
+<label class="check"><input type="checkbox" required><span>I confirm this is my own KalaVox creation, and I own / have rights to photo, logo and text I provide. No celebrity face/name, no other people's song, video or artwork.</span></label>
+
 <div class="cost" id="costText">Deduct: 10 Free Coins</div>
 <button class="submit" id="submitBtn">Generate Song Cover - 10 Coins</button>
 <div id="msg"></div>
-<p class="note">Original melody/lyrics rights remain original composer/publisher. You are responsible for licence if required. Cannot claim voice is original singer. Deduct on submit, auto refund if system fail. Subjective dislike no refund.</p>
+<p class="note">KalaVox may remove infringing covers and ban repeat offenders. Commercial licence covers KalaVox generated poster only, not rights in your uploaded photo/logo. Deduct on submit, auto refund if system fail. Subjective dislike no refund.</p>
 </form>
-<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/ai-music/">AI Music</a> • <a href="/ai-video/">AI Video</a> • <a href="/library/">Library</a><br>© 2026 KalaVox. All Rights Reserved.</div>
 </div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
-let method='upload',licence='personal';const cost=10,msg=document.getElementById('msg');
+let style='city',size='9:16',licence='personal';const cost=10,msg=document.getElementById('msg');
 function updateCost(){document.getElementById('costText').textContent='Deduct: 10 '+(licence==='commercial'?'Paid Coins':'Free Coins')}
-document.querySelectorAll('#methods button').forEach(b=>b.onclick=()=>{
-method=b.dataset.method;
-document.querySelectorAll('#methods button').forEach(x=>x.classList.toggle('active',x===b));
-['upload','link','library','record','text'].forEach(m=>document.getElementById('field-'+m).hidden=m!==method);
+document.querySelectorAll('#samples .sample').forEach(b=>b.onclick=()=>{
+style=b.dataset.style;
+document.querySelectorAll('#samples .sample').forEach(x=>x.classList.toggle('active',x===b));
+document.getElementById('previewImg').src=b.dataset.img;
+});
+document.querySelectorAll('#sizeToggle button').forEach(b=>b.onclick=()=>{
+size=b.dataset.size;
+document.querySelectorAll('#sizeToggle button').forEach(x=>x.classList.toggle('active',x===b));
 });
 document.querySelectorAll('#licenceToggle button').forEach(b=>b.onclick=()=>{
 licence=b.dataset.licence;
@@ -96,18 +113,31 @@ document.querySelectorAll('#licenceToggle button').forEach(x=>x.classList.toggle
 document.getElementById('wm').style.display=licence==='personal'?'block':'none';
 document.getElementById('licenceNote').textContent=licence==='personal'
 ?'Personal preview: watermark bottom-right, cannot move/remove. Cover 14 days.'
-:'Commercial preview: clean or your own logo bottom-right, MP3 download, licence certificate. Cover kept forever.';
+:'Commercial preview: clean or your own logo bottom-right. Cover kept forever.';
 updateCost();
 });
+async function loadCreations(){
+try{
+const r=await fetch('/api/library');
+if(!r.ok)return;
+const j=await r.json();
+const items=j.items||j.creations||[];
+const sel=document.getElementById('creationSelect');
+items.filter(i=>['song','music','video','movie'].includes(String(i.type||'').toLowerCase())).forEach(i=>{
+const o=document.createElement('option');o.value=i.id;o.textContent=(i.title||'Untitled')+' • '+(i.type||'');o.dataset.title=i.title||'';sel.appendChild(o);
+});
+sel.onchange=()=>{const o=sel.options[sel.selectedIndex];if(o&&o.dataset.title)document.querySelector('[name=title]').value=o.dataset.title};
+}catch(e){}
+}
 document.getElementById('coverForm').onsubmit=async e=>{
 e.preventDefault();
-if(!confirm('Deduct 10 '+(licence==='commercial'?'Paid':'Free')+' Coins for song cover?'))return;
+if(!confirm('Deduct 10 '+(licence==='commercial'?'Paid':'Free')+' Coins for song cover poster?'))return;
 const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting, checking coins...';
 const data=new FormData(e.target);
-data.append('method',method);data.append('licence',licence);data.append('cost',cost);
+data.append('style',style);data.append('size',size);data.append('licence',licence);data.append('cost',cost);
 data.append('coin_type',licence==='commercial'?'paid':'free');
 try{
-const r=await fetch('/api/generate/cover',{method:'POST',body:data});
+const r=await fetch('/api/generate/song-cover',{method:'POST',body:data});
 const j=await r.json().catch(()=>({}));
 if(r.status===401){location.href='/login/';return}
 if(!r.ok)throw new Error(j.error||'Generation failed, coins auto refunded if deducted');
@@ -115,8 +145,8 @@ msg.style.color='#4ade80';
 msg.innerHTML='✅ Job submitted. Queue position: '+(j.queue_position??'-')+'<br>Estimated wait: '+(j.estimated_wait??'-')+'<br><a href="/library/" style="color:#a855f7">View Library →</a>';
 }catch(err){
 msg.style.color='#f59e0b';
-msg.textContent='Frontend ready. Backend /api/generate/cover not connected yet, no coins deducted. '+err.message;
+msg.textContent='Frontend ready. Backend /api/generate/song-cover not connected yet, no coins deducted. '+err.message;
 }finally{btn.disabled=false;btn.textContent='Generate Song Cover - 10 Coins'}
 };
-updateCost();
+loadCreations();updateCost();
 </script></body></html>
