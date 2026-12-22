@@ -15,17 +15,17 @@ body{background:#08080f;color:#fff;min-height:100vh}
 h1{font-size:36px;text-align:center;margin:18px 0 8px}h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .sub{text-align:center;opacity:.75;line-height:1.7;font-size:15px}
 .samples{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
-@media(max-width:650px){.logo-img{height:38px}.samples{grid-template-columns:1fr 1fr}h1{font-size:30px}}
-.sample{border:2px solid #2d2d44;border-radius:18px;overflow:hidden;background:#12121f;cursor:pointer;padding:0;color:#fff;text-align:center}
-.sample.active{border-color:#f59e0b}
+.sample{border:1px solid #2d2d44;border-radius:18px;overflow:hidden;background:#12121f}
 .sample img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
-.sample b{display:block;padding:10px;font-size:14px}
 .box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:20px;margin-top:18px}
 label{font-size:13px;font-weight:700;display:block;margin:16px 0 6px}
-input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
+.group{font-size:14px;font-weight:900;color:#d8b4fe;margin:16px 0 8px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices button{padding:10px 14px;border-radius:999px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+.choices button.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
 .toggle{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .toggle2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:600px){.toggle,.toggle2{grid-template-columns:1fr}.top-actions a{padding:9px 12px;font-size:13px}}
 .toggle button,.toggle2 button{padding:16px;border-radius:14px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-weight:800;text-align:left;cursor:pointer;line-height:1.5}
 .toggle button.active,.toggle2 button.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
 small{font-weight:500;opacity:.85}
@@ -40,19 +40,21 @@ small{font-weight:500;opacity:.85}
 .cost{text-align:center;font-size:18px;font-weight:900;margin-top:16px;color:#fbbf24}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 .footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
+@media(max-width:650px){.logo-img{height:38px}.samples{grid-template-columns:1fr 1fr}h1{font-size:30px}}
+@media(max-width:600px){.toggle,.toggle2{grid-template-columns:1fr}.top-actions a{padding:9px 12px;font-size:13px}}
 </style></head><body>
 <div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a class="library" href="/library/">Library</a><a href="/coins/">Buy Coins</a></div></div>
 <div class="wrap">
 <h1>Song <em>Cover</em></h1>
 <p class="sub">Cover poster for your own KalaVox song / video creation.<br>10 coins per cover • Personal = Free Coins + watermark • Commercial = Paid Coins + clean / own logo</p>
 
-<div class="samples" id="samples">
-<button type="button" class="sample active" data-style="city" data-img="/cover-sample-city.jpg"><img src="/cover-sample-city.jpg" alt="City Lights cover sample"><b>City Lights</b></button>
-<button type="button" class="sample" data-style="ocean" data-img="/cover-sample-ocean.jpg"><img src="/cover-sample-ocean.jpg" alt="Ocean cover sample"><b>Ocean</b></button>
-<button type="button" class="sample" data-style="school" data-img="/cover-sample-school.jpg"><img src="/cover-sample-school.jpg" alt="School cover sample"><b>School</b></button>
-<button type="button" class="sample" data-style="sunset" data-img="/cover-sample-sunset.jpg"><img src="/cover-sample-sunset.jpg" alt="Sunset cover sample"><b>Sunset</b></button>
+<div class="samples">
+<div class="sample"><img src="/cover-sample-city.jpg" alt="Song cover example City Lights"></div>
+<div class="sample"><img src="/cover-sample-ocean.jpg" alt="Song cover example Ocean"></div>
+<div class="sample"><img src="/cover-sample-school.jpg" alt="Song cover example School"></div>
+<div class="sample"><img src="/cover-sample-sunset.jpg" alt="Song cover example Sunset"></div>
 </div>
-<p class="note" style="text-align:center">Tap a sample to choose poster style. Samples are style reference only, your title and name will be used.</p>
+<p class="note" style="text-align:center">Examples only. Choose from 36 styles below, your title and name will be used.</p>
 
 <form class="box" id="coverForm">
 <label>1. My KalaVox Creation</label>
@@ -70,21 +72,47 @@ small{font-weight:500;opacity:.85}
 <label>Your Own Logo, Commercial Only, Optional</label>
 <input type="file" name="logo" accept="image/*">
 
-<label>3. Poster Size</label>
+<label>3. Cover Style, Choose 1 of 36</label>
+<div id="styleGroups"></div>
+<p class="note">Selected: <b id="styleSelected">City Lights</b></p>
+
+<label>Layout</label>
+<div class="choices" id="layoutChoices">
+<button type="button" data-value="title-bottom" class="active">Title Bottom</button>
+<button type="button" data-value="title-top">Title Top</button>
+<button type="button" data-value="title-center">Title Center</button>
+</div>
+
+<label>Colour Theme</label>
+<div class="choices" id="colourChoices">
+<button type="button" data-value="purple-gold" class="active">Purple Gold</button>
+<button type="button" data-value="pink-orange">Pink Orange</button>
+<button type="button" data-value="blue-teal">Blue Teal</button>
+<button type="button" data-value="black-white">Black White</button>
+</div>
+
+<label>Person</label>
+<div class="choices" id="personChoices">
+<button type="button" data-value="no-person" class="active">No Person</button>
+<button type="button" data-value="silhouette">Silhouette</button>
+<button type="button" data-value="my-photo">My Photo</button>
+</div>
+
+<label>4. Poster Size</label>
 <div class="toggle" id="sizeToggle">
 <button type="button" class="active" data-size="9:16">Portrait 9:16<br><small>TikTok / Reels / Shorts</small></button>
 <button type="button" data-size="1:1">Square 1:1<br><small>Album cover / Facebook</small></button>
 <button type="button" data-size="16:9">Landscape 16:9<br><small>YouTube thumbnail</small></button>
 </div>
 
-<label>4. Licence, Coins Cannot Mix</label>
+<label>5. Licence, Coins Cannot Mix</label>
 <div class="toggle2" id="licenceToggle">
 <button type="button" class="active" data-licence="personal">🎁 Personal<br><small>Free Coins<br>KalaVox watermark<br>Cover 14 days</small></button>
 <button type="button" data-licence="commercial">🪙 Commercial<br><small>Paid Coins<br>Clean / own logo<br>Cover kept forever</small></button>
 </div>
 
-<div class="preview"><img class="main" id="previewImg" src="/cover-sample-city.jpg" alt="Cover preview"><img class="wm" id="wm" src="/watermark-white.png" alt="KalaVox watermark"></div>
-<p class="note" id="licenceNote" style="text-align:center">Personal preview: watermark bottom-right, cannot move/remove. Cover 14 days.</p>
+<div class="preview"><img class="main" src="/cover-sample-city.jpg" alt="Cover example preview"><img class="wm" id="wm" src="/watermark-white.png" alt="KalaVox watermark"></div>
+<p class="note" id="licenceNote" style="text-align:center">Example preview only. Personal: watermark bottom-right, cannot move/remove. Cover 14 days.</p>
 
 <label class="check"><input type="checkbox" required><span>I confirm this is my own KalaVox creation, and I own / have rights to photo, logo and text I provide. No celebrity face/name, no other people's song, video or artwork.</span></label>
 
@@ -96,13 +124,37 @@ small{font-weight:500;opacity:.85}
 </div>
 <div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
-let style='city',size='9:16',licence='personal';const cost=10,msg=document.getElementById('msg');
-function updateCost(){document.getElementById('costText').textContent='Deduct: 10 '+(licence==='commercial'?'Paid Coins':'Free Coins')}
-document.querySelectorAll('#samples .sample').forEach(b=>b.onclick=()=>{
-style=b.dataset.style;
-document.querySelectorAll('#samples .sample').forEach(x=>x.classList.toggle('active',x===b));
-document.getElementById('previewImg').src=b.dataset.img;
+const styleGroupsData=[
+['Scene',['City Lights','Ocean','Sunset','School','Forest','Mountain','Cafe','Beach','Rainy Street','Starry Night']],
+['Music Genre',['Pop Stage','Rock Concert','Ballad Piano','Dangdut','Acoustic Guitar','EDM Neon','Jazz Club','Choir']],
+['Art Style',['Anime','Watercolor','Oil Painting','Cyberpunk','Vintage Retro','Minimalist','3D Cartoon','Ink Painting']],
+['Cultural',['Traditional Chinese','Malay Kampung','Longhouse / Hornbill','Indian / Bollywood','Japanese / Korean','Western']],
+['Faith',['Christian Worship','Islamic Geometric','Buddhist Temple','Hindu Festival']]
+];
+let style='City Lights',layout='title-bottom',colour='purple-gold',person='no-person',size='9:16',licence='personal';
+const cost=10,msg=document.getElementById('msg');
+const sg=document.getElementById('styleGroups');
+styleGroupsData.forEach(([group,items])=>{
+const h=document.createElement('div');h.className='group';h.textContent=group+' ('+items.length+')';sg.appendChild(h);
+const div=document.createElement('div');div.className='choices';
+items.forEach(name=>{
+const b=document.createElement('button');b.type='button';b.textContent=name;
+if(name===style)b.classList.add('active');
+b.onclick=()=>{style=name;sg.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('styleSelected').textContent=name};
+div.appendChild(b);
 });
+sg.appendChild(div);
+});
+function bindChoices(id,setter){
+document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{
+setter(b.dataset.value);
+document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('active',x===b));
+});
+}
+bindChoices('layoutChoices',v=>layout=v);
+bindChoices('colourChoices',v=>colour=v);
+bindChoices('personChoices',v=>person=v);
+function updateCost(){document.getElementById('costText').textContent='Deduct: 10 '+(licence==='commercial'?'Paid Coins':'Free Coins')}
 document.querySelectorAll('#sizeToggle button').forEach(b=>b.onclick=()=>{
 size=b.dataset.size;
 document.querySelectorAll('#sizeToggle button').forEach(x=>x.classList.toggle('active',x===b));
@@ -112,16 +164,14 @@ licence=b.dataset.licence;
 document.querySelectorAll('#licenceToggle button').forEach(x=>x.classList.toggle('active',x===b));
 document.getElementById('wm').style.display=licence==='personal'?'block':'none';
 document.getElementById('licenceNote').textContent=licence==='personal'
-?'Personal preview: watermark bottom-right, cannot move/remove. Cover 14 days.'
-:'Commercial preview: clean or your own logo bottom-right. Cover kept forever.';
+?'Example preview only. Personal: watermark bottom-right, cannot move/remove. Cover 14 days.'
+:'Example preview only. Commercial: clean or your own logo bottom-right. Cover kept forever.';
 updateCost();
 });
 async function loadCreations(){
 try{
-const r=await fetch('/api/library');
-if(!r.ok)return;
-const j=await r.json();
-const items=j.items||j.creations||[];
+const r=await fetch('/api/library');if(!r.ok)return;
+const j=await r.json();const items=j.items||j.creations||[];
 const sel=document.getElementById('creationSelect');
 items.filter(i=>['song','music','video','movie'].includes(String(i.type||'').toLowerCase())).forEach(i=>{
 const o=document.createElement('option');o.value=i.id;o.textContent=(i.title||'Untitled')+' • '+(i.type||'');o.dataset.title=i.title||'';sel.appendChild(o);
@@ -134,7 +184,8 @@ e.preventDefault();
 if(!confirm('Deduct 10 '+(licence==='commercial'?'Paid':'Free')+' Coins for song cover poster?'))return;
 const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting, checking coins...';
 const data=new FormData(e.target);
-data.append('style',style);data.append('size',size);data.append('licence',licence);data.append('cost',cost);
+data.append('style',style);data.append('layout',layout);data.append('colour',colour);data.append('person',person);
+data.append('size',size);data.append('licence',licence);data.append('cost',cost);
 data.append('coin_type',licence==='commercial'?'paid':'free');
 try{
 const r=await fetch('/api/generate/song-cover',{method:'POST',body:data});
