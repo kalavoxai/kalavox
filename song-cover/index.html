@@ -7,7 +7,6 @@
 body{background:#08080f;color:#fff;min-height:100vh}
 .topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:rgba(8,8,15,.97);z-index:100;border-bottom:1px solid #23233a}
 .logo-img{height:44px;width:auto;object-fit:contain;display:block}
-.topbar a.logo-link{background:#000;padding:0}
 .top-actions{display:flex;gap:8px;align-items:center}
 .top-actions a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:linear-gradient(135deg,#f59e0b,#a855f7);padding:10px 16px;border-radius:999px}
 .top-actions a.library{background:#1a1a2e;border:1px solid #2d2d44}
@@ -20,7 +19,6 @@ h1{font-size:36px;text-align:center;margin:18px 0 8px}h1 em{font-style:normal;ba
 .box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:20px;margin-top:18px}
 label{font-size:13px;font-weight:700;display:block;margin:16px 0 6px}
 input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
-.group{font-size:14px;font-weight:900;color:#d8b4fe;margin:16px 0 8px}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
 .choices button{padding:10px 14px;border-radius:999px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-weight:700;cursor:pointer;font-size:14px}
 .choices button.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
@@ -45,15 +43,19 @@ small{font-weight:500;opacity:.85}
 .preview img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .preview .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55))}
 .preview .person{position:absolute;top:34%;left:0;right:0;text-align:center;font-size:110px;display:none;filter:brightness(0) opacity(.75)}
-.preview img.myphoto{position:absolute;top:30%;left:50%;transform:translateX(-50%);width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #fff;display:none}
-.preview .text{position:absolute;left:0;right:0;bottom:0;padding:22px;text-align:center;z-index:2}
+.preview img.myphoto{position:absolute;top:30%;left:50%;transform:translateX(-50%);width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #fff;display:none;z-index:2}
+.preview img.cutout{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);height:52%;max-width:86%;object-fit:contain;display:none;z-index:2;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55));cursor:grab;touch-action:none}
+#cutoutTools{display:none;margin-top:12px}
+#cutoutTools input[type=range]{padding:0}
+#cutoutStatus{font-size:13px;color:#fbbf24;margin-top:8px;line-height:1.6}
+.preview .text{position:absolute;left:0;right:0;bottom:0;padding:22px;text-align:center;z-index:3;pointer-events:none}
 .preview.layout-top .text{top:0;bottom:auto}
 .preview.layout-center .text{top:50%;bottom:auto;transform:translateY(-50%)}
 .preview .styleName{font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#fbbf24}
 .preview .title{font-size:34px;font-weight:900;line-height:1.1;margin:6px 0;text-shadow:0 4px 18px rgba(0,0,0,.8);word-break:break-word}
 .preview .artist{font-size:16px;font-weight:700;opacity:.95}
 .preview .tagline{font-size:13px;opacity:.85;margin-top:6px}
-.preview img.wm{position:absolute;right:10px;bottom:10px;width:62px;mix-blend-mode:screen;opacity:.92;z-index:3}
+.preview img.wm{position:absolute;right:10px;bottom:10px;width:62px;mix-blend-mode:screen;opacity:.92;z-index:4}
 .note{font-size:13px;opacity:.7;line-height:1.7;margin-top:12px}
 .cost{text-align:center;font-size:18px;font-weight:900;margin-top:16px;color:#fbbf24}
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
@@ -61,7 +63,7 @@ small{font-weight:500;opacity:.85}
 @media(max-width:650px){.logo-img{height:38px}.samples{grid-template-columns:1fr 1fr}h1{font-size:30px}.scene-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.toggle,.toggle2{grid-template-columns:1fr}.top-actions a{padding:9px 12px;font-size:13px}}
 </style></head><body>
-<div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a class="library" href="/library/">Library</a><a href="/coins/">Buy Coins</a></div></div>
+<div class="topbar"><a href="/"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a class="library" href="/library/">Library</a><a href="/coins/">Buy Coins</a></div></div>
 <div class="wrap">
 <h1>Song <em>Cover</em></h1>
 <p class="sub">Cover poster for your own KalaVox song / video creation.<br>10 coins per cover • Personal = Free Coins + watermark • Commercial = Paid Coins + clean / own logo</p>
@@ -82,8 +84,9 @@ small{font-weight:500;opacity:.85}
 <input name="artist" id="artistInput" required placeholder="by Your Name">
 <label>Tagline, Optional</label>
 <input name="tagline" id="taglineInput" placeholder="Short tagline">
-<label>Your Own Photo, Optional</label>
+<label>Your Own Photo, Optional, Auto Cutout</label>
 <input type="file" name="photo" id="photoInput" accept="image/*">
+<p class="note">Upload your photo, background auto removed in your phone. No app install. First time may take 10-30 seconds.</p>
 <label>Your Own Logo, Commercial Only, Optional</label>
 <input type="file" name="logo" accept="image/*">
 <label>3. Scene Background, Choose 1 of 48</label>
@@ -111,7 +114,13 @@ small{font-weight:500;opacity:.85}
 <div class="choices" id="personChoices">
 <button type="button" data-value="no-person" class="active">No Person</button>
 <button type="button" data-value="silhouette">Silhouette</button>
-<button type="button" data-value="my-photo">My Photo</button>
+<button type="button" data-value="my-cutout">My Cutout</button>
+</div>
+<div id="cutoutTools">
+<label>Figure Size</label>
+<input type="range" id="cutoutSize" min="30" max="85" value="52">
+<p class="note">Drag figure in preview to position.</p>
+<div id="cutoutStatus"></div>
 </div>
 <label>4. Poster Size</label>
 <div class="toggle" id="sizeToggle">
@@ -130,6 +139,7 @@ small{font-weight:500;opacity:.85}
 <div class="shade" id="previewShade"></div>
 <div class="person" id="previewPerson">👤</div>
 <img class="myphoto" id="previewPhoto" alt="My photo preview">
+<img class="cutout" id="previewCutout" alt="My cutout preview">
 <div class="text">
 <div class="styleName" id="previewStyle">City Lights</div>
 <div class="title" id="previewTitle">Your Song Title</div>
@@ -159,7 +169,9 @@ const colourVisual={
 'black-white':['#ffffff','linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.85))']
 };
 let scene='city-lights',style='City Lights',sceneFilter='city',layout='title-bottom',colour='purple-gold',person='no-person',size='9:16',licence='personal';
+let cutoutBlob=null,cutoutX=50,cutoutY=18;
 const cost=10,msg=document.getElementById('msg'),preview=document.getElementById('preview');
+const cutoutImg=document.getElementById('previewCutout'),cutoutStatus=document.getElementById('cutoutStatus');
 function sceneSrc(slug){return '/scene/scene-'+slug+'.jpg'}
 function renderScenes(){
 document.getElementById('sceneGrid').innerHTML=SCENES.filter(s=>sceneFilter==='all'||s[2]===sceneFilter)
@@ -182,10 +194,11 @@ document.getElementById('previewTagline').textContent=document.getElementById('t
 preview.className='preview'+(layout==='title-top'?' layout-top':layout==='title-center'?' layout-center':'');
 preview.style.aspectRatio=size.replace(':','/');
 preview.style.maxWidth=size==='16:9'?'560px':size==='1:1'?'420px':'340px';
-document.getElementById('previewPerson').style.display=person==='silhouette'?'block':'none';
+document.getElementById('previewPerson').style.display=(person==='silhouette'||(person==='my-cutout'&&!cutoutBlob))?'block':'none';
 const photo=document.getElementById('previewPhoto');
 photo.style.display=(person==='my-photo'&&photo.src)?'block':'none';
-if(person==='my-photo'&&!photo.src)document.getElementById('previewPerson').style.display='block';
+document.getElementById('cutoutTools').style.display=person==='my-cutout'?'block':'none';
+cutoutImg.style.display=(person==='my-cutout'&&cutoutBlob)?'block':'none';
 document.getElementById('wm').style.display=licence==='personal'?'block':'none';
 }
 function bindChoices(id,setter){
@@ -199,13 +212,51 @@ bindChoices('layoutChoices',v=>layout=v);
 bindChoices('colourChoices',v=>colour=v);
 bindChoices('personChoices',v=>person=v);
 ['titleInput','artistInput','taglineInput'].forEach(id=>document.getElementById(id).addEventListener('input',updatePreview));
-document.getElementById('photoInput').addEventListener('change',e=>{
-const f=e.target.files[0];if(!f)return;
-document.getElementById('previewPhoto').src=URL.createObjectURL(f);
-person='my-photo';
-document.querySelectorAll('#personChoices button').forEach(x=>x.classList.toggle('active',x.dataset.value==='my-photo'));
+async function autoCrop(blob){
+const bmp=await createImageBitmap(blob);
+const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
+const ctx=c.getContext('2d');ctx.drawImage(bmp,0,0);
+const d=ctx.getImageData(0,0,c.width,c.height).data;
+let minX=c.width,minY=c.height,maxX=0,maxY=0;
+for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
+if(d[(y*c.width+x)*4+3]>10){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}
+}
+if(maxX<=minX)return blob;
+const out=document.createElement('canvas');out.width=maxX-minX+1;out.height=maxY-minY+1;
+out.getContext('2d').drawImage(c,minX,minY,out.width,out.height,0,0,out.width,out.height);
+return new Promise(r=>out.toBlob(r,'image/png'));
+}
+async function makeCutout(file){
+person='my-cutout';
+document.querySelectorAll('#personChoices button').forEach(x=>x.classList.toggle('active',x.dataset.value==='my-cutout'));
 updatePreview();
+cutoutStatus.textContent='Removing background... first time download model, may take 10-30 seconds. Do not close page.';
+try{
+const {removeBackground}=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+const blob=await removeBackground(file,{progress:(key,current,total)=>{if(total)cutoutStatus.textContent='Removing background... '+Math.round(current/total*100)+'%';}});
+cutoutBlob=await autoCrop(blob);
+cutoutImg.src=URL.createObjectURL(cutoutBlob);
+cutoutStatus.textContent='✅ Background removed. Drag figure, adjust size.';
+}catch(e){
+cutoutBlob=null;person='my-photo';
+document.getElementById('previewPhoto').src=URL.createObjectURL(file);
+cutoutStatus.textContent='⚠️ This phone cannot process cutout. Circle photo fallback used.';
+document.getElementById('cutoutTools').style.display='block';
+}
+updatePreview();
+}
+document.getElementById('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(f)makeCutout(f)});
+document.getElementById('cutoutSize').addEventListener('input',e=>{cutoutImg.style.height=e.target.value+'%'});
+let dragging=false;
+cutoutImg.addEventListener('pointerdown',e=>{dragging=true;cutoutImg.setPointerCapture(e.pointerId)});
+cutoutImg.addEventListener('pointermove',e=>{
+if(!dragging)return;
+const r=preview.getBoundingClientRect();
+cutoutX=Math.max(15,Math.min(85,(e.clientX-r.left)/r.width*100));
+cutoutY=Math.max(5,Math.min(55,(r.bottom-e.clientY)/r.height*100-20));
+cutoutImg.style.left=cutoutX+'%';cutoutImg.style.bottom=cutoutY+'%';
 });
+cutoutImg.addEventListener('pointerup',()=>dragging=false);
 function updateCost(){document.getElementById('costText').textContent='Deduct: 10 '+(licence==='commercial'?'Paid Coins':'Free Coins')}
 document.querySelectorAll('#sizeToggle button').forEach(b=>b.onclick=()=>{
 size=b.dataset.size;
@@ -233,12 +284,18 @@ sel.onchange=()=>{const o=sel.options[sel.selectedIndex];if(o&&o.dataset.title){
 }
 document.getElementById('coverForm').onsubmit=async e=>{
 e.preventDefault();
+if(person==='my-cutout'&&!cutoutBlob){alert('Please upload photo and wait cutout finish, or choose No Person.');return}
 if(!confirm('Deduct 10 '+(licence==='commercial'?'Paid':'Free')+' Coins for song cover poster?'))return;
 const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting, checking coins...';
 const data=new FormData(e.target);
 data.append('scene',scene);data.append('style',style);data.append('layout',layout);data.append('colour',colour);data.append('person',person);
 data.append('size',size);data.append('licence',licence);data.append('cost',cost);
 data.append('coin_type',licence==='commercial'?'paid':'free');
+if(person==='my-cutout'&&cutoutBlob){
+data.append('cutout',cutoutBlob,'cutout.png');
+data.append('cutout_x',cutoutX);data.append('cutout_y',cutoutY);
+data.append('cutout_size',document.getElementById('cutoutSize').value);
+}
 try{
 const r=await fetch('/api/generate/song-cover',{method:'POST',body:data});
 const j=await r.json().catch(()=>({}));
