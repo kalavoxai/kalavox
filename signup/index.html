@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Signup - KalaVox</title><link rel="icon" href="/logo-header.png">
+<title>Signup - KalaVox</title><link rel="icon" href="/logo-header-black.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#08080f;color:#fff;min-height:100vh}
 .topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:rgba(8,8,15,.97);z-index:100;border-bottom:1px solid #23233a}
-.topbar>a:first-child{background:#fff;padding:6px 16px 6px 14px;border-radius:999px;display:flex;align-items:center}
-.logo-img{height:38px;width:auto;object-fit:contain;display:block}
+.logo-img{height:44px;width:auto;object-fit:contain;display:block}
+.topbar a.logo-link{background:#000;padding:0;border-radius:0}
 .top-actions a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:#1a1a2e;border:1px solid #2d2d44;padding:10px 16px;border-radius:999px}
 .wrap{max-width:680px;margin:0 auto;padding:20px 16px 30px}
 .page-icon{height:190px;width:190px;object-fit:cover;object-position:center;clip-path:circle(31% at 50% 50%);display:block;margin:-32px auto -28px}
@@ -25,11 +25,12 @@ button{width:100%;padding:15px;border:0;border-radius:12px;margin-top:14px;font-
 .note{font-size:13px;opacity:.7;line-height:1.7;margin-top:10px}
 .check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.6}
 .check input{width:auto;margin-top:4px}
-.footer{text-align:center;opacity:.65;font-size:12px;line-height:1.7;margin-top:28px}.footer a{color:#a855f7;text-decoration:none}
+.footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 .footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
-@media(max-width:600px){.logo-img{height:34px}.top-actions a{padding:9px 12px;font-size:13px}}
+@media(max-width:650px){.logo-img{height:38px}}
+@media(max-width:600px){.top-actions a{padding:9px 12px;font-size:13px}}
 </style></head><body>
-<div class="topbar"><a href="/"><img src="/logo-header.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a href="/login/">Login</a></div></div>
+<div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a href="/login/">Login</a></div></div>
 <div class="wrap">
 <img src="/icon-coins.png" class="page-icon" alt="KalaVox Coins">
 <h1>GET 20 <span>FREE COINS</span></h1>
@@ -67,8 +68,8 @@ button{width:100%;padding:15px;border:0;border-radius:12px;margin-top:14px;font-
 <button id="submitBtn">Complete Signup, Claim 20 Free Coins</button>
 <div id="msg"></div>
 </form>
-<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div>Already have account? <a href="/login/">Login →</a><br>© 2026 KalaVox. All Rights Reserved.</div>
 </div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
 let facebookConnected=false;
 const msg=document.getElementById('msg');
