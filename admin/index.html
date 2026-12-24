@@ -30,8 +30,24 @@ button{padding:9px 12px;border:0;border-radius:9px;background:linear-gradient(13
 .row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:200px}
 .footer{max-width:1100px;margin:28px auto 0;padding:10px 20px 10px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 .footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
+#lock{max-width:420px;margin:12vh auto 0;background:#12121f;border:1px solid #23233a;border-radius:24px;padding:28px;text-align:center}
+#lock img{height:52px;margin-bottom:14px}
+#lock input{width:100%;margin:14px 0}
+#lock button{width:100%;padding:14px;font-size:16px}
+#lockMsg{margin-top:12px;font-weight:700;line-height:1.6}
+td input{width:110px;padding:8px;font-size:14px}
+td input.wide{width:170px}
+.addgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
 </style></head><body>
-<div class="wrap">
+<div id="lock">
+<img src="/logo-header-black.png" alt="KalaVox">
+<h1>ADMIN <span>LOCKED</span></h1>
+<p class="sub">Enter admin page password</p>
+<input type="password" id="pagePw" placeholder="Admin page password" onkeydown="if(event.key==='Enter')unlock()">
+<button onclick="unlock()">Unlock Admin</button>
+<div id="lockMsg"></div>
+</div>
+<div class="wrap" id="dashboard" style="display:none">
 <div class="top">
 <a class="logo" href="/"><img src="/logo-header-black.png" alt="KalaVox">Admin</a>
 <div><a class="pill" href="/library/">Library</a> <a class="pill" href="#" onclick="logout();return false">Logout</a></div>
@@ -44,7 +60,20 @@ button{padding:9px 12px;border:0;border-radius:9px;background:linear-gradient(13
 <div class="stat"><b id="statPaid">--</b><span>Paid Accounts</span></div>
 <div class="stat"><b id="statPayments">--</b><span>Pending Payments</span></div>
 </div>
-<div id="msg">Loading admin data...</div>
+<div id="msg"></div>
+<div class="box"><h2>🪙 Coin Packs (second password required to save)</h2>
+<table><thead><tr><th>Code</th><th>Name</th><th>Paid Coins</th><th>Promo</th><th>Price RM</th><th>Sort</th><th>Active</th><th>Action</th></tr></thead><tbody id="packsBody"></tbody></table>
+<h2 style="margin-top:20px">Add New Pack</h2>
+<div class="addgrid">
+<input id="newCode" placeholder="Code e.g. COINS_5000">
+<input id="newName" placeholder="Name e.g. 5000 Coins">
+<input id="newPaid" type="number" placeholder="Paid coins">
+<input id="newPromo" type="number" placeholder="Promo coins" value="0">
+<input id="newPrice" type="number" step="0.01" placeholder="Price RM">
+<input id="newSort" type="number" placeholder="Sort" value="99">
+</div>
+<button style="margin-top:12px" onclick="addPack()">Add Pack</button>
+</div>
 <div class="box"><h2>Users</h2>
 <div class="row"><input id="search" placeholder="Search email, username, WhatsApp" oninput="renderUsers()"><button onclick="loadAdmin()">Refresh</button></div>
 <table><thead><tr><th>User</th><th>Verification 1,2,3</th><th>Account</th><th>Paid Coins</th><th>Free Coins</th><th>Referrer</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersBody"></tbody></table>
@@ -58,10 +87,70 @@ button{padding:9px 12px;border:0;border-radius:9px;background:linear-gradient(13
 <div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 </div>
 <script>
-let users=[],payments=[],generations=[];
+let users=[],payments=[],generations=[],packs=[];
 const msg=document.getElementById('msg');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function tick(v){return v?'✅':'❌'}
+async function unlock(){
+const pw=document.getElementById('pagePw').value;
+const lm=document.getElementById('lockMsg');
+try{
+const r=await fetch('/api/admin/verify',{method:'POST',headers:{'x-admin-page-password':pw}});
+const j=await r.json().catch(()=>({}));
+if(!r.ok)throw new Error(j.error||'Failed');
+sessionStorage.setItem('kv_admin_page_pw',pw);
+showDashboard();
+}catch(e){lm.style.color='#f87171';lm.textContent='❌ '+e.message}
+}
+function showDashboard(){
+document.getElementById('lock').style.display='none';
+document.getElementById('dashboard').style.display='block';
+loadPacks();loadAdmin();
+}
+async function loadPacks(){
+try{
+const r=await fetch('/api/coin-packs');const j=await r.json();
+packs=(j.packs||[]).sort((a,b)=>a.sort_order-b.sort_order);
+document.getElementById('packsBody').innerHTML=packs.map((p,i)=>'<tr><td><b>'+esc(p.pack_code)+'</b></td>'+
+'<td><input class="wide" id="name'+i+'" value="'+esc(p.pack_name||'')+'"></td>'+
+'<td><input type="number" id="paid'+i+'" value="'+esc(p.coins_paid)+'"></td>'+
+'<td><input type="number" id="promo'+i+'" value="'+esc(p.coins_promo)+'"></td>'+
+'<td><input type="number" step="0.01" id="price'+i+'" value="'+esc(p.price_myr)+'"></td>'+
+'<td><input type="number" id="sort'+i+'" value="'+esc(p.sort_order)+'"></td>'+
+'<td><input type="checkbox" id="active'+i+'" '+(p.is_active?'checked':'')+' style="width:auto"></td>'+
+'<td><button onclick="savePack('+i+')">Save</button></td></tr>').join('')||'<tr><td colspan="8">No packs</td></tr>';
+}catch(e){msg.style.color='#f87171';msg.textContent='❌ Coin packs failed to load'}
+}
+async function coinPost(data){
+const pw=prompt('Enter coin pack password (second password)');
+if(!pw)return;
+const r=await fetch('/api/admin/coin-packs',{method:'POST',headers:{'Content-Type':'application/json','x-coin-pack-password':pw},body:JSON.stringify(data)});
+const j=await r.json().catch(()=>({}));
+if(!r.ok)throw new Error(j.error||'Failed');
+msg.style.color='#4ade80';msg.textContent='✅ Coin pack saved. Coins page will show new values.';
+loadPacks();
+}
+async function savePack(i){
+try{await coinPost({action:'save',pack_code:packs[i].pack_code,
+pack_name:document.getElementById('name'+i).value,
+coins_paid:document.getElementById('paid'+i).value,
+coins_promo:document.getElementById('promo'+i).value,
+price_myr:document.getElementById('price'+i).value,
+sort_order:document.getElementById('sort'+i).value,
+is_active:document.getElementById('active'+i).checked});
+}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
+}
+async function addPack(){
+try{await coinPost({action:'add',
+pack_code:document.getElementById('newCode').value.trim().toUpperCase(),
+pack_name:document.getElementById('newName').value,
+coins_paid:document.getElementById('newPaid').value,
+coins_promo:document.getElementById('newPromo').value,
+price_myr:document.getElementById('newPrice').value,
+sort_order:document.getElementById('newSort').value,
+is_active:true});
+}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
+}
 async function post(url,data){
 const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
 const j=await r.json().catch(()=>({}));
@@ -101,23 +190,21 @@ async function rejectPayment(id){
 if(!confirm('Reject this payment?'))return;
 try{await post('/api/admin/reject-payment',{payment_id:id});loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
 }
-async function logout(){try{await fetch('/api/logout',{method:'POST'})}catch(e){}location.href='/login/'}
+function logout(){sessionStorage.removeItem('kv_admin_page_pw');location.reload()}
 async function loadAdmin(){
 try{
 const r=await fetch('/api/admin/dashboard');
-if(r.status===401||r.status===403){location.href='/login/';return}
-const j=await r.json();
+const j=await r.json().catch(()=>({}));
 if(!r.ok)throw new Error(j.error||'Failed');
 users=j.users||[];payments=j.pending_payments||j.payments||[];generations=j.generations||[];
 document.getElementById('statUsers').textContent=j.total_users??users.length;
 document.getElementById('statActivated').textContent=j.activated_users??users.filter(u=>u.activated).length;
 document.getElementById('statPaid').textContent=j.paid_accounts??users.filter(u=>u.is_paid_account).length;
 document.getElementById('statPayments').textContent=payments.length;
-msg.textContent='';renderUsers();renderPayments();renderGens();
+renderUsers();renderPayments();renderGens();
 }catch(e){
-msg.style.color='#f59e0b';msg.textContent='Admin frontend ready. Backend /api/admin/dashboard not connected yet.';
 renderUsers();renderPayments();renderGens();
 }
 }
-loadAdmin();
+if(sessionStorage.getItem('kv_admin_page_pw'))showDashboard();
 </script></body></html>
