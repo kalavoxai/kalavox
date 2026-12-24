@@ -50,13 +50,7 @@ input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44
 <div class="balance">🪙 Paid Coins<br><b id="paidBal">-</b><br><small>Commercial generations</small></div>
 <div class="balance">🎁 Free Coins<br><b id="freeBal">-</b><br><small>Personal, watermark, 14 days Music/Cover</small></div>
 </div>
-<div class="packs" id="packs">
-<button class="pack" data-coins="100" data-price="10"><div class="coins">100 coins</div><div class="price">RM10</div>10 Standard Songs</button>
-<button class="pack active" data-coins="300" data-price="30"><span class="badge">Most Popular</span><div class="coins">300 coins</div><div class="price">RM30</div>2 Premium Videos 15s</button>
-<button class="pack" data-coins="600" data-price="60"><div class="coins">600 coins</div><div class="price">RM60</div>60 Standard Songs</button>
-<button class="pack" data-coins="1000" data-price="100"><span class="badge">Best for Creators</span><div class="coins">1,000 coins</div><div class="price">RM100</div>50 Premium Songs</button>
-<button class="pack" data-coins="3000" data-price="300"><span class="badge">Serious Creators</span><div class="coins">3,000 coins</div><div class="price">RM300</div>20 Premium Videos 15s</button>
-</div>
+<div class="packs" id="packs"><p class="sub">Loading coin packs...</p></div>
 <form class="box" id="buyForm">
 <h2 id="selected">Selected: 300 coins, RM30</h2>
 <p class="note">Pay manually using payment details shown by admin / WhatsApp, then submit proof. Coins added after admin confirms. First purchase: existing unexpired free creations convert to Commercial, watermark removed.</p>
@@ -71,12 +65,32 @@ input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44
 </div>
 <div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
-let coins=300,price=30;const msg=document.getElementById('msg');
-document.querySelectorAll('.pack').forEach(b=>b.onclick=()=>{
-coins=parseInt(b.dataset.coins,10);price=parseInt(b.dataset.price,10);
+let packCode='COINS_300',coins=300,price=30;const msg=document.getElementById('msg');
+const badges={COINS_300:'Most Popular',COINS_1000:'Best for Creators',COINS_3000:'Serious Creators'};
+const notes={COINS_100:'10 Standard Songs',COINS_300:'2 Premium Videos 15s',COINS_600:'60 Standard Songs',COINS_1000:'50 Premium Songs',COINS_3000:'20 Premium Videos 15s'};
+function selectPack(b){
+packCode=b.dataset.code;coins=parseInt(b.dataset.coins,10);price=parseFloat(b.dataset.price);
 document.querySelectorAll('.pack').forEach(x=>x.classList.toggle('active',x===b));
 document.getElementById('selected').textContent='Selected: '+coins.toLocaleString()+' coins, RM'+price;
 document.getElementById('submitBtn').textContent='Submit Payment, '+coins.toLocaleString()+' Coins RM'+price;
+}
+fetch('/api/coin-packs').then(r=>r.json()).then(j=>{
+const box=document.getElementById('packs');
+if(!j.ok||!j.packs||!j.packs.length)throw new Error('No packs');
+box.innerHTML='';
+j.packs.filter(p=>p.is_active).sort((a,b)=>a.sort_order-b.sort_order).forEach(p=>{
+const total=p.coins_paid+p.coins_promo;
+const b=document.createElement('button');b.type='button';b.className='pack';
+b.dataset.code=p.pack_code;b.dataset.coins=total;b.dataset.price=p.price_myr;
+b.innerHTML=(badges[p.pack_code]?'<span class="badge">'+badges[p.pack_code]+'</span>':'')+
+'<div class="coins">'+total.toLocaleString()+' coins</div>'+
+(p.coins_promo?'<div>+'+p.coins_promo.toLocaleString()+' promo coins</div>':'')+
+'<div class="price">RM'+Number(p.price_myr)+'</div>'+(notes[p.pack_code]||'');
+b.onclick=()=>selectPack(b);box.appendChild(b);
+if(p.pack_code==='COINS_300')selectPack(b);
+});
+}).catch(()=>{
+document.getElementById('packs').innerHTML='<p class="sub">Coin packs failed to load. Please refresh.</p>';
 });
 fetch('/api/me').then(r=>r.ok?r.json():null).then(j=>{
 if(!j)return;
@@ -86,7 +100,7 @@ document.getElementById('freeBal').textContent=j.free_coins??'-';
 document.getElementById('buyForm').onsubmit=async e=>{
 e.preventDefault();
 const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting...';
-const data=new FormData(e.target);data.append('coins',coins);data.append('price_rm',price);
+const data=new FormData(e.target);data.append('pack_code',packCode);
 try{
 const r=await fetch('/api/payments/manual',{method:'POST',body:data});
 const j=await r.json().catch(()=>({}));
