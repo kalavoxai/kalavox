@@ -12,5 +12,5 @@ export default async function handler(req, res) {
   const uRes = await fetch(SUPABASE_URL + '/rest/v1/users?id=eq.' + sessions[0].user_id + '&select=id,username,full_name,email,phone,coins_balance', { headers });
   const users = await uRes.json();
   if (!Array.isArray(users) || !users[0]) return res.status(401).json({ error: 'no user', status: uRes.status, body: users });
-  return res.status(200).json({ user: users[0] });
+  return res.status(200).json({ user: users[0], paid_coins: users[0].coins_balance, free_coins: 0 });
 }
