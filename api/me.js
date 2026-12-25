@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   if (Date.now() - new Date(session.created_at).getTime() > 30 * 24 * 60 * 60 * 1000)
     return res.status(401).json({ error: 'Session expired' });
 
-  const u = await fetch(`${url}/rest/v1/users?id=eq.${session.user_id}&select=id,username,full_name,email,phone,coins_balance,referral_code&limit=1`, { headers });
+  const u = await fetch(`${url}/rest/v1/users?id=eq.${session.user_id}&select=id,username,full_name,email,phone,coins_balance&limit=1`, { headers });
   const users = await u.json();
   if (!users[0]) return res.status(401).json({ error: 'Not logged in' });
   return res.status(200).json({ user: users[0] });
