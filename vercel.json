@@ -3,6 +3,10 @@
     {
       "path": "/api/fx/sync-bnm?session=1700",
       "schedule": "5 9 * * 1-5"
+    },
+    {
+      "path": "/api/fx/sync-bnm?session=1700",
+      "schedule": "5 10 * * 1-5"
     }
   ]
 }

@@ -27,9 +27,11 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: 'BNM fetch failed' });
     }
 
-    const rateDate =
-      j.meta?.last_updated?.slice(0, 10) ||
-      new Date().toISOString().slice(0, 10);
+    const rateDate = j.meta?.last_updated?.slice(0, 10);
+    if (!rateDate) {
+      console.error('BNM DATE MISSING', JSON.stringify(j.meta || {}));
+      return res.status(502).json({ error: 'BNM rate date missing' });
+    }
 
     const rows = j.data
       .filter(x => CURRENCIES.includes(x.currency_code))
