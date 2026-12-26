@@ -8,7 +8,9 @@ body{background:#08080f;color:#fff;min-height:100vh}
 .topbar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:rgba(8,8,15,.97);z-index:100;border-bottom:1px solid #23233a}
 .logo-img{height:44px;width:auto;object-fit:contain;display:block}
 .topbar a.logo-link{background:#000;padding:0;border-radius:0}
+.top-actions{display:flex;gap:8px;align-items:center}
 .top-actions a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:#1a1a2e;border:1px solid #2d2d44;padding:10px 16px;border-radius:999px}
+.currency-select{background:#1a1a2e;color:#fff;border:1px solid #2d2d44;padding:10px 12px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
 .wrap{max-width:680px;margin:0 auto;padding:20px 16px 30px}
 .page-icon{height:190px;width:190px;object-fit:cover;object-position:center;clip-path:circle(31% at 50% 50%);display:block;margin:-32px auto -28px}
 h1{font-size:34px;margin:18px 0 8px;text-align:center}h1 span{color:#a855f7}
@@ -17,8 +19,12 @@ h1{font-size:34px;margin:18px 0 8px;text-align:center}h1 span{color:#a855f7}
 .step{border:1px solid #2d2d44;border-radius:16px;padding:16px;margin-top:14px}
 .step h2{font-size:17px;color:#d8b4fe;line-height:1.5}
 label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44;background:#0a0a15;color:#fff;font-size:16px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:52px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;margin:0;background:transparent;border:0;font-size:20px;cursor:pointer}
 button{width:100%;padding:15px;border:0;border-radius:12px;margin-top:14px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
 .btn-dark{background:#1a1a2e;border:1px solid #2d2d44}
 .btn-fb{background:#1877f2}
 #msg{text-align:center;margin-top:16px;font-weight:700;line-height:1.7}
@@ -28,30 +34,35 @@ button{width:100%;padding:15px;border:0;border-radius:12px;margin-top:14px;font-
 .footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;text-align:center;opacity:.65;font-size:12px;line-height:1.7}.footer a{color:#a855f7;text-decoration:none}
 .footer-brand{font-size:20px;font-weight:900;color:#fff;opacity:1;margin-bottom:6px}.footer-brand span{color:#a855f7}
 @media(max-width:650px){.logo-img{height:38px}}
-@media(max-width:600px){.top-actions a{padding:9px 12px;font-size:13px}}
+@media(max-width:600px){.top-actions a{padding:9px 12px;font-size:13px}.currency-select{padding:9px 8px;font-size:13px}}
 </style></head><body>
-<div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><a href="/login/">Login</a></div></div>
+<div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><select id="currencyTop" class="currency-select" aria-label="Display currency"></select><a href="/login/">Login</a></div></div>
 <div class="wrap">
 <img src="/icon-coins.png" class="page-icon" alt="KalaVox Coins">
 <h1>GET 20 <span>FREE COINS</span></h1>
 <p class="sub">Complete all 3 mandatory steps. No duplicate Email, WhatsApp or Facebook.<br>20 Free Coins credited only after 1 + 2 + 3 complete.</p>
 <form class="box" id="signupForm">
-<label>Full Name</label><input name="full_name" required>
-<label>Username</label><input name="username" required placeholder="Choose username for login">
+<label>Full Name</label><input name="full_name" required autocomplete="name">
+<label>Username</label><input name="username" required placeholder="Choose username for login" autocomplete="username">
 <label>Password, minimum 10 characters, letter + number</label>
-<input name="password" type="password" required minlength="10" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{10,}" title="Minimum 10 characters, letter + number">
+<div class="pw-wrap"><input name="password" id="password" type="password" required minlength="10" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{10,}" title="Minimum 10 characters, letter + number" autocomplete="new-password"><button type="button" class="eye" onclick="togglePw('password',this)" aria-label="Show password">👁️</button></div>
+<label>Confirm Password</label>
+<div class="pw-wrap"><input name="confirm_password" id="confirm_password" type="password" required minlength="10" autocomplete="new-password"><button type="button" class="eye" onclick="togglePw('confirm_password',this)" aria-label="Show confirm password">👁️</button></div>
+<label>Display Currency</label>
+<select name="display_currency" id="currencyForm"></select>
+<p class="note">Prices shown in your selected currency for estimate. Final charge in USD. Estimated rate based on Bank Negara Malaysia.</p>
 <label>Referral Code, Optional</label><input name="ref" id="ref" placeholder="Friend referral code">
 <div class="step">
 <h2>1️⃣ Email Verification</h2>
-<label>Email</label><input name="email" type="email" required placeholder="you@email.com">
+<label>Email</label><input name="email" type="email" required placeholder="you@email.com" autocomplete="email">
 <button type="button" class="btn-dark" onclick="sendCode('email')">Send Email Code</button>
-<label>Email Code</label><input name="email_code" inputmode="numeric" placeholder="Enter code from email">
+<label>Email Code</label><input name="email_code" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter code from email">
 </div>
 <div class="step">
 <h2>2️⃣ WhatsApp OTP</h2>
-<label>WhatsApp Number</label><input name="phone" required placeholder="+60123456789">
+<label>WhatsApp Number</label><input name="phone" required placeholder="+60123456789" autocomplete="tel">
 <button type="button" class="btn-dark" onclick="sendCode('whatsapp')">Send WhatsApp OTP</button>
-<label>WhatsApp OTP</label><input name="whatsapp_code" inputmode="numeric" placeholder="Enter OTP from WhatsApp">
+<label>WhatsApp OTP</label><input name="whatsapp_code" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter OTP from WhatsApp">
 </div>
 <div class="step">
 <h2>3️⃣ Connect Facebook</h2>
@@ -69,51 +80,91 @@ button{width:100%;padding:15px;border:0;border-radius:12px;margin-top:14px;font-
 <div id="msg"></div>
 </form>
 </div>
-<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.<br>Prices estimated in selected currency. Final charge in USD.</div>
 <script>
+const CURRENCIES=['USD','MYR','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
 let facebookConnected=false;
 const msg=document.getElementById('msg');
 const params=new URLSearchParams(location.search);
-if(params.get('ref'))document.getElementById('ref').value=params.get('ref');
-if(params.get('facebook')==='connected'){
-facebookConnected=true;
-document.getElementById('fbStatus').textContent='✅ Facebook connected';
+const currencyTop=document.getElementById('currencyTop');
+const currencyForm=document.getElementById('currencyForm');
+CURRENCIES.forEach(c=>{currencyTop.add(new Option(c,c));currencyForm.add(new Option(c,c));});
+function setCurrency(c){
+  if(!CURRENCIES.includes(c))c='USD';
+  currencyTop.value=c;currencyForm.value=c;
+  localStorage.setItem('kv_display_currency',c);
+}
+setCurrency(localStorage.getItem('kv_display_currency')||'USD');
+currencyTop.onchange=()=>setCurrency(currencyTop.value);
+currencyForm.onchange=()=>setCurrency(currencyForm.value);
+function togglePw(id,btn){
+  const el=document.getElementById(id);
+  el.type=el.type==='password'?'text':'password';
+  btn.textContent=el.type==='password'?'👁️':'🙈';
 }
 function formData(){return Object.fromEntries(new FormData(document.getElementById('signupForm')))}
-async function sendCode(type){
-const data=formData();
-try{
-const r=await fetch('/api/signup/send-'+type,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-const j=await r.json().catch(()=>({}));
-if(!r.ok)throw new Error(j.error||'Failed to send code');
-msg.style.color='#4ade80';
-msg.textContent=type==='email'?'✅ Email code sent':'✅ WhatsApp OTP sent';
-}catch(e){
-msg.style.color='#f59e0b';
-msg.textContent='Frontend ready. Backend send code not connected yet. '+e.message;
+function saveDraft(){
+  const d=formData();delete d.password;delete d.confirm_password;
+  sessionStorage.setItem('kv_signup_draft',JSON.stringify(d));
 }
+function restoreDraft(){
+  try{
+    const d=JSON.parse(sessionStorage.getItem('kv_signup_draft')||'{}');
+    Object.entries(d).forEach(([k,v])=>{
+      const el=document.querySelector('[name="'+k+'"]');
+      if(el&&v)el.value=v;
+    });
+    if(d.display_currency)setCurrency(d.display_currency);
+  }catch(e){}
+}
+restoreDraft();
+if(params.get('ref'))document.getElementById('ref').value=params.get('ref');
+if(params.get('facebook')==='connected'){
+  facebookConnected=true;
+  document.getElementById('fbStatus').textContent='✅ Facebook connected. Re-enter password to complete signup.';
+}
+async function sendCode(type){
+  saveDraft();
+  const data=formData();
+  if(type==='email'&&!data.email){msg.style.color='#f87171';msg.textContent='❌ Enter email first';return;}
+  if(type==='whatsapp'&&!data.phone){msg.style.color='#f87171';msg.textContent='❌ Enter WhatsApp number first';return;}
+  try{
+    const r=await fetch('/api/signup/send-'+type,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Failed to send code');
+    msg.style.color='#4ade80';
+    msg.textContent=type==='email'?'✅ Email code sent':'✅ WhatsApp OTP sent';
+  }catch(e){
+    msg.style.color='#f59e0b';
+    msg.textContent='Frontend ready. Backend send code not connected yet. '+e.message;
+  }
 }
 function connectFacebook(){
-location.href='/api/auth/facebook?return=/signup/';
+  saveDraft();
+  location.href='/api/auth/facebook?return=/signup/';
 }
 document.getElementById('signupForm').onsubmit=async e=>{
-e.preventDefault();
-if(!facebookConnected){
-msg.style.color='#f87171';
-msg.textContent='❌ Complete step 3, connect Facebook first';
-return;
-}
-const btn=document.getElementById('submitBtn');
-btn.disabled=true;btn.textContent='Verifying 1, 2, 3...';
-try{
-const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(formData())});
-const j=await r.json().catch(()=>({}));
-if(!r.ok)throw new Error(j.error||'Signup failed');
-msg.style.color='#4ade80';
-msg.innerHTML='✅ Signup complete. 20 Free Coins credited.<br><a href="/library/" style="color:#a855f7">Go Library →</a>';
-}catch(err){
-msg.style.color='#f59e0b';
-msg.textContent='Frontend ready. Backend /api/signup not connected yet. '+err.message;
-}finally{btn.disabled=false;btn.textContent='Complete Signup, Claim 20 Free Coins'}
+  e.preventDefault();
+  const data=formData();
+  if(data.password!==data.confirm_password){
+    msg.style.color='#f87171';msg.textContent='❌ Password and confirm password do not match';return;
+  }
+  if(!facebookConnected){
+    msg.style.color='#f87171';msg.textContent='❌ Complete step 3, connect Facebook first';return;
+  }
+  delete data.confirm_password;
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true;btn.textContent='Verifying 1, 2, 3...';
+  try{
+    const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Signup failed');
+    sessionStorage.removeItem('kv_signup_draft');
+    msg.style.color='#4ade80';
+    msg.innerHTML='✅ Signup complete. 20 Free Coins credited.<br><a href="/library/" style="color:#a855f7">Go Library →</a>';
+  }catch(err){
+    msg.style.color='#f59e0b';
+    msg.textContent='Frontend ready. Backend /api/signup not connected yet. '+err.message;
+  }finally{btn.disabled=false;btn.textContent='Complete Signup, Claim 20 Free Coins'}
 };
 </script></body></html>
