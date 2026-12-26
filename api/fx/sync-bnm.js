@@ -1,0 +1,88 @@
+const CURRENCIES = ['USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
+
+export default async function handler(req, res) {
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const secret = process.env.CRON_SECRET;
+  const auth = req.headers.authorization || '';
+  const adminKey = req.headers['x-admin-key'] || '';
+  if (!secret || (auth !== 'Bearer ' + secret && adminKey !== secret)) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const session = req.query.session || '1200';
+
+  try {
+    const r = await fetch(
+      'https://api.bnm.gov.my/public/exchange-rate?session=' + session + '&quote=rm',
+      { headers: { Accept: 'application/vnd.BNM.API.v1+json' } }
+    );
+    const j = await r.json();
+    if (!r.ok || !Array.isArray(j.data)) {
+      console.error('BNM ERROR', JSON.stringify(j));
+      return res.status(502).json({ error: 'BNM fetch failed' });
+    }
+
+    const rateDate =
+      j.meta?.last_updated?.slice(0, 10) ||
+      new Date().toISOString().slice(0, 10);
+
+    const rows = j.data
+      .filter(x => CURRENCIES.includes(x.currency_code))
+      .map(x => ({
+        rate_date: rateDate,
+        session_time: String(session),
+        currency_code: x.currency_code,
+        unit: Number(x.unit || 1),
+        buying_rate: x.rate?.buying_rate ?? null,
+        selling_rate: x.rate?.selling_rate ?? null,
+        middle_rate: x.rate?.middle_rate,
+        source: 'BNM',
+        source_url: 'https://api.bnm.gov.my/public/exchange-rate',
+        fetched_at: new Date().toISOString()
+      }))
+      .filter(x => x.middle_rate);
+
+    if (rows.length !== CURRENCIES.length) {
+      return res.status(502).json({
+        error: 'BNM currencies incomplete',
+        found: rows.map(x => x.currency_code)
+      });
+    }
+
+    const up = await fetch(
+      url + '/rest/v1/fx_rates?on_conflict=rate_date,session_time,currency_code',
+      {
+        method: 'POST',
+        headers: {
+          apikey: key,
+          Authorization: 'Bearer ' + key,
+          'Content-Type': 'application/json',
+          'Content-Profile': 'kalavox_pay',
+          Prefer: 'resolution=merge-duplicates,return=representation'
+        },
+        body: JSON.stringify(rows)
+      }
+    );
+    const saved = await up.json();
+    if (!up.ok) {
+      console.error('SUPABASE FX ERROR', JSON.stringify(saved));
+      return res.status(500).json({ error: 'Failed to save FX rates' });
+    }
+
+    return res.status(200).json({
+      ok: true,
+      rate_date: rateDate,
+      session_time: String(session),
+      count: saved.length,
+      currencies: saved.map(x => x.currency_code)
+    });
+  } catch (e) {
+    console.error('FX SYNC ERROR', e);
+    return res.status(500).json({ error: 'Server error, please try again' });
+  }
+}
