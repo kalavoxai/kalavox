@@ -54,7 +54,7 @@ input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44
 <div class="balance">🎁 Free Coins<br><b id="freeBal">-</b><br><small>Personal, watermark, 14 days Music/Cover</small></div>
 </div>
 <div class="packs" id="packs"><p class="sub">Loading coin packs...</p></div>
-<p class="note" style="text-align:center">Prices estimated in selected currency based on Bank Negara Malaysia rate. Final charge in USD.</p>
+<p class="note" id="fxNote" style="text-align:center">Prices estimated in selected currency based on Bank Negara Malaysia rate. Final charge in USD.</p>
 <form class="box" id="buyForm">
 <h2 id="selected">Selected: 300 coins, USD7.50</h2>
 <p class="note">Pay manually using payment details shown by admin / WhatsApp, then submit proof. Coins added after admin confirms. First purchase: existing unexpired free creations convert to Commercial, watermark removed.</p>
@@ -71,7 +71,7 @@ input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44
 <script>
 const CURRENCIES=['USD','MYR','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
 /* Fallback estimate rates per 1 USD. Later replace with Supabase fx_rates BNM daily. */
-const FX={USD:1,MYR:4.20,SGD:1.29,CNY:7.10,EUR:0.92,GBP:0.79,JPY:155,KRW:1380,INR:88,IDR:16300,PHP:58,THB:35};
+let FX={USD:1,MYR:4.20,SGD:1.29,CNY:7.10,EUR:0.92,GBP:0.79,JPY:155,KRW:1380,INR:88,IDR:16300,PHP:58,THB:35};
 const PACK_USD={COINS_100:2.50,COINS_300:7.50,COINS_600:15,COINS_1000:25,COINS_3000:75};
 let currency=localStorage.getItem('kv_display_currency')||'USD';
 if(!CURRENCIES.includes(currency))currency='USD';
@@ -151,4 +151,13 @@ document.getElementById('buyForm').onsubmit=async e=>{
   }finally{btn.disabled=false;refreshPrices()}
 };
 refreshPrices();
+fetch('/api/fx-rates').then(r=>r.json()).then(j=>{
+  if(!j.ok||!j.rates)return;
+  CURRENCIES.forEach(c=>{
+    if(j.rates[c]?.per_usd>0)FX[c]=j.rates[c].per_usd;
+  });
+  document.getElementById('fxNote').textContent=
+    'Prices estimated in selected currency based on Bank Negara Malaysia rate as of '+j.rate_date+'. Final charge in USD.';
+  refreshPrices();
+}).catch(()=>{});
 </script></body></html>
