@@ -1,3 +1,5 @@
+import { fxGate } from '../_fx-gate.js';
+
 export const config = { api: { bodyParser: false } };
 
 export default async function handler(req, res) {
@@ -48,10 +50,28 @@ export default async function handler(req, res) {
   if (!packCode || !methods.includes(method) || !reference)
     return res.status(400).json({ error: 'Pack, method and reference required' });
 
-  const pr = await fetch(`${url}/rest/v1/coin_packs?pack_code=eq.${encodeURIComponent(packCode)}&is_active=eq.true&select=pack_code,pack_name,coins_paid,coins_promo,price_myr&limit=1`, { headers: payHeaders });
+  const pr = await fetch(`${url}/rest/v1/coin_packs?pack_code=eq.${encodeURIComponent(packCode)}&is_active=eq.true&select=pack_code,pack_name,coins_paid,coins_promo,price_usd&limit=1`, { headers: payHeaders });
   const packs = await pr.json();
   const pack = Array.isArray(packs) ? packs[0] : null;
-  if (!pack) return res.status(400).json({ error: 'Invalid coin pack' });
+  if (!pack || !Number(pack.price_usd))
+    return res.status(400).json({ error: 'Invalid coin pack' });
+
+  const fr = await fetch(
+    `${url}/rest/v1/fx_rates?currency_code=eq.USD&select=rate_date,session_time,myr_per_unit&order=rate_date.desc,session_time.desc&limit=1`,
+    { headers: payHeaders }
+  );
+  const fxRows = await fr.json();
+  const fx = Array.isArray(fxRows) ? fxRows[0] : null;
+  if (!fr.ok || !fx || !Number(fx.myr_per_unit))
+    return res.status(503).json({ error: 'FX rate unavailable' });
+
+  const gate = fxGate(fx.rate_date);
+  if (!gate.ok)
+    return res.status(503).json({ error: 'FX rate stale, payment temporarily unavailable', fx_gate: gate });
+
+  const amountUsd = Number(pack.price_usd);
+  const fxRate = Number(fx.myr_per_unit);
+  const amountMyr = Math.round(amountUsd * fxRate * 100) / 100;
 
   const dr = await fetch(`${url}/rest/v1/rpc/next_doc_no`, {
     method: 'POST',
@@ -76,33 +96,43 @@ export default async function handler(req, res) {
     if (!up.ok) return res.status(500).json({ error: 'Proof upload failed' });
   }
 
-  const amount = Number(pack.price_myr);
   const insert = await fetch(`${url}/rest/v1/payments`, {
     method: 'POST',
     headers: { ...payHeaders, 'Content-Type': 'application/json', Prefer: 'return=representation' },
     body: JSON.stringify({
-      payment_date: new Date().toISOString(),
-      user_id: user.id,
-      username: user.username,
-      full_name: user.full_name,
-      email: user.email,
+      user_id: String(user.id),
       phone_e164: user.phone,
-      pack_code: pack.pack_code,
-      coins_purchased: Number(pack.coins_paid) + Number(pack.coins_promo || 0),
-      gross_amount: amount,
-      currency: 'MYR',
-      gateway_fee: 0,
-      net_amount: amount,
-      payment_method: method,
-      payment_gateway: 'Manual',
-      gateway_reference: reference,
-      payment_status: 'pending',
       proforma_no: proformaNo,
-      notes: proofPath ? 'proof:' + proofPath : null
+      pack_code: pack.pack_code,
+      pack_name: pack.pack_name,
+      coins_paid: Number(pack.coins_paid),
+      coins_promo: Number(pack.coins_promo || 0),
+      currency: 'MYR',
+      gross_amount: amountMyr,
+      gross_usd: amountUsd,
+      fx_rate_admin: fxRate,
+      fx_rate_date: fx.rate_date,
+      fx_session_time: fx.session_time,
+      gross_myr: amountMyr,
+      payment_method: method,
+      gateway: 'Manual',
+      gateway_reference: reference,
+      proof_path: proofPath,
+      gateway_fee: 0,
+      net_amount: amountMyr,
+      status: 'pending'
     })
   });
   const inserted = await insert.json();
   if (!insert.ok) return res.status(500).json({ error: 'Could not save payment', detail: inserted });
 
-  return res.status(200).json({ ok: true, proforma_no: proformaNo, payment_status: 'pending' });
+  return res.status(200).json({
+    ok: true,
+    proforma_no: proformaNo,
+    payment_status: 'pending',
+    amount_usd: amountUsd,
+    fx_rate: fxRate,
+    fx_rate_date: fx.rate_date,
+    amount_myr: amountMyr
+  });
 }
