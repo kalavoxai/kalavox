@@ -1,3 +1,5 @@
+import { fxGate } from '../lib/fx-gate.js';
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
@@ -40,12 +42,12 @@ export default async function handler(req, res) {
       ratesPerUsd[code] = myrPer.USD / myrPer[code];
     });
     ratesPerUsd.USD = 1;
-
+const gate = fxGate(rate_date);
     return res.status(200).json({
       ok: true,
       source: 'BNM',
       rate_date,
-      session_time,
+      session_time,      fx_gate: gate,
       base: 'USD',
       rates: ratesPerUsd,
       myr_per_unit: myrPer
