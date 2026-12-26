@@ -154,7 +154,8 @@ refreshPrices();
 fetch('/api/fx-rates').then(r=>r.json()).then(j=>{
   if(!j.ok||!j.rates)return;
   CURRENCIES.forEach(c=>{
-    if(j.rates[c]?.per_usd>0)FX[c]=j.rates[c].per_usd;
+    const v=typeof j.rates[c]==='number'?j.rates[c]:j.rates[c]?.per_usd;
+    if(v>0)FX[c]=v;
   });
   document.getElementById('fxNote').textContent=
     'Prices estimated in selected currency based on Bank Negara Malaysia rate as of '+j.rate_date+'. Final charge in USD.';
