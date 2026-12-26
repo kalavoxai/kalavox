@@ -135,6 +135,11 @@ fetch('/api/me').then(r=>r.ok?r.json():null).then(j=>{
 }).catch(()=>{});
 document.getElementById('buyForm').onsubmit=async e=>{
   e.preventDefault();
+  if(window.fxGate&&!window.fxGate.ok){
+ msg.style.color='#f87171';
+ msg.textContent='Exchange rates are outdated. Purchases temporarily unavailable.';
+ return;
+}
   const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting...';
   const data=new FormData(e.target);
   data.append('pack_code',packCode);
@@ -157,8 +162,15 @@ fetch('/api/fx-rates').then(r=>r.json()).then(j=>{
     const v=typeof j.rates[c]==='number'?j.rates[c]:j.rates[c]?.per_usd;
     if(v>0)FX[c]=v;
   });
-  document.getElementById('fxNote').textContent=
-    'Prices estimated in selected currency based on Bank Negara Malaysia rate as of '+j.rate_date+'. Final charge in USD.';
+window.fxGate=j.fx_gate;
+const fxNote=document.getElementById('fxNote');
+fxNote.textContent=
+ j.fx_gate?.status==='FX_STALE'
+ ? 'Exchange rates are outdated ('+j.rate_date+'). Purchases temporarily unavailable.'
+ : j.fx_gate?.status==='FX_WARNING'
+ ? 'Prices estimated using Bank Negara Malaysia rate as of '+j.rate_date+'. Final charge in USD.'
+ : 'Prices estimated in selected currency based on Bank Negara Malaysia rate as of '+j.rate_date+'. Final charge in USD.';
+fxNote.style.color=j.fx_gate?.status==='FX_STALE'?'#f87171':'';
   refreshPrices();
 }).catch(()=>{});
 </script></body></html>
