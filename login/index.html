@@ -36,7 +36,7 @@ button{width:100%;padding:16px;border:0;border-radius:12px;margin-top:18px;font-
 <label>Email or Username</label>
 <input name="login" required autocomplete="username" placeholder="Email or username">
 <label>Password</label>
-<div class="pw-wrap"><input name="password" id="password" type="password" required autocomplete="current-password"><button type="button" class="eye" onclick="togglePw('password',this)" aria-label="Show password">???</button></div>
+<div class="pw-wrap"><input name="password" id="password" type="password" required autocomplete="current-password"><button type="button" class="eye" onclick="togglePw('password',this)" aria-label="Show password">&#128065;&#65039;</button></div>
 <label class="check"><input type="checkbox" name="remember" checked> Remember login 30 days</label>
 <button id="submitBtn">Login</button>
 <div id="msg"></div>
@@ -75,5 +75,5 @@ msg.style.color='#f59e0b';
 msg.textContent='Frontend ready. Backend /api/login not connected yet. '+err.message;
 }finally{btn.disabled=false;btn.textContent='Login'}
 };
-function togglePw(id,btn){const el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'???':'??';el.focus()}
+function togglePw(id,btn){const el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'\u{1F441}\u{FE0F}':'\u{1F648}';el.focus()}
 </script></body></html>
