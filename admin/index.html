@@ -79,7 +79,7 @@ td input.wide{width:170px}
 <table><thead><tr><th>User</th><th>Verification 1,2,3</th><th>Account</th><th>Paid Coins</th><th>Free Coins</th><th>Referrer</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersBody"></tbody></table>
 </div>
 <div class="box"><h2>Pending Payments</h2>
-<table><thead><tr><th>Date</th><th>User / Email</th><th>Product</th><th>Amount</th><th>Transaction Ref</th><th>Actions</th></tr></thead><tbody id="payBody"></tbody></table>
+<table><thead><tr><th>Date</th><th>User / Email</th><th>Pack / Coins</th><th>Amount</th><th>Proforma / Ref / Proof</th><th>Actions</th></tr></thead><tbody id="payBody"></tbody></table>
 </div>
 <div class="box"><h2>Recent Generations</h2>
 <table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Title / Prompt</th><th>Coins</th><th>Coin Source</th><th>Licence</th><th>Expires</th></tr></thead><tbody id="genBody"></tbody></table>
@@ -87,12 +87,12 @@ td input.wide{width:170px}
 <div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 </div>
 <script>
-let users=[],payments=[],generations=[],packs=[];
+let users=[],payments=[],generations=[],packs=[],adminPw='';
 const msg=document.getElementById('msg');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function tick(v){return v?'✅':'❌'}
 async function unlock(){
-const pw=document.getElementById('pagePw').value;
+const pw=document.getElementById('pagePw').value;adminPw=pw;
 const lm=document.getElementById('lockMsg');
 try{
 const r=await fetch('/api/admin/verify',{method:'POST',headers:{'x-admin-page-password':pw}});
@@ -152,7 +152,7 @@ is_active:true});
 }catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
 }
 async function post(url,data){
-const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-admin-page-password':adminPw},body:JSON.stringify(data)});
 const j=await r.json().catch(()=>({}));
 if(!r.ok)throw new Error(j.error||'Failed');
 return j;
@@ -166,7 +166,7 @@ document.getElementById('usersBody').innerHTML=list.map(u=>'<tr><td><b>'+esc(u.u
 '<td><button onclick="adjustCoins(\''+esc(u.id)+'\',\'paid\')">+/- Paid</button><button class="btn-dark" onclick="adjustCoins(\''+esc(u.id)+'\',\'free\')">+/- Free</button><button class="btn-dark" onclick="toggleBan(\''+esc(u.id)+'\','+(u.banned?'false':'true')+')">'+(u.banned?'Unban':'Ban')+'</button></td></tr>').join('')||'<tr><td colspan="8">No users</td></tr>';
 }
 function renderPayments(){
-document.getElementById('payBody').innerHTML=payments.map(p=>'<tr><td>'+esc(p.created_at||'')+'</td><td>'+esc(p.name||'')+'<br>'+esc(p.email||'')+'<br>'+esc(p.whatsapp||'')+'</td><td>'+esc(p.product||p.products_combined||'')+'</td><td>RM'+esc(p.amount||'')+'</td><td>'+esc(p.transaction_ref||'')+'</td><td><button onclick="confirmPayment(\''+esc(p.id)+'\')">Confirm + Paid Coins</button><button class="btn-red" onclick="rejectPayment(\''+esc(p.id)+'\')">Reject</button></td></tr>').join('')||'<tr><td colspan="6">No pending payments</td></tr>';
+document.getElementById('payBody').innerHTML=payments.map(p=>'<tr><td>'+esc((p.created_at||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(p.name||p.username||'')+'<br>'+esc(p.email||'')+'<br>'+esc(p.phone_e164||'')+'</td><td>'+esc(p.pack_name||p.pack_code||'')+'<br>Paid '+esc(p.coins_paid??0)+' + Promo '+esc(p.coins_promo??0)+'</td><td>RM'+esc(p.gross_myr??'')+'<br>'+esc(p.display_currency||'')+' '+esc(p.display_amount??'')+'</td><td>'+esc(p.proforma_no||'')+'<br>'+esc(p.payment_method||'')+'<br>Ref: '+esc(p.gateway_reference||'')+(p.proof_url?'<br><a href="'+esc(p.proof_url)+'" target="_blank">View proof</a>':'<br>No proof')+'</td><td><button data-id="'+esc(p.payment_id)+'" onclick="confirmPayment(this.dataset.id)">Confirm + Coins</button><button class="btn-red" data-id="'+esc(p.payment_id)+'" onclick="rejectPayment(this.dataset.id)">Reject</button></td></tr>').join('')||'<tr><td colspan="6">No pending payments</td></tr>';
 }
 function renderGens(){
 document.getElementById('genBody').innerHTML=generations.map(g=>{
@@ -183,7 +183,7 @@ if(!confirm(ban?'Ban this user?':'Unban this user?'))return;
 try{await post('/api/admin/ban',{user_id:id,banned:ban});loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
 }
 async function confirmPayment(id){
-if(!confirm('Confirm payment, add Paid Coins, set Paid Account forever, retroactive unlock existing unexpired creations?'))return;
+if(!confirm('Confirm payment? Coins will be credited and invoice + receipt numbers issued.'))return;
 try{await post('/api/admin/confirm-payment',{payment_id:id});msg.style.color='#4ade80';msg.textContent='✅ Payment confirmed';loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
 }
 async function rejectPayment(id){
@@ -193,7 +193,7 @@ try{await post('/api/admin/reject-payment',{payment_id:id});loadAdmin()}catch(e)
 function logout(){sessionStorage.removeItem('kv_admin_page_pw');location.reload()}
 async function loadAdmin(){
 try{
-const r=await fetch('/api/admin/dashboard');
+const r=await fetch('/api/admin/dashboard',{method:'POST',headers:{'x-admin-page-password':adminPw}});
 const j=await r.json().catch(()=>({}));
 if(!r.ok)throw new Error(j.error||'Failed');
 users=j.users||[];payments=j.pending_payments||j.payments||[];generations=j.generations||[];
