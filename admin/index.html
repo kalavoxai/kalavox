@@ -38,12 +38,15 @@ button{padding:9px 12px;border:0;border-radius:9px;background:linear-gradient(13
 td input{width:110px;padding:8px;font-size:14px}
 td input.wide{width:170px}
 .addgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:52px;width:100%;box-sizing:border-box}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;margin:0;background:transparent;border:0;font-size:20px;cursor:pointer}
 </style></head><body>
 <div id="lock">
 <img src="/logo-header-black.png" alt="KalaVox">
 <h1>ADMIN <span>LOCKED</span></h1>
 <p class="sub">Enter admin page password</p>
-<input type="password" id="pagePw" placeholder="Admin page password" onkeydown="if(event.key==='Enter')unlock()">
+<div class="pw-wrap"><input type="password" id="pagePw" placeholder="Admin page password" onkeydown="if(event.key==='Enter')unlock()"><button type="button" class="eye" onclick="togglePw('pagePw',this)" aria-label="Show password">???</button></div>
 <button onclick="unlock()">Unlock Admin</button>
 <div id="lockMsg"></div>
 </div>
@@ -206,4 +209,5 @@ renderUsers();renderPayments();renderGens();
 }
 }
 if(sessionStorage.getItem('kv_admin_page_pw'))showDashboard();
+function togglePw(id,btn){const el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'???':'??';el.focus()}
 </script></body></html>
