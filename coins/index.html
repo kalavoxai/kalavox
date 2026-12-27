@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+check first. <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Buy Coins - KalaVox</title><link rel="icon" href="/logo-header-black.png">
@@ -28,7 +28,7 @@ body{background:#08080f;color:#fff;min-height:100vh}
 .pack{background:#12121f;border:1px solid #2d2d44;border-radius:18px;padding:20px;text-align:center;line-height:1.7;cursor:pointer;color:#fff}
 .pack.active{background:linear-gradient(135deg,#f59e0b,#a855f7);border:0}
 .pack .coins{font-size:26px;font-weight:900}.pack .price{font-size:20px;font-weight:900;color:#fbbf24}
-.pack .usd{font-size:12px;opacity:.75}
+.pack .myr{font-size:12px;opacity:.75}
 .pack.active .price{color:#fff}.badge{font-size:12px;font-weight:900;background:#fff;color:#7c3aed;border-radius:999px;padding:3px 9px}
 .box{background:#12121f;border:1px solid #23233a;border-radius:24px;padding:20px;margin-top:18px}
 label{font-size:13px;font-weight:700;display:block;margin:16px 0 6px}
@@ -45,7 +45,7 @@ input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44
 <img class="main" src="/hero-coins.jpg" alt="KalaVox Coins">
 <div class="hero-overlay">
 <h1>BUY <span>COINS</span></h1>
-<p class="sub"><span id="heroRate">40 coins = USD1.00</span> • No discount • Manual payment, no gateway fee<br>Paid Coins = Commercial, clean / own logo, MP3, kept forever for Music/Cover</p>
+<p class="sub"><span id="heroRate">10 coins = RM1.00</span> • No discount • Manual payment, no gateway fee<br>Paid Coins = Commercial, clean / own logo, MP3, kept forever for Music/Cover</p>
 </div>
 </div>
 <div class="wrap">
@@ -54,57 +54,80 @@ input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44
 <div class="balance">🎁 Free Coins<br><b id="freeBal">-</b><br><small>Personal, watermark, 14 days Music/Cover</small></div>
 </div>
 <div class="packs" id="packs"><p class="sub">Loading coin packs...</p></div>
-<p class="note" id="fxNote" style="text-align:center">Prices estimated in selected currency based on Bank Negara Malaysia rate. Final charge in USD.</p>
+<p class="note" id="fxNote" style="text-align:center">Prices in MYR. Charge in MYR.</p>
 <form class="box" id="buyForm">
-<h2 id="selected">Selected: 300 coins, USD7.50</h2>
+<h2 id="selected">Selected: 300 coins, RM30.00</h2>
 <p class="note">Pay manually using payment details shown by admin / WhatsApp, then submit proof. Coins added after admin confirms. First purchase: existing unexpired free creations convert to Commercial, watermark removed.</p>
 <label>Payment Method</label>
 <select name="method" required><option value="">Choose method</option><option>Bank Transfer</option><option>DuitNow</option><option>Touch n Go eWallet</option><option>Other</option></select>
 <label>Your Name / Reference</label><input name="reference" placeholder="Name used for payment" required>
 <label>Upload Payment Proof</label><input type="file" name="proof" accept="image/*,.pdf" required>
-<button class="submit" id="submitBtn">Submit Payment, 300 Coins USD7.50</button>
+<button class="submit" id="submitBtn">Submit Payment, 300 Coins RM30.00</button>
 <div id="msg"></div>
 <p class="note">Paid Account forever after first purchase, even balance zero: queue priority, Private, own logo, Paid badge. Future Free Coins generations remain Personal watermark. Coins cannot mix in one generation.</p>
 </form>
 </div>
-<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.<br>Prices estimated in selected currency. Final charge in USD.</div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.<br>Prices estimated in selected currency. Charge in MYR.</div>
 <script>
-const CURRENCIES=['USD','MYR','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
-/* Fallback estimate rates per 1 USD. Later replace with Supabase fx_rates BNM daily. */
-let FX={USD:1,MYR:4.20,SGD:1.29,CNY:7.10,EUR:0.92,GBP:0.79,JPY:155,KRW:1380,INR:88,IDR:16300,PHP:58,THB:35};
-const PACK_USD={COINS_100:2.50,COINS_300:7.50,COINS_600:15,COINS_1000:25,COINS_3000:75};
-let currency=localStorage.getItem('kv_display_currency')||'USD';
-if(!CURRENCIES.includes(currency))currency='USD';
-let packCode='COINS_300',coins=300,priceUsd=7.50;
+const CURRENCIES=['MYR','USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
+let FX={MYR:1},fxDate='',fxGate=null;
+let currency='MYR';
+let packCode='COINS_300',coins=300,priceMyr=30;
 const msg=document.getElementById('msg');
 const badges={COINS_300:'Most Popular',COINS_1000:'Best for Creators',COINS_3000:'Serious Creators'};
 const notes={COINS_100:'10 Standard Songs',COINS_300:'2 Premium Videos 15s',COINS_600:'60 Standard Songs',COINS_1000:'50 Premium Songs',COINS_3000:'20 Premium Videos 15s'};
 const currencyTop=document.getElementById('currencyTop');
 CURRENCIES.forEach(c=>currencyTop.add(new Option(c,c)));
+function savedCurrency(){
+  const c=(document.cookie.match(/(?:^|; )kv_currency=([^;]+)/)||[])[1];
+  const v=c||localStorage.getItem('kv_currency')||localStorage.getItem('kv_display_currency')||'';
+  return CURRENCIES.includes(v)?v:'';
+}
+function saveCurrency(v){
+  localStorage.setItem('kv_currency',v);
+  localStorage.removeItem('kv_display_currency');
+  document.cookie='kv_currency='+v+';path=/;max-age=31536000;SameSite=Lax';
+}
+currency=savedCurrency()||'MYR';
 currencyTop.value=currency;
-function fmt(usd){
-  const v=usd*FX[currency];
+function fmtMyr(myr){
+  return 'RM'+Number(myr).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function fmt(myr){
+  if(currency==='MYR')return fmtMyr(myr);
+  const v=Number(myr)*(FX[currency]||0);
+  if(!v)return fmtMyr(myr);
   const dec=['JPY','KRW','IDR'].includes(currency)?0:2;
-  const s=v.toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec});
-  return (currency==='USD'?'USD':'≈ '+currency+' ')+s;
+  return '≈ '+currency+' '+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
 }
 function refreshPrices(){
   document.querySelectorAll('.pack').forEach(b=>{
-    const usd=parseFloat(b.dataset.usd);
-    b.querySelector('.price').textContent=fmt(usd);
-    b.querySelector('.usd').textContent=currency==='USD'?'':'USD'+usd.toFixed(2)+' final charge';
+    const myr=parseFloat(b.dataset.myr);
+    b.querySelector('.price').textContent=fmt(myr);
+    b.querySelector('.myr').textContent=currency==='MYR'?'':fmtMyr(myr)+' charge';
   });
-  document.getElementById('heroRate').textContent='40 coins = '+fmt(1);
-  document.getElementById('selected').textContent='Selected: '+coins.toLocaleString()+' coins, '+fmt(priceUsd);
-  document.getElementById('submitBtn').textContent='Submit Payment, '+coins.toLocaleString()+' Coins '+fmt(priceUsd);
+  document.getElementById('heroRate').textContent='10 coins = '+fmt(1);
+  document.getElementById('selected').textContent='Selected: '+coins.toLocaleString()+' coins, '+fmtMyr(priceMyr)+(currency==='MYR'?'':' ('+fmt(priceMyr)+')');
+  document.getElementById('submitBtn').textContent='Submit Payment, '+coins.toLocaleString()+' Coins '+fmtMyr(priceMyr);
+  const fxNote=document.getElementById('fxNote');
+  if(fxGate&&fxGate.status==='FX_STALE'){
+    fxNote.textContent='Exchange rates are outdated ('+fxDate+'). Purchases temporarily unavailable.';
+    fxNote.style.color='#f87171';
+  }else if(currency==='MYR'){
+    fxNote.textContent='Prices in MYR. Charge in MYR.';
+    fxNote.style.color='';
+  }else{
+    fxNote.textContent='Prices estimated in '+currency+' based on Bank Negara Malaysia rate'+(fxDate?' as of '+fxDate:'')+'. Charge in MYR.';
+    fxNote.style.color='';
+  }
 }
 currencyTop.onchange=()=>{
   currency=currencyTop.value;
-  localStorage.setItem('kv_display_currency',currency);
+  saveCurrency(currency);
   refreshPrices();
 };
 function selectPack(b){
-  packCode=b.dataset.code;coins=parseInt(b.dataset.coins,10);priceUsd=parseFloat(b.dataset.usd);
+  packCode=b.dataset.code;coins=parseInt(b.dataset.coins,10);priceMyr=parseFloat(b.dataset.myr);
   document.querySelectorAll('.pack').forEach(x=>x.classList.toggle('active',x===b));
   refreshPrices();
 }
@@ -114,13 +137,14 @@ fetch('/api/coin-packs').then(r=>r.json()).then(j=>{
   box.innerHTML='';
   j.packs.filter(p=>p.is_active).sort((a,b)=>a.sort_order-b.sort_order).forEach(p=>{
     const total=p.coins_paid+p.coins_promo;
-    const usd=PACK_USD[p.pack_code]??(total/40);
+    const myr=Number(p.price_myr);
+    if(!myr)return;
     const b=document.createElement('button');b.type='button';b.className='pack';
-    b.dataset.code=p.pack_code;b.dataset.coins=total;b.dataset.usd=usd;
+    b.dataset.code=p.pack_code;b.dataset.coins=total;b.dataset.myr=myr;
     b.innerHTML=(badges[p.pack_code]?'<span class="badge">'+badges[p.pack_code]+'</span>':'')+
     '<div class="coins">'+total.toLocaleString()+' coins</div>'+
     (p.coins_promo?'<div>+'+p.coins_promo.toLocaleString()+' promo coins</div>':'')+
-    '<div class="price"></div><div class="usd"></div>'+(notes[p.pack_code]||'');
+    '<div class="price"></div><div class="myr"></div>'+(notes[p.pack_code]||'');
     b.onclick=()=>selectPack(b);box.appendChild(b);
     if(p.pack_code==='COINS_300')selectPack(b);
   });
@@ -135,11 +159,11 @@ fetch('/api/me').then(r=>r.ok?r.json():null).then(j=>{
 }).catch(()=>{});
 document.getElementById('buyForm').onsubmit=async e=>{
   e.preventDefault();
-  if(window.fxGate&&!window.fxGate.ok){
- msg.style.color='#f87171';
- msg.textContent='Exchange rates are outdated. Purchases temporarily unavailable.';
- return;
-}
+  if(fxGate&&!fxGate.ok){
+    msg.style.color='#f87171';
+    msg.textContent='Exchange rates are outdated. Purchases temporarily unavailable.';
+    return;
+  }
   const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting...';
   const data=new FormData(e.target);
   data.append('pack_code',packCode);
@@ -149,28 +173,23 @@ document.getElementById('buyForm').onsubmit=async e=>{
     const j=await r.json().catch(()=>({}));
     if(r.status===401){location.href='/login/';return}
     if(!r.ok)throw new Error(j.error||'Submit failed');
-    msg.style.color='#4ade80';msg.textContent='✅ Payment submitted. Admin will confirm and add '+coins.toLocaleString()+' Paid Coins.';
+    msg.style.color='#4ade80';
+    msg.textContent='✅ Payment submitted'+(j.proforma_no?' Proforma '+j.proforma_no:'')+'. Admin will confirm and add '+coins.toLocaleString()+' Paid Coins.';
   }catch(err){
     msg.style.color='#f59e0b';
-    msg.textContent='Frontend ready. Backend /api/payments/manual not connected yet, no payment recorded. '+err.message;
+    msg.textContent='Submit failed, no payment recorded. '+err.message;
   }finally{btn.disabled=false;refreshPrices()}
 };
 refreshPrices();
 fetch('/api/fx-rates').then(r=>r.json()).then(j=>{
-  if(!j.ok||!j.rates)return;
-  CURRENCIES.forEach(c=>{
-    const v=typeof j.rates[c]==='number'?j.rates[c]:j.rates[c]?.per_usd;
-    if(v>0)FX[c]=v;
-  });
-window.fxGate=j.fx_gate;
-const fxNote=document.getElementById('fxNote');
-fxNote.textContent=
- j.fx_gate?.status==='FX_STALE'
- ? 'Exchange rates are outdated ('+j.rate_date+'). Purchases temporarily unavailable.'
- : j.fx_gate?.status==='FX_WARNING'
- ? 'Prices estimated using Bank Negara Malaysia rate as of '+j.rate_date+'. Final charge in USD.'
- : 'Prices estimated in selected currency based on Bank Negara Malaysia rate as of '+j.rate_date+'. Final charge in USD.';
-fxNote.style.color=j.fx_gate?.status==='FX_STALE'?'#f87171':'';
+  if(!j.ok||!j.rates_from_myr)return;
+  FX=j.rates_from_myr;
+  fxDate=j.rate_date||'';
+  fxGate=j.fx_gate||null;
+  if(!savedCurrency()&&CURRENCIES.includes(j.suggested_currency)){
+    currency=j.suggested_currency;
+    currencyTop.value=currency;
+  }
   refreshPrices();
 }).catch(()=>{});
 </script></body></html>
