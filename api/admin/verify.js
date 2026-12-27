@@ -13,7 +13,7 @@
     if (action === 'dashboard') {
       const [pr, ur] = await Promise.all([
         fetch(url + '/rest/v1/payments?status=eq.pending&order=created_at.asc&select=*', { headers: payHeaders }),
-        fetch(url + '/rest/v1/users?order=created_at.asc&select=id,username,full_name,email,phone,country,coins_balance,paid_coins,free_coins,account_status,is_paid_account,created_at', { headers })
+        fetch(url + '/rest/v1/users?order=created_at.asc&select=id,username,full_name,email,phone,country,coins_balance,paid_coins,free_coins,account_status,created_at', { headers })
       ]);
       const payments = await pr.json();
       const users = await ur.json();
@@ -32,7 +32,7 @@
         const u = users.find(x => String(x.id) === String(p.user_id));
         p.username = u ? u.username : ''; p.email = u ? u.email : ''; p.name = u ? u.full_name : '';
       }
-      users.forEach(u=>{u.banned=(u.account_status==='banned')}); return res.status(200).json({ ok: true, pending_payments: payments, users, generations: [] });
+      users.forEach(u=>{u.banned=(u.account_status==='banned');u.is_paid_account=((u.paid_coins||0)>0)}); return res.status(200).json({ ok: true, pending_payments: payments, users, generations: [] });
     }
     if (action === 'confirm' || action === 'reject') {
       const payment_id = req.body && req.body.payment_id;
