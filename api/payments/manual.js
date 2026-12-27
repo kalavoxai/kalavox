@@ -45,33 +45,59 @@ export default async function handler(req, res) {
   const packCode = String(form.get('pack_code') || '').trim();
   const method = String(form.get('method') || '').trim();
   const reference = String(form.get('reference') || '').trim();
+  const displayCurrencyRaw = String(form.get('display_currency') || 'MYR').trim().toUpperCase();
+  const displayCurrency = /^[A-Z]{3}$/.test(displayCurrencyRaw) ? displayCurrencyRaw : 'MYR';
   const proof = form.get('proof');
   const methods = ['Bank Transfer', 'DuitNow', 'Touch n Go eWallet', 'Other'];
   if (!packCode || !methods.includes(method) || !reference)
     return res.status(400).json({ error: 'Pack, method and reference required' });
 
-  const pr = await fetch(`${url}/rest/v1/coin_packs?pack_code=eq.${encodeURIComponent(packCode)}&is_active=eq.true&select=pack_code,pack_name,coins_paid,coins_promo,price_usd&limit=1`, { headers: payHeaders });
+  const pr = await fetch(`${url}/rest/v1/coin_packs?pack_code=eq.${encodeURIComponent(packCode)}&is_active=eq.true&select=pack_code,pack_name,coins_paid,coins_promo,price_myr&limit=1`, { headers: payHeaders });
   const packs = await pr.json();
   const pack = Array.isArray(packs) ? packs[0] : null;
-  if (!pack || !Number(pack.price_usd))
+  if (!pack || !Number(pack.price_myr))
     return res.status(400).json({ error: 'Invalid coin pack' });
 
-  const fr = await fetch(
-    `${url}/rest/v1/fx_rates?currency_code=eq.USD&select=rate_date,session_time,myr_per_unit&order=rate_date.desc,session_time.desc&limit=1`,
-    { headers: payHeaders }
-  );
-  const fxRows = await fr.json();
-  const fx = Array.isArray(fxRows) ? fxRows[0] : null;
-  if (!fr.ok || !fx || !Number(fx.myr_per_unit))
-    return res.status(503).json({ error: 'FX rate unavailable' });
+  const amountMyr = Math.round(Number(pack.price_myr) * 100) / 100;
 
-  const gate = fxGate(fx.rate_date);
-  if (!gate.ok)
-    return res.status(503).json({ error: 'FX rate stale, payment temporarily unavailable', fx_gate: gate });
+  let displayMyrPerUnit = 1;
+  let fxRateDate = null;
+  let fxSessionTime = null;
 
-  const amountUsd = Number(pack.price_usd);
-  const fxRate = Number(fx.myr_per_unit);
-  const amountMyr = Math.round(amountUsd * fxRate * 100) / 100;
+  if (displayCurrency !== 'MYR') {
+    const fr = await fetch(
+      `${url}/rest/v1/fx_rates?currency_code=eq.${encodeURIComponent(displayCurrency)}&select=rate_date,session_time,myr_per_unit&order=rate_date.desc,session_time.desc&limit=1`,
+      { headers: payHeaders }
+    );
+    const fxRows = await fr.json();
+    const fx = Array.isArray(fxRows) ? fxRows[0] : null;
+    if (!fr.ok || !fx || !Number(fx.myr_per_unit))
+      return res.status(503).json({ error: 'FX rate unavailable' });
+
+    const gate = fxGate(fx.rate_date);
+    if (!gate.ok)
+      return res.status(503).json({ error: 'FX rate stale, payment temporarily unavailable', fx_gate: gate });
+
+    displayMyrPerUnit = Number(fx.myr_per_unit);
+    fxRateDate = fx.rate_date;
+    fxSessionTime = fx.session_time;
+  } else {
+    const fr = await fetch(
+      `${url}/rest/v1/fx_rates?currency_code=eq.USD&select=rate_date,session_time&order=rate_date.desc,session_time.desc&limit=1`,
+      { headers: payHeaders }
+    );
+    const fxRows = await fr.json();
+    const fx = Array.isArray(fxRows) ? fxRows[0] : null;
+    if (fr.ok && fx) {
+      fxRateDate = fx.rate_date;
+      fxSessionTime = fx.session_time;
+    }
+  }
+
+  const zeroDecimal = ['JPY', 'KRW', 'IDR', 'VND'];
+  const displayAmount = zeroDecimal.includes(displayCurrency)
+    ? Math.round(amountMyr / displayMyrPerUnit)
+    : Math.round((amountMyr / displayMyrPerUnit) * 100) / 100;
 
   const dr = await fetch(`${url}/rest/v1/rpc/next_doc_no`, {
     method: 'POST',
@@ -109,10 +135,14 @@ export default async function handler(req, res) {
       coins_promo: Number(pack.coins_promo || 0),
       currency: 'MYR',
       gross_amount: amountMyr,
-      gross_usd: amountUsd,
-      fx_rate_admin: fxRate,
-      fx_rate_date: fx.rate_date,
-      fx_session_time: fx.session_time,
+      gross_usd: null,
+      fx_rate_admin: 1,
+      fx_rate_date: fxRateDate,
+      fx_session_time: fxSessionTime,
+      fx_source: 'BNM',
+      display_currency: displayCurrency,
+      display_amount: displayAmount,
+      display_myr_per_unit: displayMyrPerUnit,
       gross_myr: amountMyr,
       payment_method: method,
       gateway: 'Manual',
@@ -130,9 +160,13 @@ export default async function handler(req, res) {
     ok: true,
     proforma_no: proformaNo,
     payment_status: 'pending',
-    amount_usd: amountUsd,
-    fx_rate: fxRate,
-    fx_rate_date: fx.rate_date,
-    amount_myr: amountMyr
+    currency: 'MYR',
+    amount_myr: amountMyr,
+    display_currency: displayCurrency,
+    display_amount: displayAmount,
+    display_myr_per_unit: displayMyrPerUnit,
+    fx_rate_date: fxRateDate,
+    fx_session_time: fxSessionTime,
+    fx_source: 'BNM'
   });
 }
