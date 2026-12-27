@@ -184,16 +184,16 @@ try{await post('/api/admin/ban',{user_id:id,banned:ban});loadAdmin()}catch(e){ms
 }
 async function confirmPayment(id){
 if(!confirm('Confirm payment? Coins will be credited and invoice + receipt numbers issued.'))return;
-try{await post('/api/admin/confirm-payment',{payment_id:id});msg.style.color='#4ade80';msg.textContent='✅ Payment confirmed';loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
+try{await post('/api/admin/verify?action=confirm',{payment_id:id});msg.style.color='#4ade80';msg.textContent='✅ Payment confirmed';loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
 }
 async function rejectPayment(id){
 if(!confirm('Reject this payment?'))return;
-try{await post('/api/admin/reject-payment',{payment_id:id});loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
+try{await post('/api/admin/verify?action=reject',{payment_id:id});loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
 }
 function logout(){sessionStorage.removeItem('kv_admin_page_pw');location.reload()}
 async function loadAdmin(){
 try{
-const r=await fetch('/api/admin/dashboard',{method:'POST',headers:{'x-admin-page-password':adminPw}});
+const r=await fetch('/api/admin/verify?action=dashboard',{method:'POST',headers:{'x-admin-page-password':adminPw}});
 const j=await r.json().catch(()=>({}));
 if(!r.ok)throw new Error(j.error||'Failed');
 users=j.users||[];payments=j.pending_payments||j.payments||[];generations=j.generations||[];
