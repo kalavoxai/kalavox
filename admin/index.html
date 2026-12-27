@@ -176,11 +176,11 @@ return '<tr><td>'+esc(g.created_at||'')+'</td><td>'+esc(g.email||g.username||'')
 async function adjustCoins(id,type){
 const v=prompt((type==='paid'?'Paid Coins':'Free Coins')+' to add, negative to deduct. Example 100 or -10');
 if(!v)return;
-try{await post('/api/admin/adjust-coins',{user_id:id,coin_type:type,coins:parseInt(v,10)});msg.style.color='#4ade80';msg.textContent='✅ '+type+' coins updated';loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
+try{await post('/api/admin/verify?action=adjust',{user_id:id,coin_type:type,coins:parseInt(v,10)});msg.style.color='#4ade80';msg.textContent='✅ '+type+' coins updated';loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
 }
 async function toggleBan(id,ban){
 if(!confirm(ban?'Ban this user?':'Unban this user?'))return;
-try{await post('/api/admin/ban',{user_id:id,banned:ban});loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
+try{await post('/api/admin/verify?action=ban',{user_id:id,banned:ban});loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
 }
 async function confirmPayment(id){
 if(!confirm('Confirm payment? Coins will be credited and invoice + receipt numbers issued.'))return;

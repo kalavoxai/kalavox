@@ -13,7 +13,7 @@
     if (action === 'dashboard') {
       const [pr, ur] = await Promise.all([
         fetch(url + '/rest/v1/payments?status=eq.pending&order=created_at.asc&select=*', { headers: payHeaders }),
-        fetch(url + '/rest/v1/users?order=created_at.asc&select=id,username,full_name,email,phone,country,coins_balance,paid_coins,free_coins,account_status,created_at', { headers })
+        fetch(url + '/rest/v1/users?order=created_at.asc&select=id,username,full_name,email,phone,country,coins_balance,paid_coins,free_coins,account_status,is_paid_account,created_at', { headers })
       ]);
       const payments = await pr.json();
       const users = await ur.json();
@@ -32,7 +32,7 @@
         const u = users.find(x => String(x.id) === String(p.user_id));
         p.username = u ? u.username : ''; p.email = u ? u.email : ''; p.name = u ? u.full_name : '';
       }
-      return res.status(200).json({ ok: true, pending_payments: payments, users, generations: [] });
+      users.forEach(u=>{u.banned=(u.account_status==='banned')}); return res.status(200).json({ ok: true, pending_payments: payments, users, generations: [] });
     }
     if (action === 'confirm' || action === 'reject') {
       const payment_id = req.body && req.body.payment_id;
@@ -49,6 +49,31 @@
       const j = await r.json();
       if (!r.ok) return res.status(400).json({ error: j.message || 'Failed', detail: j });
       return res.status(200).json({ ok: true, result: j });
+    }
+    if (action === 'adjust' || action === 'ban') {
+      const user_id = req.body && req.body.user_id;
+      if (!user_id) return res.status(400).json({ error: 'user_id required' });
+      let patch;
+      if (action === 'ban') {
+        patch = { account_status: req.body.banned ? 'banned' : 'active' };
+      } else {
+        const gr = await fetch(url + '/rest/v1/users?id=eq.' + encodeURIComponent(user_id) + '&select=paid_coins,free_coins', { headers });
+        const gj = await gr.json();
+        if (!gr.ok || !gj.length) return res.status(404).json({ error: 'User not found', detail: gj });
+        let paid = gj[0].paid_coins || 0, free = gj[0].free_coins || 0;
+        const delta = parseInt(req.body.coins, 10);
+        if (isNaN(delta)) return res.status(400).json({ error: 'coins required' });
+        if (req.body.coin_type === 'paid') paid = Math.max(0, paid + delta); else free = Math.max(0, free + delta);
+        patch = { paid_coins: paid, free_coins: free, coins_balance: paid + free };
+      }
+      const r = await fetch(url + '/rest/v1/users?id=eq.' + encodeURIComponent(user_id), {
+        method: 'PATCH',
+        headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+        body: JSON.stringify(patch)
+      });
+      const j = await r.json();
+      if (!r.ok) return res.status(400).json({ error: j.message || 'Update failed', detail: j });
+      return res.status(200).json({ ok: true, user: j[0] || null });
     }
     return res.status(400).json({ error: 'Unknown action' });
   } catch (e) { return res.status(500).json({ error: 'Server error' }); }
