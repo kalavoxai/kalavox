@@ -12,7 +12,9 @@ body{background:#08080f;color:#fff;min-height:100vh}
 .topbar a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:linear-gradient(135deg,#f59e0b,#a855f7);padding:10px 16px;border-radius:999px}
 .logo-img{height:44px;width:auto;object-fit:contain;display:block}
 .topbar a.logo-link{background:#000;padding:0;border-radius:0}
-@media(max-width:650px){.logo-img{height:38px}}
+.top-actions{display:flex;gap:8px;align-items:center}
+.currency-select{background:#1a1a2e;color:#fff;border:1px solid #2d2d44;border-radius:999px;padding:10px 12px;font-size:14px;font-weight:700}
+@media(max-width:650px){.logo-img{height:38px}.topbar a{padding:9px 12px;font-size:13px}.currency-select{padding:9px 8px;font-size:13px}}
 .hero{position:relative;max-width:1100px;margin:0 auto;overflow:hidden;border-radius:0 0 30px 30px;background:#fff}
 .hero img.main{width:100%;height:520px;object-fit:cover;object-position:68% center;display:block}
 .hero-overlay{position:absolute;left:0;top:0;bottom:0;width:58%;display:flex;flex-direction:column;justify-content:center;padding:28px;background:linear-gradient(90deg,rgba(8,8,15,.96),rgba(8,8,15,.88) 68%,rgba(8,8,15,0))}
@@ -43,50 +45,52 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b,#a855f7);-webk
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
 td,th{padding:10px;border-bottom:1px solid #23233a;text-align:left}
 th{color:#d8b4fe;font-size:13px}
+.fx-note{font-size:12px;opacity:.65;text-align:center;margin-top:10px;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><a href="/coins/">Buy Coins</a></div>
+<div class="topbar"><a href="/" class="logo-link"><img src="/logo-header-black.png" class="logo-img" alt="KalaVox"></a><div class="top-actions"><select id="currencySelect" class="currency-select" aria-label="Currency"><option>MYR</option><option>USD</option><option>SGD</option><option>CNY</option><option>EUR</option><option>GBP</option><option>JPY</option><option>KRW</option><option>INR</option><option>IDR</option><option>PHP</option><option>THB</option></select><a href="/coins/">Buy Coins</a></div></div>
 <div class="hero">
 <img class="main" src="/hero-main.jpg" alt="KalaVox AI Music Video Movie">
 <div class="hero-overlay">
 <h1>Create Music.<br><em>Make Video. Build Movie.</em></h1>
-<p class="sub">AI Music, Cover, Video &amp; Movie - Over 40 Languages - Commercial License<br><br>20 Free Coins to try = 2 Standard Songs or 1 Premium Song. After that, buy Coins to continue. 10 Coins = RM1.00</p>
+<p class="sub">AI Music, Cover, Video &amp; Movie - Over 40 Languages - Commercial License<br><br>20 Free Coins to try = 2 Standard Songs or 1 Premium Song. After that, buy Coins to continue. 10 Coins = <span data-myr="1">RM1.00</span></p>
 </div>
 </div>
 <div class="wrap">
-<a class="btn btn-gold" href="/coins/" style="max-width:420px;margin:18px auto 0">Buy Coins - From RM10 →</a><a class="btn" href="/signup/" style="max-width:420px;margin:12px auto 0;background:#fff;color:#08080f">🎁 SIGN &amp; SHARE - Get Free Coins →</a>
+<a class="btn btn-gold" href="/coins/" style="max-width:420px;margin:18px auto 0">Buy Coins - From <span data-myr="10" data-decimals="0">RM10</span> →</a><a class="btn" href="/signup/" style="max-width:420px;margin:12px auto 0;background:#fff;color:#08080f">🎁 SIGN &amp; SHARE - Get Free Coins →</a>
 <p style="font-size:13px;opacity:.85;margin-top:10px">Sign up free • Share with friends • Earn 1 Coin per friend, max 10 Coins</p>
 <div class="grid">
 <div class="card"><img src="/icon-ai-music.png" alt="AI Music"><b>AI Music</b><p>Original song from your idea. Style + Mood + Language.<br><b style="color:#fff">Standard 10 • Premium 20 • Licensed 50 Coins / song</b></p><a class="gold" href="/ai-music/">Create Song →</a></div>
 <div class="card"><img src="/icon-ai-song-cover.png" alt="Song Cover"><b>Song Cover</b><p>Cover Art for your song - for Spotify &amp; TikTok.<br><b style="color:#fff">Coins: 10 Coins / cover</b></p><a class="gold" href="/song-cover/">Make Cover →</a></div>
 <div class="card"><img src="/icon-ai-video.png" alt="AI Video"><b>AI Video</b><p>Template Video or True AI Video from your song.<br><b style="color:#fff">Template 50 • Standard 120 • Premium 150 • Hero 400 Coins</b></p><a class="gold" href="/ai-video/">Make Video →</a><a class="link" href="/ai-video-styles/">View All 38 Styles →</a></div>
-<div class="card"><img src="/icon-ai-movie.png" alt="AI Movie"><b>AI Movie</b><p>From script to final film. Full movie production.<br><b style="color:#fff">From RM988</b></p><a class="gold" href="/movie/">Build Movie →</a></div>
+<div class="card"><img src="/icon-ai-movie.png" alt="AI Movie"><b>AI Movie</b><p>From script to final film. Full movie production.<br><b style="color:#fff">From <span data-myr="988" data-decimals="0">RM988</span></b></p><a class="gold" href="/movie/">Build Movie →</a></div>
 </div>
 <div class="box" style="text-align:center">
 <img src="/icon-coins.png" class="box-icon" alt="KalaVox Coins">
 <h2 style="text-align:center">KalaVox Coins - Simple. No Subscription.</h2>
-<p style="text-align:center">10 Coins = RM1.00, 1 Coin = RM0.10. Buy once, use anytime. No expiry, no monthly fee.</p>
+<p style="text-align:center">10 Coins = <span data-myr="1">RM1.00</span>, 1 Coin = <span data-myr="0.10">RM0.10</span>. Buy once, use anytime. No expiry, no monthly fee.</p>
 <div class="grid" style="grid-template-columns:1fr 1fr">
-<div class="mini"><b>100 Coins</b><div class="price">RM10</div><p>10 Standard songs</p></div>
-<div class="mini" style="border:2px solid #a855f7"><b>300 Coins</b><div class="price">RM30</div><p>Most Popular • 2 Premium Videos</p></div>
-<div class="mini"><b>600 Coins</b><div class="price">RM60</div><p>60 Standard songs</p></div>
-<div class="mini"><b>1,000 Coins</b><div class="price">RM100</div><p>Best for Creators • 50 Premium songs</p></div>
-<div class="mini" style="grid-column:span 2"><b>3,000 Coins</b><div class="price">RM300</div><p>Serious Creators • 20 Premium Videos</p></div>
+<div class="mini"><b>100 Coins</b><div class="price" data-myr="10" data-decimals="0">RM10</div><p>10 Standard songs</p></div>
+<div class="mini" style="border:2px solid #a855f7"><b>300 Coins</b><div class="price" data-myr="30" data-decimals="0">RM30</div><p>Most Popular • 2 Premium Videos</p></div>
+<div class="mini"><b>600 Coins</b><div class="price" data-myr="60" data-decimals="0">RM60</div><p>60 Standard songs</p></div>
+<div class="mini"><b>1,000 Coins</b><div class="price" data-myr="100" data-decimals="0">RM100</div><p>Best for Creators • 50 Premium songs</p></div>
+<div class="mini" style="grid-column:span 2"><b>3,000 Coins</b><div class="price" data-myr="300" data-decimals="0">RM300</div><p>Serious Creators • 20 Premium Videos</p></div>
 </div>
+<p class="fx-note" id="fxNote">Prices in MYR. Charge in MYR.</p>
 <a class="btn btn-gold" href="/coins/">See All Coins Packs →</a>
 </div>
 <div class="box"><h2>💰 What Can Coins Do?</h2>
 <table>
-<tr><th>What</th><th>Coins</th><th>RM</th></tr>
-<tr><td>🎵 Song Standard</td><td>10 Coins</td><td>RM1.00</td></tr>
-<tr><td>🎵 Song Premium</td><td>20 Coins</td><td>RM2.00</td></tr>
-<tr><td>🎵 Song Licensed</td><td>50 Coins</td><td>RM5.00</td></tr>
-<tr><td>🎨 Song Cover</td><td>10 Coins</td><td>RM1.00</td></tr>
-<tr><td>🎬 Template Video</td><td>50 Coins</td><td>RM5.00</td></tr>
-<tr><td>🎬 Standard Video 15s</td><td>120 Coins</td><td>RM12.00</td></tr>
-<tr><td>🎬 Premium Video 15s</td><td>150 Coins</td><td>RM15.00</td></tr>
-<tr><td>🎬 Hero Video 8s</td><td>400 Coins</td><td>RM40.00</td></tr>
+<tr><th>What</th><th>Coins</th><th id="currencyHead">RM</th></tr>
+<tr><td>🎵 Song Standard</td><td>10 Coins</td><td data-myr="1">RM1.00</td></tr>
+<tr><td>🎵 Song Premium</td><td>20 Coins</td><td data-myr="2">RM2.00</td></tr>
+<tr><td>🎵 Song Licensed</td><td>50 Coins</td><td data-myr="5">RM5.00</td></tr>
+<tr><td>🎨 Song Cover</td><td>10 Coins</td><td data-myr="1">RM1.00</td></tr>
+<tr><td>🎬 Template Video</td><td>50 Coins</td><td data-myr="5">RM5.00</td></tr>
+<tr><td>🎬 Standard Video 15s</td><td>120 Coins</td><td data-myr="12">RM12.00</td></tr>
+<tr><td>🎬 Premium Video 15s</td><td>150 Coins</td><td data-myr="15">RM15.00</td></tr>
+<tr><td>🎬 Hero Video 8s</td><td>400 Coins</td><td data-myr="40">RM40.00</td></tr>
 </table>
 <p style="font-size:12px;margin-top:10px">20 Free Coins = 2 Standard Songs or 1 Premium Song. Free = Watermark + Personal Use. Paid = No Watermark + Commercial Use.</p></div>
 <div class="box">
@@ -100,5 +104,53 @@ th{color:#d8b4fe;font-size:13px}
 </div>
 </div>
 <div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
+<script>
+const CURRENCIES=['MYR','USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
+const SYMBOLS={MYR:'RM',USD:'USD ',SGD:'SGD ',CNY:'CNY ',EUR:'EUR ',GBP:'GBP ',JPY:'JPY ',KRW:'KRW ',INR:'INR ',IDR:'IDR ',PHP:'PHP ',THB:'THB '};
+let fxRates={MYR:1},fxDate='',currentCurrency='MYR';
+function savedCurrency(){
+  const c=(document.cookie.match(/(?:^|; )kv_currency=([^;]+)/)||[])[1];
+  const v=c||localStorage.getItem('kv_currency')||'';
+  return CURRENCIES.includes(v)?v:'';
+}
+function saveCurrency(v){
+  localStorage.setItem('kv_currency',v);
+  document.cookie='kv_currency='+v+';path=/;max-age=31536000;SameSite=Lax';
+}
+function formatMoney(myr,decimals){
+  const rate=fxRates[currentCurrency]||1;
+  const value=myr*rate;
+  let d=decimals!==undefined?Number(decimals):2;
+  if(['JPY','KRW','IDR'].includes(currentCurrency))d=0;
+  if(currentCurrency!=='MYR'&&value<10&&d===0)d=2;
+  const text=value.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  return (currentCurrency==='MYR'?'':'≈ ')+SYMBOLS[currentCurrency]+text;
+}
+function applyCurrency(){
+  document.querySelectorAll('[data-myr]').forEach(el=>{
+    el.textContent=formatMoney(Number(el.dataset.myr),el.dataset.decimals);
+  });
+  document.getElementById('currencyHead').textContent=currentCurrency==='MYR'?'RM':currentCurrency+' ≈';
+  document.getElementById('fxNote').textContent=currentCurrency==='MYR'
+    ?'Prices in MYR. Charge in MYR.'
+    :'Prices estimated in '+currentCurrency+' based on Bank Negara Malaysia rate'+(fxDate?' as of '+fxDate:'')+'. Charge in MYR.';
+  document.getElementById('currencySelect').value=currentCurrency;
+}
+document.getElementById('currencySelect').addEventListener('change',e=>{
+  currentCurrency=e.target.value;
+  saveCurrency(currentCurrency);
+  applyCurrency();
+});
+fetch('/api/fx-rates').then(r=>r.json()).then(j=>{
+  if(j&&j.ok&&j.rates_from_myr){
+    fxRates=j.rates_from_myr;
+    fxDate=j.rate_date||'';
+    currentCurrency=savedCurrency()||(CURRENCIES.includes(j.suggested_currency)?j.suggested_currency:'USD');
+  }else{
+    currentCurrency=savedCurrency()||'MYR';
+  }
+  applyCurrency();
+}).catch(()=>{currentCurrency=savedCurrency()||'MYR';applyCurrency();});
+</script>
 </body>
 </html>
