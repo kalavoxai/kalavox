@@ -87,7 +87,7 @@ td input.wide{width:170px}
 <div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 </div>
 <script>
-let users=[],payments=[],generations=[],packs=[],adminPw='';
+let users=[],payments=[],generations=[],packs=[],adminPw=sessionStorage.getItem('kv_admin_page_pw')||'';
 const msg=document.getElementById('msg');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function tick(v){return v?'✅':'❌'}
@@ -202,8 +202,7 @@ document.getElementById('statActivated').textContent=j.activated_users??users.fi
 document.getElementById('statPaid').textContent=j.paid_accounts??users.filter(u=>u.is_paid_account).length;
 document.getElementById('statPayments').textContent=payments.length;
 renderUsers();renderPayments();renderGens();
-}catch(e){
-renderUsers();renderPayments();renderGens();
+}catch(e){msg.style.color='#f87171';msg.textContent='Dashboard failed: '+e.message;renderUsers();renderPayments();renderGens();
 }
 }
 if(sessionStorage.getItem('kv_admin_page_pw'))showDashboard();
