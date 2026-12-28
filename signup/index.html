@@ -50,7 +50,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div class="pw-wrap"><input name="confirm_password" id="confirm_password" type="password" required minlength="10" autocomplete="new-password"><button type="button" class="eye" onclick="togglePw('confirm_password',this)" aria-label="Show confirm password">👁️</button></div>
 <label>Display Currency</label>
 <select name="display_currency" id="currencyForm"></select>
-<p class="note">Prices shown in your selected currency for estimate. Final charge in USD. Estimated rate based on Bank Negara Malaysia.</p>
+<p class="note">Prices shown in your selected currency for estimate. Final charge in MYR (RM). Estimated rate based on Bank Negara Malaysia.</p>
 <label>Referral Code, Optional</label><input name="ref" id="ref" placeholder="Friend referral code">
 <div class="step">
 <h2>1️⃣ Email Verification</h2>
@@ -80,21 +80,31 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div id="msg"></div>
 </form>
 </div>
-<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.<br>Prices estimated in selected currency. Final charge in USD.</div>
+<div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.<br>Prices estimated in selected currency. Final charge in MYR (RM).</div>
 <script>
-const CURRENCIES=['USD','MYR','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
+let CURRENCIES=['MYR'];
 let facebookConnected=false;
 const msg=document.getElementById('msg');
 const params=new URLSearchParams(location.search);
 const currencyTop=document.getElementById('currencyTop');
 const currencyForm=document.getElementById('currencyForm');
-CURRENCIES.forEach(c=>{currencyTop.add(new Option(c,c));currencyForm.add(new Option(c,c));});
 function setCurrency(c){
-  if(!CURRENCIES.includes(c))c='USD';
+  if(!CURRENCIES.includes(c))c='MYR';
   currencyTop.value=c;currencyForm.value=c;
   localStorage.setItem('kv_display_currency',c);
 }
-setCurrency(localStorage.getItem('kv_display_currency')||'USD');
+async function loadCurrencies(){
+  let suggested='MYR';
+  try{
+    const r=await fetch('/api/fx-rates'); const j=await r.json();
+    if(j.ok&&Array.isArray(j.currencies)&&j.currencies.length)CURRENCIES=j.currencies;
+    if(j.suggested_currency)suggested=j.suggested_currency;
+  }catch(e){}
+  currencyTop.innerHTML='';currencyForm.innerHTML='';
+  CURRENCIES.forEach(c=>{currencyTop.add(new Option(c,c));currencyForm.add(new Option(c,c));});
+  setCurrency(localStorage.getItem('kv_display_currency')||suggested);
+}
+loadCurrencies();
 currencyTop.onchange=()=>setCurrency(currencyTop.value);
 currencyForm.onchange=()=>setCurrency(currencyForm.value);
 function togglePw(id,btn){
