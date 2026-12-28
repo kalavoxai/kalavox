@@ -1,4 +1,4 @@
-export default async function handler(req, res) {
+async function syncOnce(req, res) {
   if (req.method !== 'GET' && req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -84,5 +84,17 @@ export default async function handler(req, res) {
   } catch (e) {
     console.error('FX SYNC ERROR', e);
     return res.status(500).json({ error: 'Server error, please try again' });
+  }
+}
+export default async function handler(req, res) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let status = 500, body = { error: 'Server error, please try again' };
+    const fakeRes = {
+      status(code) { status = code; return this; },
+      json(data) { body = data; return this; }
+    };
+    await syncOnce(req, fakeRes);
+    if (status !== 502 || attempt === 2) return res.status(status).json(body);
+    await new Promise(r => setTimeout(r, 3000));
   }
 }
