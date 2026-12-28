@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KalaVox — Coming Soon</title>
+<meta name="description" content="KalaVox is coming soon. AI music and video creation for everyone.">
+<link rel="icon" href="/favicon.ico">
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:#0b0b14; color:#fff; font-family:Arial, Helvetica, sans-serif;
+    text-align:center; padding:24px;
+  }
+  .box { max-width:560px; width:100%; }
+  img.logo { width:96px; height:96px; object-fit:contain; margin-bottom:20px; }
+  h1 { font-size:44px; letter-spacing:1px; margin-bottom:10px; }
+  .tag { font-size:18px; color:#c9c9d6; line-height:1.5; margin-bottom:28px; }
+  .soon {
+    display:inline-block; padding:8px 22px; border:1px solid #7c5cff;
+    border-radius:999px; color:#b9a7ff; font-size:15px;
+    letter-spacing:3px; text-transform:uppercase; margin-bottom:34px;
+  }
+  form { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  input[type="email"] {
+    flex:1; min-width:240px; padding:14px 16px; border-radius:10px;
+    border:1px solid #33334d; background:#151524; color:#fff; font-size:16px;
+  }
+  button {
+    padding:14px 24px; border:0; border-radius:10px; background:#7c5cff;
+    color:#fff; font-size:16px; font-weight:bold; cursor:pointer;
+  }
+  button:hover { background:#6847e8; }
+  .note { margin-top:16px; font-size:13px; color:#8a8aa3; }
+  .foot { margin-top:44px; font-size:13px; color:#666680; }
+</style>
+</head>
+<body>
+  <main class="box">
+    <img class="logo" src="/logo-mark.png" alt="KalaVox">
+    <h1>KalaVox</h1>
+    <p class="tag">Create your own AI music and video.<br>Sing it. Share it. Own the moment.</p>
+    <div class="soon">Coming Soon</div>
+
+    <!-- TODO: replace REPLACE_ME with real Formspree form ID -->
+    <form action="https://formspree.io/f/xdezkygj" method="POST">
+      <input type="email" name="email" placeholder="Your email address" required>
+      <button type="submit">Notify Me</button>
+      <input type="hidden" name="_subject" value="KalaVox Coming Soon - Notify Me">
+    </form>
+    <p class="note">Be first to know when we launch. No spam.</p>
+
+    <p class="foot">© CAED Heritage Sdn. Bhd.</p>
+  </main>
+</body>
+</html>
