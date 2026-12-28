@@ -1,5 +1,3 @@
-const CURRENCIES = ['USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
-
 export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -14,7 +12,8 @@ export default async function handler(req, res) {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const session = req.query.session || '1200';
+  const mytHour = Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+  const session = req.query.session || (mytHour < 15 ? '1200' : '1700');
 
   try {
     const r = await fetch(
@@ -34,7 +33,6 @@ export default async function handler(req, res) {
     }
 
     const rows = j.data
-      .filter(x => CURRENCIES.includes(x.currency_code))
       .map(x => ({
         rate_date: rateDate,
         session_time: String(session),
@@ -47,9 +45,9 @@ export default async function handler(req, res) {
         source_url: 'https://api.bnm.gov.my/public/exchange-rate',
         fetched_at: new Date().toISOString()
       }))
-      .filter(x => x.middle_rate);
+      .filter(x => x.currency_code && x.middle_rate);
 
-    if (rows.length !== CURRENCIES.length) {
+    if (rows.length < 20) {
       return res.status(502).json({
         error: 'BNM currencies incomplete',
         found: rows.map(x => x.currency_code)

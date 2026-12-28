@@ -104,14 +104,15 @@ th{color:#d8b4fe;font-size:13px}
 </div>
 </div>
 <div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
+<script src="/fx-currency.js"></script>
 <script>
-const CURRENCIES=['MYR','USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
+let CURRENCIES=['MYR','USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
 const SYMBOLS={MYR:'RM',USD:'USD ',SGD:'SGD ',CNY:'CNY ',EUR:'EUR ',GBP:'GBP ',JPY:'JPY ',KRW:'KRW ',INR:'INR ',IDR:'IDR ',PHP:'PHP ',THB:'THB '};
 let fxRates={MYR:1},fxDate='',currentCurrency='MYR';
 function savedCurrency(){
   const c=(document.cookie.match(/(?:^|; )kv_currency=([^;]+)/)||[])[1];
   const v=c||localStorage.getItem('kv_currency')||'';
-  return CURRENCIES.includes(v)?v:'';
+  return /^[A-Z]{3}$/.test(v)?v:'';
 }
 function saveCurrency(v){
   localStorage.setItem('kv_currency',v);
@@ -121,10 +122,10 @@ function formatMoney(myr,decimals){
   const rate=fxRates[currentCurrency]||1;
   const value=myr*rate;
   let d=decimals!==undefined?Number(decimals):2;
-  if(['JPY','KRW','IDR'].includes(currentCurrency))d=0;
+  if(['JPY','KRW','IDR','VND','KHR','MMK'].includes(currentCurrency))d=0;
   if(currentCurrency!=='MYR'&&value<10&&d===0)d=2;
   const text=value.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-  return (currentCurrency==='MYR'?'':'≈ ')+SYMBOLS[currentCurrency]+text;
+  return (currentCurrency==='MYR'?'':'≈ ')+(SYMBOLS[currentCurrency]||currentCurrency+' ')+text;
 }
 function applyCurrency(){
   document.querySelectorAll('[data-myr]').forEach(el=>{
@@ -136,16 +137,17 @@ function applyCurrency(){
     :'Prices estimated in '+currentCurrency+' based on Bank Negara Malaysia rate'+(fxDate?' as of '+fxDate:'')+'. Charge in MYR.';
   document.getElementById('currencySelect').value=currentCurrency;
 }
-document.getElementById('currencySelect').addEventListener('change',e=>{
-  currentCurrency=e.target.value;
-  saveCurrency(currentCurrency);
-  applyCurrency();
-});
+var currencyPicker=KvCurrency.mount(document.getElementById('currencySelect'),{currencies:CURRENCIES,value:savedCurrency()||'MYR',onChange:function(v){
+  currentCurrency=v;saveCurrency(v);applyCurrency();
+}});
 fetch('/api/fx-rates').then(r=>r.json()).then(j=>{
   if(j&&j.ok&&j.rates_from_myr){
     fxRates=j.rates_from_myr;
     fxDate=j.rate_date||'';
+    if(Array.isArray(j.currencies)&&j.currencies.length)CURRENCIES=j.currencies;
     currentCurrency=savedCurrency()||(CURRENCIES.includes(j.suggested_currency)?j.suggested_currency:'USD');
+    if(!CURRENCIES.includes(currentCurrency))currentCurrency=CURRENCIES.includes(j.suggested_currency)?j.suggested_currency:'MYR';
+    currencyPicker.setList(CURRENCIES,j.suggested_currency,currentCurrency);
   }else{
     currentCurrency=savedCurrency()||'MYR';
   }

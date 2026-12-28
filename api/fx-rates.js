@@ -6,7 +6,10 @@ const COUNTRY_CURRENCY = {
   AT: 'EUR', BE: 'EUR', HR: 'EUR', CY: 'EUR', EE: 'EUR', FI: 'EUR',
   FR: 'EUR', DE: 'EUR', GR: 'EUR', IE: 'EUR', IT: 'EUR', LV: 'EUR',
   LT: 'EUR', LU: 'EUR', MT: 'EUR', NL: 'EUR', PT: 'EUR', SK: 'EUR',
-  SI: 'EUR', ES: 'EUR'
+  SI: 'EUR', ES: 'EUR',
+  AE: 'AED', AU: 'AUD', BN: 'BND', CA: 'CAD', CH: 'CHF',
+  EG: 'EGP', HK: 'HKD', KH: 'KHR', MM: 'MMK', NP: 'NPR',
+  NZ: 'NZD', PK: 'PKR', SA: 'SAR', TW: 'TWD', VN: 'VND'
 };
 
 export default async function handler(req, res) {
@@ -22,7 +25,7 @@ export default async function handler(req, res) {
   };
 
   const country = String(req.headers['x-vercel-ip-country'] || '').toUpperCase();
-  const suggested_currency = COUNTRY_CURRENCY[country] || 'USD';
+  let suggested_currency = COUNTRY_CURRENCY[country] || 'USD';
 
   try {
     const latestR = await fetch(
@@ -47,7 +50,11 @@ export default async function handler(req, res) {
     const myrPer = { MYR: 1 };
     rows.forEach(x => { myrPer[x.currency_code] = Number(x.myr_per_unit); });
 
-    const currencies = ['MYR','USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
+    const POPULAR = ['USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB','AUD','HKD','TWD','VND','AED','SAR'];
+    const available = rows.map(x => x.currency_code).filter(c => c && c !== 'XDR');
+    const rest = available.filter(c => !POPULAR.includes(c)).sort();
+    const currencies = ['MYR', ...POPULAR.filter(c => available.includes(c)), ...rest];
+    if (!currencies.includes(suggested_currency)) suggested_currency = 'USD';
     const ratesFromMyr = {};
     currencies.forEach(code => {
       if (myrPer[code] > 0) ratesFromMyr[code] = 1 / myrPer[code];

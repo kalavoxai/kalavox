@@ -46,7 +46,7 @@ export default async function handler(req, res) {
   const method = String(form.get('method') || '').trim();
   const reference = String(form.get('reference') || '').trim();
   const displayCurrencyRaw = String(form.get('display_currency') || 'MYR').trim().toUpperCase();
-  const displayCurrency = /^[A-Z]{3}$/.test(displayCurrencyRaw) ? displayCurrencyRaw : 'MYR';
+  const displayCurrency = /^[A-Z]{3}$/.test(displayCurrencyRaw) && displayCurrencyRaw !== 'XDR' ? displayCurrencyRaw : 'MYR';
   const proof = form.get('proof');
   const methods = ['Bank Transfer', 'DuitNow', 'Touch n Go eWallet', 'Other'];
   if (!packCode || !methods.includes(method) || !reference)
@@ -88,13 +88,16 @@ export default async function handler(req, res) {
     );
     const fxRows = await fr.json();
     const fx = Array.isArray(fxRows) ? fxRows[0] : null;
-    if (fr.ok && fx) {
-      fxRateDate = fx.rate_date;
-      fxSessionTime = fx.session_time;
-    }
+    if (!fr.ok || !fx)
+      return res.status(503).json({ error: 'FX rate unavailable' });
+    const gate = fxGate(fx.rate_date);
+    if (!gate.ok)
+      return res.status(503).json({ error: 'FX rate stale, payment temporarily unavailable', fx_gate: gate });
+    fxRateDate = fx.rate_date;
+    fxSessionTime = fx.session_time;
   }
 
-  const zeroDecimal = ['JPY', 'KRW', 'IDR', 'VND'];
+  const zeroDecimal = ['JPY', 'KRW', 'IDR', 'VND', 'KHR', 'MMK'];
   const displayAmount = zeroDecimal.includes(displayCurrency)
     ? Math.round(amountMyr / displayMyrPerUnit)
     : Math.round((amountMyr / displayMyrPerUnit) * 100) / 100;

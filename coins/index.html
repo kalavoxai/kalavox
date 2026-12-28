@@ -68,8 +68,9 @@ input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d44
 </form>
 </div>
 <div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.<br>Prices estimated in selected currency. Charge in MYR.</div>
+<script src="/fx-currency.js"></script>
 <script>
-const CURRENCIES=['MYR','USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
+let CURRENCIES=['MYR','USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB'];
 let FX={MYR:1},fxDate='',fxGate=null;
 let currency='MYR';
 let packCode='COINS_300',coins=300,priceMyr=30;
@@ -81,7 +82,7 @@ CURRENCIES.forEach(c=>currencyTop.add(new Option(c,c)));
 function savedCurrency(){
   const c=(document.cookie.match(/(?:^|; )kv_currency=([^;]+)/)||[])[1];
   const v=c||localStorage.getItem('kv_currency')||localStorage.getItem('kv_display_currency')||'';
-  return CURRENCIES.includes(v)?v:'';
+  return /^[A-Z]{3}$/.test(v)?v:'';
 }
 function saveCurrency(v){
   localStorage.setItem('kv_currency',v);
@@ -97,7 +98,7 @@ function fmt(myr){
   if(currency==='MYR')return fmtMyr(myr);
   const v=Number(myr)*(FX[currency]||0);
   if(!v)return fmtMyr(myr);
-  const dec=['JPY','KRW','IDR'].includes(currency)?0:2;
+  const dec=['JPY','KRW','IDR','VND','KHR','MMK'].includes(currency)?0:2;
   return '≈ '+currency+' '+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
 }
 function refreshPrices(){
@@ -121,11 +122,9 @@ function refreshPrices(){
     fxNote.style.color='';
   }
 }
-currencyTop.onchange=()=>{
-  currency=currencyTop.value;
-  saveCurrency(currency);
-  refreshPrices();
-};
+var currencyPicker=KvCurrency.mount(currencyTop,{currencies:CURRENCIES,value:currency,onChange:function(v){
+  currency=v;saveCurrency(v);refreshPrices();
+}});
 function selectPack(b){
   packCode=b.dataset.code;coins=parseInt(b.dataset.coins,10);priceMyr=parseFloat(b.dataset.myr);
   document.querySelectorAll('.pack').forEach(x=>x.classList.toggle('active',x===b));
@@ -186,10 +185,13 @@ fetch('/api/fx-rates').then(r=>r.json()).then(j=>{
   FX=j.rates_from_myr;
   fxDate=j.rate_date||'';
   fxGate=j.fx_gate||null;
+  if(Array.isArray(j.currencies)&&j.currencies.length)CURRENCIES=j.currencies;
   if(!savedCurrency()&&CURRENCIES.includes(j.suggested_currency)){
     currency=j.suggested_currency;
-    currencyTop.value=currency;
   }
+  if(!CURRENCIES.includes(currency))currency=CURRENCIES.includes(j.suggested_currency)?j.suggested_currency:'MYR';
+  currencyTop.value=currency;
+  currencyPicker.setList(CURRENCIES,j.suggested_currency,currency);
   refreshPrices();
 }).catch(()=>{});
 </script></body></html>
