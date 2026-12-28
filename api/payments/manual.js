@@ -1,4 +1,4 @@
-import { fxGate } from '../_fx-gate.js';
+﻿import { fxGate } from '../_fx-gate.js';
 
 export const config = { api: { bodyParser: false } };
 
@@ -46,7 +46,7 @@ export default async function handler(req, res) {
   const method = String(form.get('method') || '').trim();
   const reference = String(form.get('reference') || '').trim();
   const displayCurrencyRaw = String(form.get('display_currency') || 'MYR').trim().toUpperCase();
-  const displayCurrency = /^[A-Z]{3}$/.test(displayCurrencyRaw) && displayCurrencyRaw !== 'XDR' ? displayCurrencyRaw : 'MYR';
+  const displayCurrency = /^[A-Z]{3}$/.test(displayCurrencyRaw) && displayCurrencyRaw !== 'XDR' && displayCurrencyRaw !== 'SDR' ? displayCurrencyRaw : 'MYR';
   const proof = form.get('proof');
   const methods = ['Bank Transfer', 'DuitNow', 'Touch n Go eWallet', 'Other'];
   if (!packCode || !methods.includes(method) || !reference)

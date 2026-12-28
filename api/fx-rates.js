@@ -1,4 +1,4 @@
-import { fxGate } from './_fx-gate.js';
+﻿import { fxGate } from './_fx-gate.js';
 
 const COUNTRY_CURRENCY = {
   MY: 'MYR', SG: 'SGD', CN: 'CNY', US: 'USD', GB: 'GBP',
@@ -51,7 +51,7 @@ export default async function handler(req, res) {
     rows.forEach(x => { myrPer[x.currency_code] = Number(x.myr_per_unit); });
 
     const POPULAR = ['USD','SGD','CNY','EUR','GBP','JPY','KRW','INR','IDR','PHP','THB','AUD','HKD','TWD','VND','AED','SAR'];
-    const available = rows.map(x => x.currency_code).filter(c => c && c !== 'XDR');
+    const available = rows.map(x => x.currency_code).filter(c => c && c !== 'XDR' && c !== 'SDR');
     const rest = available.filter(c => !POPULAR.includes(c)).sort();
     const currencies = ['MYR', ...POPULAR.filter(c => available.includes(c)), ...rest];
     if (!currencies.includes(suggested_currency)) suggested_currency = 'USD';
