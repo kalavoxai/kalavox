@@ -1,4 +1,4 @@
-﻿const esc=s=>String(s??'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x20-\x7E]/g,'');
+const esc=s=>String(s??'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x20-\x7E]/g,'');
 export function makePdf(lines){
   let y=800,txt='BT /F1 11 Tf\n';
   for(const [t,size,bold] of lines){txt+=`/F${bold?2:1} ${size||11} Tf 50 ${y} Td (${esc(t)}) Tj -50 -${y} Td\n`;y-=(size||11)+7;}
@@ -27,7 +27,7 @@ function docLines(kind,p,u){
   [`Item: ${p.pack_name||p.pack_code||'KalaVox Coins'}`,11],
   [`Paid Coins: ${p.coins_paid||0}`,11],[`Promo Coins: ${p.coins_promo||0}`,11],
   [`Payment Method: ${p.payment_method||'-'}`,11],['',10],
-  [`Total: ${money(cur,amt)}`,13,1]]);
+  [`Total: ${money(cur,amt)}`,13,1]);
   if(cur!=='MYR'&&p.gross_myr)L.push([`MYR Equivalent: ${money('MYR',p.gross_myr)}`,11]);
   if(kind==='RECEIPT')L.push(['Status: PAID',12,1]);
   if(kind==='PROFORMA INVOICE')L.push(['Status: AWAITING PAYMENT CONFIRMATION',11,1],['This is not a tax invoice or receipt.',10]);
