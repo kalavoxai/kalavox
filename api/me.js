@@ -22,6 +22,21 @@ export default async function handler(req, res) {
   if(!r.ok||!Array.isArray(j)||!j[0])return res.status(404).json({error:'not found'});
   return res.status(200).json({ok:true,is_private:j[0].is_private});
  }
+ if(req.query&&req.query.action==='report'){
+  if(req.method!=='POST')return res.status(405).json({error:'method'});
+  const b=typeof req.body==='string'?JSON.parse(req.body||'{}'):(req.body||{});
+  const reasons=['copyright','inappropriate','spam','impersonation','other'];
+  if(!b.generation_id||!reasons.includes(b.reason))return res.status(400).json({error:'bad report'});
+  const gr=await fetch(SUPABASE_URL+'/rest/v1/generations?id=eq.'+encodeURIComponent(b.generation_id)+'&select=id,user_id,is_private,status',{headers});
+  const gj=await gr.json();
+  if(!Array.isArray(gj)||!gj[0]||gj[0].is_private||gj[0].status!=='completed')return res.status(404).json({error:'not public'});
+  if(gj[0].user_id===users[0].id)return res.status(400).json({error:'cannot report own'});
+  const r=await fetch(SUPABASE_URL+'/rest/v1/reports',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({generation_id:b.generation_id,reporter_id:users[0].id,reason:b.reason,details:String(b.details||'').slice(0,1000)})});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===409)return res.status(409).json({error:'already reported'});
+  if(!r.ok)return res.status(500).json({error:'report failed',detail:j});
+  return res.status(200).json({ok:true});
+ }
  if(req.query&&req.query.action==='library'){
   const gRes=await fetch(SUPABASE_URL+'/rest/v1/generations?user_id=eq.'+users[0].id+'&status=eq.completed&order=created_at.desc&limit=200&select=id,type,title,licence,quality,file_url,download_url,thumbnail_url,share_url,certificate_url,is_private,expires_at,created_at',{headers});
   const g=await gRes.json();const now=Date.now();

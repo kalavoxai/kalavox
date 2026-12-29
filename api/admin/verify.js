@@ -33,7 +33,7 @@ export default async function handler(req, res) {
         const u = users.find(x => String(x.id) === String(p.user_id));
         p.username = u ? u.username : ''; p.email = u ? u.email : ''; p.name = u ? u.full_name : '';
       }
-      users.forEach(u=>{u.banned=(u.account_status==='banned');u.is_paid_account=!!u.is_paid_account}); return res.status(200).json({ ok: true, pending_payments: payments, users, generations: [] });
+      users.forEach(u=>{u.banned=(u.account_status==='banned');u.is_paid_account=!!u.is_paid_account}); const rr=await fetch(url+'/rest/v1/reports?status=eq.open&order=created_at.asc&select=id,generation_id,reporter_id,reason,details,created_at',{headers});const reports=rr.ok?await rr.json():[];return res.status(200).json({ ok: true, pending_payments: payments, users, generations: [], reports });
     }
     if (action === 'confirm' || action === 'reject') {
       const payment_id = req.body && req.body.payment_id;
@@ -70,6 +70,21 @@ export default async function handler(req, res) {
         email_ok=em.ok; email_error=em.error||'';
       }catch(e){email_error=String(e&&e.message||e);}
       return res.status(200).json({ ok: true, result: j, email_ok, email_error });
+    }
+    if (action === 'takedown' || action === 'dismiss_report') {
+      const jh={...headers,'Content-Type':'application/json',Prefer:'return=representation'};
+      if(action==='dismiss_report'){
+        if(!req.body||!req.body.report_id)return res.status(400).json({error:'report_id required'});
+        const r=await fetch(url+'/rest/v1/reports?id=eq.'+encodeURIComponent(req.body.report_id),{method:'PATCH',headers:jh,body:JSON.stringify({status:'dismissed'})});
+        const j=await r.json();if(!r.ok||!j[0])return res.status(404).json({error:'report not found'});
+        return res.status(200).json({ok:true});
+      }
+      if(!req.body||!req.body.generation_id)return res.status(400).json({error:'generation_id required'});
+      const gid=encodeURIComponent(req.body.generation_id);
+      const r=await fetch(url+'/rest/v1/generations?id=eq.'+gid,{method:'PATCH',headers:jh,body:JSON.stringify({status:'removed',is_private:true})});
+      const j=await r.json();if(!r.ok||!j[0])return res.status(404).json({error:'generation not found',detail:j});
+      await fetch(url+'/rest/v1/reports?generation_id=eq.'+gid+'&status=eq.open',{method:'PATCH',headers:jh,body:JSON.stringify({status:'actioned'})});
+      return res.status(200).json({ok:true});
     }
     if (action === 'adjust' || action === 'ban') {
       const user_id = req.body && req.body.user_id;

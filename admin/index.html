@@ -84,13 +84,14 @@ td input.wide{width:170px}
 <div class="box"><h2>Pending Payments</h2>
 <table><thead><tr><th>Date</th><th>User / Email</th><th>Pack / Coins</th><th>Amount</th><th>Proforma / Ref / Proof</th><th>Actions</th></tr></thead><tbody id="payBody"></tbody></table>
 </div>
+<div class="box"><h2>Open Reports</h2><table><thead><tr><th>Date</th><th>Reason</th><th>Details</th><th>Generation</th><th>Actions</th></tr></thead><tbody id="reportBody"></tbody></table></div>
 <div class="box"><h2>Recent Generations</h2>
 <table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Title / Prompt</th><th>Coins</th><th>Coin Source</th><th>Licence</th><th>Expires</th></tr></thead><tbody id="genBody"></tbody></table>
 </div>
 <div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 </div>
 <script>
-let users=[],payments=[],generations=[],packs=[],adminPw=sessionStorage.getItem('kv_admin_page_pw')||'';
+let users=[],payments=[],generations=[],packs=[],reports=[],adminPw=sessionStorage.getItem('kv_admin_page_pw')||'';
 const msg=document.getElementById('msg');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmtAmt(v,c){const n=Number(v);if(!isFinite(n))return v??'';const z=['JPY','KRW','IDR','VND','KHR','MMK'].includes(c);return n.toLocaleString('en-US',{minimumFractionDigits:z?0:2,maximumFractionDigits:z?0:2})}
@@ -196,12 +197,15 @@ try{await post('/api/admin/verify?action=reject',{payment_id:id});loadAdmin()}ca
 }
 async function loadFxAlert(){try{const r=await fetch('/api/fx-rates');const j=await r.json();const g=j.fx_gate;const el=document.getElementById('fxAlert');if(g&&g.admin_alert){el.style.display='block';el.textContent='FX CHECK: '+g.status+' | BNM rate_date '+g.rate_date+' | age '+g.age_days+' days | sync working days '+g.sync_working_days+' | '+(g.reason||'Verify BNM / Malaysia holiday calendar')}else el.style.display='none'}catch(e){}}
 function logout(){sessionStorage.removeItem('kv_admin_page_pw');location.reload()}
+function renderReports(){document.getElementById('reportBody').innerHTML=reports.map(r=>'<tr><td>'+esc((r.created_at||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(r.reason)+'</td><td>'+esc(r.details||'')+'</td><td>'+esc(r.generation_id)+'</td><td><button class="btn-red" onclick="takedownGen(\''+esc(r.generation_id)+'\')">Takedown</button><button class="btn-dark" onclick="dismissReport(\''+esc(r.id)+'\')">Dismiss</button></td></tr>').join('')||'<tr><td colspan="5">No open reports</td></tr>'}
+async function takedownGen(id){if(!confirm('Remove this generation?'))return;try{await post('/api/admin/verify?action=takedown',{generation_id:id});loadAdmin()}catch(e){alert(e.message)}}
+async function dismissReport(id){try{await post('/api/admin/verify?action=dismiss_report',{report_id:id});loadAdmin()}catch(e){alert(e.message)}}
 async function loadAdmin(){
 try{
 const r=await fetch('/api/admin/verify?action=dashboard',{method:'POST',headers:{'x-admin-page-password':adminPw}});
 const j=await r.json().catch(()=>({}));
 if(!r.ok)throw new Error(j.error||'Failed');
-users=j.users||[];payments=j.pending_payments||j.payments||[];generations=j.generations||[];
+users=j.users||[];payments=j.pending_payments||j.payments||[];generations=j.generations||[];reports=j.reports||[];renderReports();
 document.getElementById('statUsers').textContent=j.total_users??users.length;
 document.getElementById('statActivated').textContent=j.activated_users??users.filter(u=>u.activated).length;
 document.getElementById('statPaid').textContent=j.paid_accounts??users.filter(u=>u.is_paid_account).length;
