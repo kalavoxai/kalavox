@@ -13,7 +13,7 @@
       "schedule": "5 9 * * 1-5"
     },
     {
-      "path": "/api/cron/expire",
+      "path": "/api/fx/sync-bnm?action=expire",
       "schedule": "0 16 * * *"
     }
   ]
