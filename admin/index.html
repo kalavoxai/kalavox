@@ -93,6 +93,7 @@ td input.wide{width:170px}
 let users=[],payments=[],generations=[],packs=[],adminPw=sessionStorage.getItem('kv_admin_page_pw')||'';
 const msg=document.getElementById('msg');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtAmt(v,c){const n=Number(v);if(!isFinite(n))return v??'';const z=['JPY','KRW','IDR','VND','KHR','MMK'].includes(c);return n.toLocaleString('en-US',{minimumFractionDigits:z?0:2,maximumFractionDigits:z?0:2})}
 function tick(v){return v?'✅':'❌'}
 async function unlock(){
 const pw=document.getElementById('pagePw').value;adminPw=pw;
@@ -169,7 +170,7 @@ document.getElementById('usersBody').innerHTML=list.map(u=>'<tr><td><b>'+esc(u.u
 '<td><button onclick="adjustCoins(\''+esc(u.id)+'\',\'paid\')">+/- Paid</button><button class="btn-dark" onclick="adjustCoins(\''+esc(u.id)+'\',\'free\')">+/- Free</button><button class="btn-dark" onclick="toggleBan(\''+esc(u.id)+'\','+(u.banned?'false':'true')+')">'+(u.banned?'Unban':'Ban')+'</button></td></tr>').join('')||'<tr><td colspan="8">No users</td></tr>';
 }
 function renderPayments(){
-document.getElementById('payBody').innerHTML=payments.map(p=>'<tr><td>'+esc((p.created_at||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(p.name||p.username||'')+'<br>'+esc(p.email||'')+'<br>'+esc(p.phone_e164||'')+'</td><td>'+esc(p.pack_name||p.pack_code||'')+'<br>Paid '+esc(p.coins_paid??0)+' + Promo '+esc(p.coins_promo??0)+'</td><td>RM'+esc(p.gross_myr??'')+'<br>'+esc(p.display_currency||'')+' '+esc(p.display_amount??'')+'</td><td>'+esc(p.proforma_no||'')+'<br>'+esc(p.payment_method||'')+'<br>Ref: '+esc(p.gateway_reference||'')+(p.proof_url?'<br><a href="'+esc(p.proof_url)+'" target="_blank">View proof</a>':'<br>No proof')+'</td><td><button data-id="'+esc(p.payment_id)+'" onclick="confirmPayment(this.dataset.id)">Confirm + Coins</button><button class="btn-red" data-id="'+esc(p.payment_id)+'" onclick="rejectPayment(this.dataset.id)">Reject</button></td></tr>').join('')||'<tr><td colspan="6">No pending payments</td></tr>';
+document.getElementById('payBody').innerHTML=payments.map(p=>'<tr><td>'+esc((p.created_at||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(p.name||p.username||'')+'<br>'+esc(p.email||'')+'<br>'+esc(p.phone_e164||'')+'</td><td>'+esc(p.pack_name||p.pack_code||'')+'<br>Paid '+esc(p.coins_paid??0)+' + Promo '+esc(p.coins_promo??0)+'</td><td>RM'+esc(fmtAmt(p.gross_myr,'MYR'))+'<br>'+esc(p.display_currency||'')+' '+esc(fmtAmt(p.display_amount,p.display_currency))+'</td><td>'+esc(p.proforma_no||'')+'<br>'+esc(p.payment_method||'')+'<br>Ref: '+esc(p.gateway_reference||'')+(p.proof_url?'<br><a href="'+esc(p.proof_url)+'" target="_blank">View proof</a>':'<br>No proof')+'</td><td><button data-id="'+esc(p.payment_id)+'" onclick="confirmPayment(this.dataset.id)">Confirm + Coins</button><button class="btn-red" data-id="'+esc(p.payment_id)+'" onclick="rejectPayment(this.dataset.id)">Reject</button></td></tr>').join('')||'<tr><td colspan="6">No pending payments</td></tr>';
 }
 function renderGens(){
 document.getElementById('genBody').innerHTML=generations.map(g=>{
