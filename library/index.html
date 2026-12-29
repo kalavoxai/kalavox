@@ -97,7 +97,7 @@ document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('acti
 });
 async function togglePrivate(id,val){
 try{
-const r=await fetch('/api/library/'+id+'/private',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({is_private:val})});
+const r=await fetch('/api/me?action=private',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,is_private:val})});
 if(r.status===401){location.href='/login/';return}
 if(!r.ok)throw new Error('Failed');
 const x=items.find(i=>String(i.id)===String(id));if(x)x.is_private=val;render();
