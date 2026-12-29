@@ -14,7 +14,7 @@ export default async function handler(req, res) {
     if (action === 'dashboard') {
       const [pr, ur] = await Promise.all([
         fetch(url + '/rest/v1/payments?status=eq.pending&order=created_at.asc&select=*', { headers: payHeaders }),
-        fetch(url + '/rest/v1/users?order=created_at.asc&select=id,username,full_name,email,phone,country,coins_balance,paid_coins,free_coins,account_status,created_at', { headers })
+        fetch(url + '/rest/v1/users?order=created_at.asc&select=id,username,full_name,email,phone,country,coins_balance,paid_coins,free_coins,is_paid_account,account_status,created_at', { headers })
       ]);
       const payments = await pr.json();
       const users = await ur.json();
@@ -33,7 +33,7 @@ export default async function handler(req, res) {
         const u = users.find(x => String(x.id) === String(p.user_id));
         p.username = u ? u.username : ''; p.email = u ? u.email : ''; p.name = u ? u.full_name : '';
       }
-      users.forEach(u=>{u.banned=(u.account_status==='banned');u.is_paid_account=((u.paid_coins||0)>0)}); return res.status(200).json({ ok: true, pending_payments: payments, users, generations: [] });
+      users.forEach(u=>{u.banned=(u.account_status==='banned');u.is_paid_account=!!u.is_paid_account}); return res.status(200).json({ ok: true, pending_payments: payments, users, generations: [] });
     }
     if (action === 'confirm' || action === 'reject') {
       const payment_id = req.body && req.body.payment_id;
@@ -49,6 +49,18 @@ export default async function handler(req, res) {
       });
       const j = await r.json();
       if (!r.ok) return res.status(400).json({ error: j.message || 'Failed', detail: j });
+      if(action==='confirm'&&j.payment&&j.payment.user_id){
+        const uid=encodeURIComponent(j.payment.user_id);
+        const ur0=await fetch(url+'/rest/v1/users?id=eq.'+uid+'&select=is_paid_account',{headers});
+        const uj0=await ur0.json();
+        if(Array.isArray(uj0)&&uj0[0]&&!uj0[0].is_paid_account){
+          const nowIso=new Date().toISOString();
+          const alive='&licence=eq.personal&or=(expires_at.is.null,expires_at.gt.'+nowIso+')';
+          await fetch(url+'/rest/v1/generations?user_id=eq.'+uid+'&type=neq.video'+alive,{method:'PATCH',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({licence:'commercial',expires_at:null})});
+          await fetch(url+'/rest/v1/generations?user_id=eq.'+uid+'&type=eq.video'+alive,{method:'PATCH',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({licence:'commercial'})});
+        }
+        await fetch(url+'/rest/v1/users?id=eq.'+uid,{method:'PATCH',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({is_paid_account:true})});
+      }
       let email_ok=false,email_error='';
       try{
         const pmt=action==='confirm'?j.payment:j;

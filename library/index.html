@@ -57,7 +57,7 @@ h1{font-size:34px;margin:24px 0 8px;text-align:center}h1 span{color:#a855f7}
 </div>
 <div class="footer"><div class="footer-brand">Kala<span>Vox</span></div><a href="/">Home</a> • <a href="/coins/">Coins</a> • <a href="/movie/">Movie</a> • <a href="/contact/">Contact Us</a> • <a href="/terms/">Terms, Privacy &amp; Copyright</a> • © 2026 KalaVox. All Rights Reserved.</div>
 <script>
-let items=[],filter='all';
+let items=[],filter='all',isPaid=false;
 const grid=document.getElementById('grid'),msg=document.getElementById('msg');
 function expiryText(x){
 const exp=x.expires_at?new Date(x.expires_at).getTime():(x.created_at?new Date(x.created_at).getTime()+(x.type==='video'?864e5:14*864e5):null);
@@ -83,7 +83,7 @@ ${x.file_url?`<a class="primary" href="${x.file_url}" target="_blank">Play / Vie
 ${(x.licence==='commercial'||x.type==='video')&&x.download_url?`<a href="${x.download_url}" download>Download ${x.type==='video'?'Video':'MP3/File'}</a>`:''}
 ${x.licence==='personal'&&!x.is_private&&x.share_url?`<button onclick="navigator.clipboard.writeText('${x.share_url}');alert('Share link copied, watermark included')">Share</button>`:''}
 ${x.licence==='commercial'&&x.certificate_url?`<a href="${x.certificate_url}" target="_blank">Licence Certificate</a>`:''}
-<button onclick="togglePrivate('${x.id}',${x.is_private?'false':'true'})">${x.is_private?'Make Public':'Make Private'}</button>
+${isPaid||x.is_private?`<button onclick="togglePrivate('${x.id}',${x.is_private?'false':'true'})">${x.is_private?'Make Public':'Make Private'}</button>`:'<button onclick="alert(\'Private is a Paid Account feature. Buy coins once, Paid forever.\')">?? Make Private</button>'}
 </div>
 ${x.licence==='personal'?'<p style="font-size:12px;opacity:.7;margin-top:10px">Personal only, no monetisation. Buy coins first purchase converts unexpired free creations to Commercial.</p>':''}
 </div></article>`).join('');
@@ -109,7 +109,7 @@ return r.json();
 if(!j)return;
 document.getElementById('paidBal').textContent=j.paid_coins??'-';
 document.getElementById('freeBal').textContent=j.free_coins??'-';
-items=j.items||[];render();
+isPaid=!!j.is_paid_account;items=j.items||[];render();
 }).catch(()=>{
 msg.innerHTML='Frontend ready. Backend /api/library not connected yet.<br>Personal Music/Cover 14 days, Commercial kept forever, Video 24 hours.';
 });
