@@ -18,6 +18,7 @@ const money=(c,a)=>`${c||'MYR'} ${Number(a||0).toFixed(2)}`;
 function docLines(kind,p,u){
   const no=kind==='INVOICE'?p.invoice_no:kind==='RECEIPT'?p.receipt_no:p.proforma_no;
   const cur=p.display_currency||p.currency, amt=p.display_amount??p.gross_amount;
+  const myrAmt=p.gross_myr??p.gross_amount;
   const L=[['KalaVox',22,1],['CAED Heritage Sdn. Bhd.',12,1]];
   if(process.env.COMPANY_SSM)L.push([`SSM: ${process.env.COMPANY_SSM}`,10]);
   if(process.env.COMPANY_ADDRESS)L.push([process.env.COMPANY_ADDRESS,10]);
@@ -27,8 +28,8 @@ function docLines(kind,p,u){
   [`Item: ${p.pack_name||p.pack_code||'KalaVox Coins'}`,11],
   [`Paid Coins: ${p.coins_paid||0}`,11],[`Promo Coins: ${p.coins_promo||0}`,11],
   [`Payment Method: ${p.payment_method||'-'}`,11],['',10],
-  [`Total: ${money(cur,amt)}`,13,1]);
-  if(cur!=='MYR'&&p.gross_myr)L.push([`MYR Equivalent: ${money('MYR',p.gross_myr)}`,11]);
+  [`Total: ${money('MYR',myrAmt)}`,13,1]);
+  if(cur!=='MYR'&&amt)L.push([`Estimated: ${money(cur,amt)} (reference only)`,11]);
   if(kind==='RECEIPT')L.push(['Status: PAID',12,1]);
   if(kind==='PROFORMA INVOICE')L.push(['Status: AWAITING PAYMENT CONFIRMATION',11,1],['This is not a tax invoice or receipt.',10]);
   L.push(['',10],['Thank you for using KalaVox.',11]);
