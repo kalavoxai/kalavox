@@ -32,7 +32,7 @@ export default async function handler(req, res) {
   if(!Array.isArray(gj)||!gj[0]||gj[0].status!=='completed')return res.status(404).json({error:'not found'});
   const r=await fetch(SUPABASE_URL+'/rest/v1/reports',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({generation_id:b.generation_id,reporter_id:users[0].id,reason:String(b.reason).toLowerCase().trim(),details:String(b.details||'').slice(0,1000)})});
   const j=await r.json().catch(()=>({}));
-  if(r.status===409)return res.status(409).json({error:'already reported'});
+  if(r.status===409)return res.status(409).json({error:'You already have an open report for this reason. We are handling it.'});
   if(!r.ok)return res.status(500).json({error:'report failed: '+JSON.stringify(j).slice(0,300)});
   return res.status(200).json({ok:true});
  }
