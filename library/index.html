@@ -94,7 +94,7 @@ document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
 filter=b.dataset.filter;
 document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));render();
 });
-async function reportGen(id){const reason=prompt('Report reason: copyright, abuse, illegal, other');if(!reason)return;const details=prompt('Details (optional)')||'';try{const r=await fetch('/api/me?action=report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({generation_id:id,reason,details})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Failed');alert('Report submitted. Thank you.')}catch(e){alert(e.message)}}
+async function reportGen(id){const c=prompt('Report reason, type number:\n1 copyright\n2 inappropriate\n3 spam\n4 impersonation\n5 other');if(!c)return;const reason=['copyright','inappropriate','spam','impersonation','other'][parseInt(c)-1];if(!reason){alert('Type 1 to 5');return}const details=prompt('Details (optional)')||'';try{const r=await fetch('/api/me?action=report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({generation_id:id,reason,details})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Failed');alert('Report submitted. Thank you.')}catch(e){alert(e.message)}}
 async function togglePrivate(id,val){
 try{
 const r=await fetch('/api/me?action=private',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,is_private:val})});
