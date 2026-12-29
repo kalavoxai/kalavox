@@ -14,7 +14,7 @@ export function makePdf(lines){
   pdf+=`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
   return Buffer.from(pdf,'ascii').toString('base64');
 }
-const money=(c,a)=>`${c||'MYR'} ${Number(a||0).toFixed(2)}`;
+  const money=(c,a)=>{const z=['IDR','JPY','KRW','VND','CLP','ISK','UGX','XAF','XOF','XPF'].includes(c);return `${c||'MYR'} ${Number(a||0).toLocaleString('en-US',{minimumFractionDigits:z?0:2,maximumFractionDigits:z?0:2})}`;};
 function docLines(kind,p,u){
   const no=kind==='INVOICE'?p.invoice_no:kind==='RECEIPT'?p.receipt_no:p.proforma_no;
   const cur=p.display_currency||p.currency, amt=p.display_amount??p.gross_amount;
