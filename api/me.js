@@ -12,5 +12,11 @@ export default async function handler(req, res) {
   const uRes = await fetch(SUPABASE_URL + '/rest/v1/users?id=eq.' + sessions[0].user_id + '&select=id,username,full_name,email,phone,coins_balance,paid_coins,free_coins', { headers });
   const users = await uRes.json();
   if (!Array.isArray(users) || !users[0]) return res.status(401).json({ error: 'no user', status: uRes.status, body: users });
-  return res.status(200).json({ user: users[0], paid_coins: users[0].paid_coins||0, free_coins: users[0].free_coins||0 });
+  if(req.query&&req.query.action==='library'){
+  const gRes=await fetch(SUPABASE_URL+'/rest/v1/generations?user_id=eq.'+users[0].id+'&status=eq.completed&order=created_at.desc&limit=200&select=id,type,title,licence,quality,file_url,download_url,thumbnail_url,share_url,certificate_url,is_private,expires_at,created_at',{headers});
+  const g=await gRes.json();const now=Date.now();
+  const items=(Array.isArray(g)?g:[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>now);
+  return res.status(200).json({ok:true,paid_coins:users[0].paid_coins||0,free_coins:users[0].free_coins||0,items});
+ }
+ return res.status(200).json({ user: users[0], paid_coins: users[0].paid_coins||0, free_coins: users[0].free_coins||0 });
 }

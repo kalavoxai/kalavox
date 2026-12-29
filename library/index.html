@@ -103,7 +103,7 @@ if(!r.ok)throw new Error('Failed');
 const x=items.find(i=>String(i.id)===String(id));if(x)x.is_private=val;render();
 }catch(e){alert('Private toggle backend not connected yet. Paid Account feature.')}
 }
-fetch('/api/library').then(async r=>{
+fetch('/api/me?action=library').then(async r=>{
 if(r.status===401){location.href='/login/';return null}
 if(!r.ok)throw new Error('not connected');
 return r.json();
