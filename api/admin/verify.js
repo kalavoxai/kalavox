@@ -1,4 +1,5 @@
-﻿export default async function handler(req, res) {
+﻿import { sendPaymentEmail } from '../_docs.js';
+export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!process.env.ADMIN_PAGE_PASSWORD) return res.status(500).json({ error: 'ADMIN_PAGE_PASSWORD not set' });
   if (req.headers['x-admin-page-password'] !== process.env.ADMIN_PAGE_PASSWORD)
@@ -48,7 +49,15 @@
       });
       const j = await r.json();
       if (!r.ok) return res.status(400).json({ error: j.message || 'Failed', detail: j });
-      return res.status(200).json({ ok: true, result: j });
+      let email_ok=false,email_error='';
+      try{
+        const pmt=action==='confirm'?j.payment:j;
+        const ur=await fetch(url+'/rest/v1/users?id=eq.'+encodeURIComponent(pmt.user_id)+'&select=username,full_name,email,phone',{headers});
+        const uj=await ur.json();
+        const em=await sendPaymentEmail(action==='confirm'?'confirmed':'rejected',pmt,uj[0]||{},{coins_balance:j.coins_balance,reason:req.body&&req.body.reason});
+        email_ok=em.ok; email_error=em.error||'';
+      }catch(e){email_error=String(e&&e.message||e);}
+      return res.status(200).json({ ok: true, result: j, email_ok, email_error });
     }
     if (action === 'adjust' || action === 'ban') {
       const user_id = req.body && req.body.user_id;
@@ -78,3 +87,4 @@
     return res.status(400).json({ error: 'Unknown action' });
   } catch (e) { return res.status(500).json({ error: 'Server error' }); }
 }
+

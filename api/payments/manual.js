@@ -1,4 +1,5 @@
 ﻿import { fxGate } from '../_fx-gate.js';
+import { sendPaymentEmail } from '../_docs.js';
 
 export const config = { api: { bodyParser: false } };
 
@@ -158,11 +159,13 @@ export default async function handler(req, res) {
   });
   const inserted = await insert.json();
   if (!insert.ok) return res.status(500).json({ error: 'Could not save payment', detail: inserted });
+  let email_ok=false;
+  try{ const em=await sendPaymentEmail('proforma',inserted[0],user); email_ok=em.ok; if(!em.ok)console.error('PROFORMA EMAIL',em.error); }catch(e){console.error('PROFORMA EMAIL',e);}
 
   return res.status(200).json({
     ok: true,
     proforma_no: proformaNo,
-    payment_status: 'pending',
+    payment_status: 'pending', email_ok,
     currency: 'MYR',
     amount_myr: amountMyr,
     display_currency: displayCurrency,
@@ -173,3 +176,4 @@ export default async function handler(req, res) {
     fx_source: 'BNM'
   });
 }
+
