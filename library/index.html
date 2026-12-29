@@ -66,10 +66,6 @@ if(x.licence==='commercial')return 'Kept forever';
 const d=exp?Math.max(0,Math.ceil((exp-Date.now())/864e5)):14;
 return 'Expires in '+d+' days';
 }
-if(x.licence==='commercial')return '♾️ Kept forever';
-const d=Math.max(0,Math.ceil((new Date(x.expires_at)-Date.now())/864e5));
-return '⏰ Expires in '+d+' days';
-}
 function icon(t){return t==='video'?'🎬':t==='cover'?'🖼️':'🎵'}
 function render(){
 const list=items.filter(x=>filter==='all'||x.type===filter||x.licence===filter);
