@@ -84,7 +84,7 @@ td input.wide{width:170px}
 <div class="box"><h2>Pending Payments</h2>
 <table><thead><tr><th>Date</th><th>User / Email</th><th>Pack / Coins</th><th>Amount</th><th>Proforma / Ref / Proof</th><th>Actions</th></tr></thead><tbody id="payBody"></tbody></table>
 </div>
-<div class="box"><h2>Open Reports</h2><table><thead><tr><th>Date</th><th>Reason</th><th>Details</th><th>Generation</th><th>Actions</th></tr></thead><tbody id="reportBody"></tbody></table></div>
+<div class="box"><h2>Reports (open + history)</h2><table><thead><tr><th>Date</th><th>Reason</th><th>Details</th><th>Generation</th><th>Status</th><th>Actions</th></tr></thead><tbody id="reportBody"></tbody></table></div>
 <div class="box"><h2>Recent Generations</h2>
 <table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Title / Prompt</th><th>Coins</th><th>Coin Source</th><th>Licence</th><th>Expires</th></tr></thead><tbody id="genBody"></tbody></table>
 </div>
@@ -197,7 +197,7 @@ try{await post('/api/admin/verify?action=reject',{payment_id:id});loadAdmin()}ca
 }
 async function loadFxAlert(){try{const r=await fetch('/api/fx-rates');const j=await r.json();const g=j.fx_gate;const el=document.getElementById('fxAlert');if(g&&g.admin_alert){el.style.display='block';el.textContent='FX CHECK: '+g.status+' | BNM rate_date '+g.rate_date+' | age '+g.age_days+' days | sync working days '+g.sync_working_days+' | '+(g.reason||'Verify BNM / Malaysia holiday calendar')}else el.style.display='none'}catch(e){}}
 function logout(){sessionStorage.removeItem('kv_admin_page_pw');location.reload()}
-function renderReports(){document.getElementById('reportBody').innerHTML=reports.map(r=>'<tr><td>'+esc((r.created_at||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(r.reason)+'</td><td>'+esc(r.details||'')+'</td><td>'+esc(r.generation_id)+'</td><td><button class="btn-red" onclick="takedownGen(\''+esc(r.generation_id)+'\')">Takedown</button><button class="btn-dark" onclick="dismissReport(\''+esc(r.id)+'\')">Dismiss</button></td></tr>').join('')||'<tr><td colspan="5">No open reports</td></tr>'}
+function renderReports(){document.getElementById('reportBody').innerHTML=reports.map(r=>'<tr><td>'+esc((r.created_at||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(r.reason)+'</td><td>'+esc(r.details||'')+'</td><td>'+esc(r.generation_id)+'</td><td><button class="btn-red" onclick="takedownGen(\''+esc(r.generation_id)+'\')">Takedown</button><button class="btn-dark" onclick="dismissReport(\''+esc(r.id)+'\')">Dismiss</button>':'-')+'</td></tr>').join('')||'<tr><td colspan="6">No reports</td></tr>'}
 async function takedownGen(id){if(!confirm('Remove this generation?'))return;try{await post('/api/admin/verify?action=takedown',{generation_id:id});loadAdmin()}catch(e){alert(e.message)}}
 async function dismissReport(id){try{await post('/api/admin/verify?action=dismiss_report',{report_id:id});loadAdmin()}catch(e){alert(e.message)}}
 async function loadAdmin(){

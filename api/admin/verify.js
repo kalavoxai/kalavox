@@ -33,7 +33,7 @@ export default async function handler(req, res) {
         const u = users.find(x => String(x.id) === String(p.user_id));
         p.username = u ? u.username : ''; p.email = u ? u.email : ''; p.name = u ? u.full_name : '';
       }
-      users.forEach(u=>{u.banned=(u.account_status==='banned');u.is_paid_account=!!u.is_paid_account}); const rr=await fetch(url+'/rest/v1/reports?status=eq.open&order=created_at.asc&select=id,generation_id,reporter_id,reason,details,created_at',{headers});const reports=rr.ok?await rr.json():[];return res.status(200).json({ ok: true, pending_payments: payments, users, generations: [], reports });
+      users.forEach(u=>{u.banned=(u.account_status==='banned');u.is_paid_account=!!u.is_paid_account}); const rr=await fetch(url+'/rest/v1/reports?order=created_at.desc&limit=100&select=id,generation_id,reporter_id,reason,details,status,created_at',{headers});const reports=rr.ok?await rr.json():[];return res.status(200).json({ ok: true, pending_payments: payments, users, generations: [], reports });
     }
     if (action === 'confirm' || action === 'reject') {
       const payment_id = req.body && req.body.payment_id;
