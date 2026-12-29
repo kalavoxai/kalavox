@@ -33,7 +33,7 @@ export default async function handler(req, res) {
   const r=await fetch(SUPABASE_URL+'/rest/v1/reports',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({generation_id:b.generation_id,reporter_id:users[0].id,reason:String(b.reason).toLowerCase().trim(),details:String(b.details||'').slice(0,1000)})});
   const j=await r.json().catch(()=>({}));
   if(r.status===409)return res.status(409).json({error:'already reported'});
-  if(!r.ok)return res.status(500).json({error:'report failed',detail:j});
+  if(!r.ok)return res.status(500).json({error:'report failed: '+JSON.stringify(j).slice(0,300)});
   return res.status(200).json({ok:true});
  }
  if(req.query&&req.query.action==='library'){
