@@ -112,7 +112,7 @@ function refreshPrices(){
   document.getElementById('submitBtn').textContent='Submit Payment, '+coins.toLocaleString()+' Coins '+fmtMyr(priceMyr);
   const fxNote=document.getElementById('fxNote');
   if(fxGate&&fxGate.status==='FX_STALE'){
-    fxNote.textContent='Exchange rates are outdated ('+fxDate+'). Purchases temporarily unavailable.';
+    fxNote.textContent='Exchange rates outdated ('+fxDate+'). Foreign estimate unavailable, please pay in MYR.';
     fxNote.style.color='#f87171';
   }else if(currency==='MYR'){
     fxNote.textContent='Prices in MYR. Charge in MYR.';
@@ -158,9 +158,9 @@ fetch('/api/me').then(r=>r.ok?r.json():null).then(j=>{
 }).catch(()=>{});
 document.getElementById('buyForm').onsubmit=async e=>{
   e.preventDefault();
-  if(fxGate&&!fxGate.ok){
+  if(fxGate&&!fxGate.ok&&currency!=='MYR'){
     msg.style.color='#f87171';
-    msg.textContent='Exchange rates are outdated. Purchases temporarily unavailable.';
+    msg.textContent='Exchange rates outdated. Please select MYR to continue.';
     return;
   }
   const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting...';

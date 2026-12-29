@@ -29,7 +29,7 @@ export default async function handler(req, res) {
 
   try {
     const latestR = await fetch(
-      url + '/rest/v1/fx_rates?select=rate_date,session_time&order=rate_date.desc,session_time.desc&limit=1',
+      url + '/rest/v1/fx_rates?select=rate_date,session_time,fetched_at&order=rate_date.desc,session_time.desc&limit=1',
       { headers }
     );
     const latest = await latestR.json();
@@ -61,7 +61,7 @@ export default async function handler(req, res) {
     });
     ratesFromMyr.MYR = 1;
 
-    const gate = fxGate(rate_date);
+    const gate = fxGate(rate_date, latest[0].fetched_at);
     return res.status(200).json({
       ok: true,
       source: 'BNM',

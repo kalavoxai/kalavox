@@ -63,7 +63,7 @@ td input.wide{width:170px}
 <div class="stat"><b id="statPaid">--</b><span>Paid Accounts</span></div>
 <div class="stat"><b id="statPayments">--</b><span>Pending Payments</span></div>
 </div>
-<div id="msg"></div>
+<div id="msg"></div><div id="fxAlert" style="display:none;margin:12px 0;padding:14px;border:2px solid #f59e0b;border-radius:12px;background:#451a03;color:#fde68a;font-weight:700"></div>
 <div class="box"><h2>🪙 Coin Packs (second password required to save)</h2>
 <table><thead><tr><th>Code</th><th>Name</th><th>Paid Coins</th><th>Promo</th><th>Price RM</th><th>Sort</th><th>Active</th><th>Action</th></tr></thead><tbody id="packsBody"></tbody></table>
 <h2 style="margin-top:20px">Add New Pack</h2>
@@ -193,6 +193,7 @@ async function rejectPayment(id){
 if(!confirm('Reject this payment?'))return;
 try{await post('/api/admin/verify?action=reject',{payment_id:id});loadAdmin()}catch(e){msg.style.color='#f87171';msg.textContent='❌ '+e.message}
 }
+async function loadFxAlert(){try{const r=await fetch('/api/fx-rates');const j=await r.json();const g=j.fx_gate;const el=document.getElementById('fxAlert');if(g&&g.admin_alert){el.style.display='block';el.textContent='FX CHECK: '+g.status+' | BNM rate_date '+g.rate_date+' | age '+g.age_days+' days | sync working days '+g.sync_working_days+' | '+(g.reason||'Verify BNM / Malaysia holiday calendar')}else el.style.display='none'}catch(e){}}
 function logout(){sessionStorage.removeItem('kv_admin_page_pw');location.reload()}
 async function loadAdmin(){
 try{
@@ -204,7 +205,7 @@ document.getElementById('statUsers').textContent=j.total_users??users.length;
 document.getElementById('statActivated').textContent=j.activated_users??users.filter(u=>u.activated).length;
 document.getElementById('statPaid').textContent=j.paid_accounts??users.filter(u=>u.is_paid_account).length;
 document.getElementById('statPayments').textContent=payments.length;
-renderUsers();renderPayments();renderGens();
+renderUsers();renderPayments();renderGens();loadFxAlert();
 }catch(e){msg.style.color='#f87171';msg.textContent='Dashboard failed: '+e.message;renderUsers();renderPayments();renderGens();
 }
 }

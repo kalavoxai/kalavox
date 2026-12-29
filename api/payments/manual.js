@@ -67,7 +67,7 @@ export default async function handler(req, res) {
 
   if (displayCurrency !== 'MYR') {
     const fr = await fetch(
-      `${url}/rest/v1/fx_rates?currency_code=eq.${encodeURIComponent(displayCurrency)}&select=rate_date,session_time,myr_per_unit&order=rate_date.desc,session_time.desc&limit=1`,
+      `${url}/rest/v1/fx_rates?currency_code=eq.${encodeURIComponent(displayCurrency)}&select=rate_date,session_time,myr_per_unit,fetched_at&order=rate_date.desc,session_time.desc&limit=1`,
       { headers: payHeaders }
     );
     const fxRows = await fr.json();
@@ -75,27 +75,22 @@ export default async function handler(req, res) {
     if (!fr.ok || !fx || !Number(fx.myr_per_unit))
       return res.status(503).json({ error: 'FX rate unavailable' });
 
-    const gate = fxGate(fx.rate_date);
+    const gate = fxGate(fx.rate_date, fx.fetched_at);
     if (!gate.ok)
       return res.status(503).json({ error: 'FX rate stale, payment temporarily unavailable', fx_gate: gate });
 
     displayMyrPerUnit = Number(fx.myr_per_unit);
-    fxRateDate = fx.rate_date;
-    fxSessionTime = fx.session_time;
+    fxRateDate = fx?.rate_date || null;
+    fxSessionTime = fx?.session_time || null;
   } else {
     const fr = await fetch(
-      `${url}/rest/v1/fx_rates?currency_code=eq.USD&select=rate_date,session_time&order=rate_date.desc,session_time.desc&limit=1`,
+      `${url}/rest/v1/fx_rates?currency_code=eq.USD&select=rate_date,session_time,fetched_at&order=rate_date.desc,session_time.desc&limit=1`,
       { headers: payHeaders }
     );
     const fxRows = await fr.json();
     const fx = Array.isArray(fxRows) ? fxRows[0] : null;
-    if (!fr.ok || !fx)
-      return res.status(503).json({ error: 'FX rate unavailable' });
-    const gate = fxGate(fx.rate_date);
-    if (!gate.ok)
-      return res.status(503).json({ error: 'FX rate stale, payment temporarily unavailable', fx_gate: gate });
-    fxRateDate = fx.rate_date;
-    fxSessionTime = fx.session_time;
+    fxRateDate = fx?.rate_date || null;
+    fxSessionTime = fx?.session_time || null;
   }
 
   const zeroDecimal = ['JPY', 'KRW', 'IDR', 'VND', 'KHR', 'MMK'];
