@@ -16,7 +16,7 @@ export default async function handler(req,res){
   const code_hash=crypto.createHash('sha256').update(email+':'+code+':'+key).digest('hex');
   const ins=await fetch(`${url}/rest/v1/verification_codes`,{method:'POST',headers,body:JSON.stringify({channel:'email',destination:email,purpose:'signup',code_hash,expires_at:new Date(Date.now()+10*60e3).toISOString()})});
   if(!ins.ok)throw new Error(await ins.text());
-  const mail=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.EMAIL_FROM,to:[email],subject:'KalaVox email verification code',text:`Your KalaVox verification code is ${code}. It expires in 10 minutes. If you did not request this, ignore this email.`})});
+  const mail=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:'KalaVox <no-reply@kalavox.app>',reply_to:'support@kalavox.app',to:[email],subject:'KalaVox email verification code',text:`Your KalaVox verification code is ${code}. It expires in 10 minutes. If you did not request this, ignore this email.`})});
   if(!mail.ok){console.error('RESEND',await mail.text());return res.status(502).json({error:'Email sending failed'});}
   return res.status(200).json({ok:true,message:'Code sent to email'});
  }catch(e){console.error(e);return res.status(500).json({error:'Server error, please try again'});}
